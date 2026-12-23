@@ -1,0 +1,46 @@
+{
+  "version": 2,
+  "dgSpecHash": "UZPccdnptYY=",
+  "success": false,
+  "projectFilePath": "E:\\Projects\\Desktop\\Griffins.ImeIOT.Server.Kernel\\Griffins.ImeIOT.Server.Kernel.csproj",
+  "expectedPackageFiles": [
+    "C:\\Users\\37306\\.nuget\\packages\\microsoft.netcore.app.ref\\9.0.23\\microsoft.netcore.app.ref.9.0.23.nupkg.sha512",
+    "C:\\Users\\37306\\.nuget\\packages\\microsoft.windowsdesktop.app.ref\\9.0.23\\microsoft.windowsdesktop.app.ref.9.0.23.nupkg.sha512",
+    "C:\\Users\\37306\\.nuget\\packages\\microsoft.aspnetcore.app.ref\\9.0.23\\microsoft.aspnetcore.app.ref.9.0.23.nupkg.sha512"
+  ],
+  "logs": [
+    {
+      "code": "NU1101",
+      "level": "Error",
+      "message": "找不到包 GF_Gereric。源 Microsoft Visual Studio Offline Packages, nuget.org 中不存在具有此 ID 的包",
+      "projectPath": "E:\\Projects\\Desktop\\Griffins.ImeIOT.Server.Kernel\\Griffins.ImeIOT.Server.Kernel.csproj",
+      "filePath": "E:\\Projects\\Desktop\\Griffins.ImeIOT.Server.Kernel\\Griffins.ImeIOT.Server.Kernel.csproj",
+      "libraryId": "GF_Gereric",
+      "targetGraphs": [
+        "net9.0"
+      ]
+    },
+    {
+      "code": "NU1101",
+      "level": "Error",
+      "message": "找不到包 Griffins.PF.Server。源 Microsoft Visual Studio Offline Packages, nuget.org 中不存在具有此 ID 的包",
+      "projectPath": "E:\\Projects\\Desktop\\Griffins.ImeIOT.Server.Kernel\\Griffins.ImeIOT.Server.Kernel.csproj",
+      "filePath": "E:\\Projects\\Desktop\\Griffins.ImeIOT.Server.Kernel\\Griffins.ImeIOT.Server.Kernel.csproj",
+      "libraryId": "Griffins.PF.Server",
+      "targetGraphs": [
+        "net9.0"
+      ]
+    },
+    {
+      "code": "NU1101",
+      "level": "Error",
+      "message": "找不到包 Griffins.PFMng。源 Microsoft Visual Studio Offline Packages, nuget.org 中不存在具有此 ID 的包",
+      "projectPath": "E:\\Projects\\Desktop\\Griffins.ImeIOT.Server.Kernel\\Griffins.ImeIOT.Server.Kernel.csproj",
+      "filePath": "E:\\Projects\\Desktop\\Griffins.ImeIOT.Server.Kernel\\Griffins.ImeIOT.Server.Kernel.csproj",
+      "libraryId": "Griffins.PFMng",
+      "targetGraphs": [
+        "net9.0"
+      ]
+    }
+  ]
+}

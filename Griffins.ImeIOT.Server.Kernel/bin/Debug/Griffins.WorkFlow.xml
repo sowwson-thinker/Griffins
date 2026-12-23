@@ -1,0 +1,3110 @@
+<?xml version="1.0"?>
+<doc>
+    <assembly>
+        <name>Griffins.WorkFlow</name>
+    </assembly>
+    <members>
+        <member name="T:Griffins.WorkFlow.ActivityDefBase">
+            <summary>
+            活动定义基类
+            </summary>
+        </member>
+        <member name="M:Griffins.WorkFlow.ActivityDefBase.#ctor">
+            <summary>
+             创建 ActivityDefBase 新实例
+            </summary>
+        </member>
+        <member name="M:Griffins.WorkFlow.ActivityDefBase.#ctor(System.String)">
+            <summary>
+            创建 ActivityDefBase 新实例
+            </summary>
+            <param name="id">活动唯一标识</param>
+        </member>
+        <member name="P:Griffins.WorkFlow.ActivityDefBase.IsEntry">
+            <summary>
+            是否是入口
+            </summary>
+        </member>
+        <member name="M:Griffins.WorkFlow.ActivityDefBase.GetActivityType">
+            <summary>
+            获取活动类型
+            </summary>
+            <returns>活动类型</returns>
+        </member>
+        <member name="P:Griffins.WorkFlow.ActivityDefBase.Id">
+            <summary>
+            活动唯一标识
+            作用：在同一活动集合内唯一标识当前活动（例如，在一个 “并行分支” 活动包含的子活动集合中，Id 确保每个子活动不重复）。
+            特点：唯一性范围有限（仅在直接所属的活动集合内），用于局部引用和组织。
+            </summary>
+        </member>
+        <member name="P:Griffins.WorkFlow.ActivityDefBase.NodeId">
+             <summary>
+             节点ID
+            作用：在整个工作流图（graph） 中唯一标识当前活动，是全局唯一的标识符。
+            用途：在工作流的执行、序列化、可视化（如流程图展示）等场景中，通过 NodeId 准确定位某个活动（例如，跟踪活动之间的连线关系、执行路径）。
+             </summary>
+        </member>
+        <member name="P:Griffins.WorkFlow.ActivityDefBase.Name">
+            <summary>
+            活动名称
+            作用：活动的可选名称，用于人工识别和引用（如 “审批节点”“发送邮件”）。
+            特点：非唯一，主要用于可读性（如在工作流设计器中显示），不影响系统逻辑。
+            </summary>
+        </member>
+        <member name="P:Griffins.WorkFlow.ActivityDefBase.Version">
+            <summary>
+            活动类型的版本号
+            必须填写
+            作用：活动类型的版本号，用于兼容性管理。
+            场景：当活动的执行逻辑升级时（如从 Version = 1 到 Version = 2），通过版本号区分不同实现，避免因升级导致旧工作流失效。
+            </summary>
+        </member>
+        <member name="P:Griffins.WorkFlow.ActivityDefBase.CustomProperties">
+            <summary>
+            自定义属性
+            作用：存储活动的自定义属性，用于扩展活动的元数据（框架未预定义的信息）。
+            用途：
+            自定义活动可通过该字典存储业务特定数据（如 “API 地址”“超时时间”）。
+            中间件、插件等可利用该字段附加临时信息（如执行统计数据）。
+            </summary>
+        </member>
+        <member name="P:Griffins.WorkFlow.ActivityDefBase.Metadata">
+             <summary>
+            设计时元数据
+            作用：存储活动的设计时元数据，主要供工作流设计器使用。
+            示例：设计器可能存储活动在画布上的坐标（"x": 100, "y": 200）、连线样式、折叠状态等可视化相关信息，不影响活动的运行逻辑。
+             </summary>
+        </member>
+        <member name="M:Griffins.WorkFlow.ActivityDefBase.IsExpressionConfigured(Griffins.GfExpression)">
+            <summary>
+            判断表达式是否已配置（非 null 且值非空白）
+            供各节点 _Check 校验属性面板中的表达式字段复用，避免各节点重复实现
+            </summary>
+            <param name="expr">表达式对象</param>
+            <returns>true=已配置；false=未配置</returns>
+        </member>
+        <member name="M:Griffins.WorkFlow.ActivityDefBase.FromJson(Newtonsoft.JsonG.Linq.JObject)">
+            <summary>
+            从JObject反序列化
+            </summary>
+            <param name="jObject">JObject实例</param>
+        </member>
+        <member name="M:Griffins.WorkFlow.ActivityDefBase.ToJson">
+            <summary>
+            序列化为JObject
+            </summary>
+            <returns>JObject实例</returns>
+        </member>
+        <member name="M:Griffins.WorkFlow.ActivityDefBase._FromJson(Newtonsoft.JsonG.Linq.JObject)">
+            <summary>
+            子类反序列化
+            </summary>
+            <param name="jObject">jObject对象</param>
+        </member>
+        <member name="M:Griffins.WorkFlow.ActivityDefBase._ToJson(Newtonsoft.JsonG.Linq.JObject)">
+            <summary>
+            子类序列化
+            <param name="jObject">jObject对象</param>
+            </summary>
+        </member>
+        <member name="M:Griffins.WorkFlow.ActivityDefBase.Check(System.Collections.Generic.List{System.String})">
+            <summary>
+            检查活动数据合法性
+            </summary>
+            <param name="errMsg">错误信息</param>
+            <returns>节点数据检查结果</returns>
+        </member>
+        <member name="M:Griffins.WorkFlow.ActivityDefBase._Check(System.Collections.Generic.List{System.String})">
+            <summary>
+            检查活动数据合法性
+            </summary>
+            <param name="errMsg">错误信息</param>
+            <returns>活动数据检查结果</returns>
+        </member>
+        <member name="T:Griffins.WorkFlow.MergeMode">
+            <summary>
+            定义工作流中多入站执行路径的处理策略
+            即多个分支如何合并到同一个活动
+            </summary>
+        </member>
+        <member name="F:Griffins.WorkFlow.MergeMode.Converge">
+            <summary>
+            等待所有入站分支执行完成后，才继续当前活动
+            </summary>
+        </member>
+        <member name="F:Griffins.WorkFlow.MergeMode.Race">
+            <summary>
+            只要任意一个入站分支完成，就立即执行当前活动，同时取消其他未完成的分支。
+            </summary>
+        </member>
+        <member name="F:Griffins.WorkFlow.MergeMode.Stream">
+             <summary>
+            只要任意一个入站分支完成，就立即执行当前活动，但不取消其他未完成的分支。
+             </summary>
+        </member>
+        <member name="T:Griffins.WorkFlow.ActivityCheckResult">
+            <summary>
+            活动数据检查结果
+            </summary>
+        </member>
+        <member name="F:Griffins.WorkFlow.ActivityCheckResult.Success">
+            <summary>
+            正常
+            </summary>
+        </member>
+        <member name="F:Griffins.WorkFlow.ActivityCheckResult.Warn">
+            <summary>
+            提示
+            </summary>
+        </member>
+        <member name="F:Griffins.WorkFlow.ActivityCheckResult.Erro">
+            <summary>
+            错误
+            </summary>
+        </member>
+        <member name="T:Griffins.WorkFlow.ActivityInputPropVal">
+            <summary>
+             活动输入属性值
+            </summary>
+        </member>
+        <member name="P:Griffins.WorkFlow.ActivityInputPropVal.Type">
+            <summary>
+            活动属性值类型
+            </summary>
+        </member>
+        <member name="P:Griffins.WorkFlow.ActivityInputPropVal.Value">
+            <summary>
+            活动属性值的原始值
+            </summary>
+        </member>
+        <member name="M:Griffins.WorkFlow.ActivityInputPropVal.ToExpression">
+            <summary>
+            转换为表达式
+            </summary>
+            <returns>表达式</returns>
+        </member>
+        <member name="M:Griffins.WorkFlow.ActivityInputPropVal.FromJson(Newtonsoft.JsonG.Linq.JObject)">
+            <summary>
+            从 JObject 反序列化
+            </summary>
+        </member>
+        <member name="M:Griffins.WorkFlow.ActivityInputPropVal.ToJson">
+            <summary>
+            序列化为 JObject
+            </summary>
+        </member>
+        <member name="T:Griffins.WorkFlow.ActivityInputPropValType">
+            <summary>
+            活动输入属性值类型
+            </summary>
+        </member>
+        <member name="F:Griffins.WorkFlow.ActivityInputPropValType.Literal">
+            <summary>
+            直接赋值
+            </summary>
+        </member>
+        <member name="F:Griffins.WorkFlow.ActivityInputPropValType.Variable">
+            <summary>
+            变量
+            </summary>
+        </member>
+        <member name="F:Griffins.WorkFlow.ActivityInputPropValType.Input">
+            <summary>
+            输入参数
+            </summary>
+        </member>
+        <member name="T:Griffins.WorkFlow.ActivityOutputPropVal">
+            <summary>
+             活动输出属性值
+            </summary>
+        </member>
+        <member name="P:Griffins.WorkFlow.ActivityOutputPropVal.Type">
+            <summary>
+            活动属性值类型
+            </summary>
+        </member>
+        <member name="P:Griffins.WorkFlow.ActivityOutputPropVal.Value">
+            <summary>
+            活动属性值的原始值
+            </summary>
+        </member>
+        <member name="M:Griffins.WorkFlow.ActivityOutputPropVal.FromJson(Newtonsoft.JsonG.Linq.JObject)">
+            <summary>
+            从 JObject 反序列化
+            </summary>
+        </member>
+        <member name="M:Griffins.WorkFlow.ActivityOutputPropVal.ToJson">
+            <summary>
+            序列化为 JObject
+            </summary>
+        </member>
+        <member name="T:Griffins.WorkFlow.ActivityOutputPropValType">
+            <summary>
+            活动输出属性值类型
+            </summary>
+        </member>
+        <member name="F:Griffins.WorkFlow.ActivityOutputPropValType.VariableName">
+            <summary>
+            变量名称
+            </summary>
+        </member>
+        <member name="F:Griffins.WorkFlow.ActivityOutputPropValType.VariableID">
+            <summary>
+            变量ID
+            </summary>
+        </member>
+        <member name="F:Griffins.WorkFlow.ActivityOutputPropValType.OutputName">
+            <summary>
+            输出参数名称
+            </summary>
+        </member>
+        <member name="T:Griffins.WorkFlow.CodeActivityDefBase">
+            <summary>
+            具有自动完成行为并返回结果的自定义活动的基类
+            </summary>
+        </member>
+        <member name="M:Griffins.WorkFlow.CodeActivityDefBase.#ctor(System.String)">
+            <summary>
+            创建 CodeActivityDefBase 新实例
+            </summary>
+            <param name="id">活动唯一标识</param>
+        </member>
+        <member name="P:Griffins.WorkFlow.CodeActivityDefBase.Result">
+            <summary>
+            存储命令返回值的输出属性值
+            </summary>
+        </member>
+        <member name="M:Griffins.WorkFlow.CodeActivityDefBase._FromJson(Newtonsoft.JsonG.Linq.JObject)">
+            <summary>
+            从JObject反序列化容器型活动的基类
+            </summary>
+            <param name="jObject">jObject对象</param>
+        </member>
+        <member name="M:Griffins.WorkFlow.CodeActivityDefBase._ToJson(Newtonsoft.JsonG.Linq.JObject)">
+            <summary>
+            序列化容器型活动的基类
+            </summary>
+            <param name="jObject">jObject对象</param>
+        </member>
+        <member name="T:Griffins.WorkFlow.ConnectionDef">
+            <summary>
+            活动间的连接信息
+            用于表示流程图中活动（Activity）之间连接关系的模型，它定义了两个活动端点之间的关联，是构建非线性工作流（如分支、并行、条件跳转）的核心数据结构。
+            </summary>
+        </member>
+        <member name="P:Griffins.WorkFlow.ConnectionDef.Source">
+            <summary>
+            连接的起点
+            如 “条件判断活动” 的 “True” 端口
+            </summary>
+        </member>
+        <member name="P:Griffins.WorkFlow.ConnectionDef.Target">
+             <summary>
+            连接的终点
+            如 “发送邮件活动” 的 “输入” 端口
+             </summary>
+        </member>
+        <member name="M:Griffins.WorkFlow.ConnectionDef.FromJson(Newtonsoft.JsonG.Linq.JObject)">
+            <summary>
+            从JObject反序列化
+            </summary>
+            <param name="jObject">jObject对象</param>
+        </member>
+        <member name="M:Griffins.WorkFlow.ConnectionDef.ToJson">
+            <summary>
+            序列化为JObject
+            </summary>
+            <returns>JObject对象</returns>
+        </member>
+        <member name="T:Griffins.WorkFlow.ContainerActivityDefBase">
+            <summary>
+            容器型活动的基类
+            用于定义那些可以 “包含其他子活动” 的复合活动（如序列活动、并行活动、条件分支活动等）。它继承自 ActivityBase并扩展了容器特有的功能
+            复合活动定义：
+            1、序列活动（按顺序执行多个子活动）
+            2、并行活动（同时执行多个子活动）
+            3、循环活动（重复执行一组子活动）
+            </summary>
+        </member>
+        <member name="M:Griffins.WorkFlow.ContainerActivityDefBase.#ctor(System.String)">
+            <summary>
+            创建 ContainerActivityDefBase 新实例
+            </summary>
+            <param name="id">活动唯一标识</param>
+        </member>
+        <member name="P:Griffins.WorkFlow.ContainerActivityDefBase.Activities">
+             <summary>
+            子活动集合
+             </summary>
+        </member>
+        <member name="P:Griffins.WorkFlow.ContainerActivityDefBase.Variables">
+            <summary>
+            当前容器活动作用域内的变量集合
+            作用：定义当前容器活动作用域内的变量集合，这些变量仅在当前容器及其子活动中可见和使用（类似局部变量）。
+            特性：变量作用域隔离：容器内定义的变量不会污染外部（父容器或全局）变量，避免命名冲突。
+            生命周期：变量随容器活动的执行而创建，随容器活动完成而销毁（或按工作流引擎规则回收）。
+            示例：一个 “订单处理容器” 可能定义 orderId、totalAmount 等变量，供其内部的 “验证订单”“计算税费” 等子活动使用。
+            </summary>
+        </member>
+        <member name="M:Griffins.WorkFlow.ContainerActivityDefBase._FromJson(Newtonsoft.JsonG.Linq.JObject)">
+            <summary>
+            从JObject反序列化容器型活动的基类
+            </summary>
+            <param name="jObject">jObject对象</param>
+        </member>
+        <member name="M:Griffins.WorkFlow.ContainerActivityDefBase._ToJson(Newtonsoft.JsonG.Linq.JObject)">
+            <summary>
+            序列化容器型活动的基类
+            </summary>
+            <param name="jObject">jObject对象</param>
+        </member>
+        <member name="T:Griffins.WorkFlow.EndpointDef">
+            <summary>
+            连接端点信息
+            </summary>
+        </member>
+        <member name="P:Griffins.WorkFlow.EndpointDef.ActivityID">
+            <summary>
+            活动的唯一标识
+            作用：指定当前端点所关联的活动的唯一标识（对应活动的 Id）。
+            必要性：通过 ActivityID 准确定位连接指向的活动（例如，在一个包含多个活动的流程图中，确保连接不会指向错误的活动）。
+            约束：null! 表示该字段不允许为 null，必须关联到具体活动。
+            </summary>
+        </member>
+        <member name="P:Griffins.WorkFlow.EndpointDef.Port">
+             <summary>
+            活动的端口名称
+            作用：指定活动上的具体端口名称（如 “True”“False”“Next”“Error” 等），用于区分活动的不同输出 / 输入点。
+            场景：
+            对于条件判断活动（如 If 活动），可能有 “True”“False” 两个端口，分别对应条件满足和不满足的分支。
+            对于基础活动，可能只有默认端口（Port 为 null 或空字符串），表示 “默认连接点”。
+            可选性：? 表示该字段可为 null（即允许不指定端口，使用活动的默认端口）。
+             </summary>
+        </member>
+        <member name="M:Griffins.WorkFlow.EndpointDef.FromJson(Newtonsoft.JsonG.Linq.JObject)">
+            <summary>
+            从JObject反序列化
+            </summary>
+            <param name="jObject">jObject对象</param>
+        </member>
+        <member name="M:Griffins.WorkFlow.EndpointDef.ToJson">
+            <summary>
+            序列化为JObject
+            </summary>
+            <returns>jObject对象</returns>
+        </member>
+        <member name="T:Griffins.WorkFlow.IActivityDefCallBack">
+            <summary>
+            活动定义回调接口
+            </summary>
+        </member>
+        <member name="M:Griffins.WorkFlow.IActivityDefCallBack.GetVariables">
+            <summary>
+            获取变量列表
+            </summary>
+            <returns>变量列表</returns>
+        </member>
+        <member name="M:Griffins.WorkFlow.IActivityDefCallBack.GetInputs">
+            <summary>
+            获取输入定义列表
+            </summary>
+            <returns>输入定义列表</returns>
+        </member>
+        <member name="M:Griffins.WorkFlow.IActivityDefCallBack.GetOutputs">
+            <summary>
+            获取输出定义列表
+            </summary>
+            <returns>输出定义列表</returns>
+        </member>
+        <member name="T:Griffins.WorkFlow.WfFlowSwitchCase">
+            <summary>
+            Switch分支信息
+            满足指定条件的表达式对应的端口的分支信息
+            </summary>
+        </member>
+        <member name="M:Griffins.WorkFlow.WfFlowSwitchCase.#ctor">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="M:Griffins.WorkFlow.WfFlowSwitchCase.#ctor(System.String,Griffins.GfExpression)">
+            <summary>
+            
+            </summary>
+            <param name="label"></param>
+            <param name="condition"></param>
+        </member>
+        <member name="P:Griffins.WorkFlow.WfFlowSwitchCase.Label">
+            <summary>
+            端口ID
+            The label of the case.
+            </summary>
+        </member>
+        <member name="P:Griffins.WorkFlow.WfFlowSwitchCase.Condition">
+            <summary>
+            满足条件的表达式
+            The condition to evaluate.
+            </summary>
+        </member>
+        <member name="M:Griffins.WorkFlow.WfFlowSwitchCase.FromJson(Newtonsoft.JsonG.Linq.JObject)">
+            <summary>
+            
+            </summary>
+            <param name="jObject"></param>
+            <exception cref="T:System.Exception"></exception>
+        </member>
+        <member name="M:Griffins.WorkFlow.WfFlowSwitchCase.ToJson">
+            <summary>
+            序列化为 JObject
+            </summary>
+        </member>
+        <member name="T:Griffins.WorkFlow.WfFlowSwitchCaseList">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="M:Griffins.WorkFlow.WfFlowSwitchCaseList.FromJArray(Newtonsoft.JsonG.Linq.JArray)">
+            <summary>
+            从JArray反序列化
+            </summary>
+            <param name="jArray">JArray实例</param>
+        </member>
+        <member name="M:Griffins.WorkFlow.WfFlowSwitchCaseList.ToJArray">
+            <summary>
+            序列化为JArray
+            </summary>
+            <returns>JArray实例</returns>
+        </member>
+        <member name="T:Griffins.WorkFlow.WfSwitchCase">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="M:Griffins.WorkFlow.WfSwitchCase.#ctor">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="M:Griffins.WorkFlow.WfSwitchCase.#ctor(System.String,Griffins.GfExpression,Griffins.WorkFlow.ActivityDefBase)">
+            <summary>
+            
+            </summary>
+            <param name="label"></param>
+            <param name="condition"></param>
+            <param name="activity"></param>
+        </member>
+        <member name="P:Griffins.WorkFlow.WfSwitchCase.Label">
+            <summary>
+            The label of the case.
+            </summary>
+        </member>
+        <member name="P:Griffins.WorkFlow.WfSwitchCase.Condition">
+            <summary>
+            The condition to evaluate.
+            </summary>
+        </member>
+        <member name="P:Griffins.WorkFlow.WfSwitchCase.Activity">
+            <summary>
+            The activity to schedule when the condition evaluates to true.
+            </summary>
+        </member>
+        <member name="M:Griffins.WorkFlow.WfSwitchCase.FromJson(Newtonsoft.JsonG.Linq.JObject)">
+            <summary>
+            
+            </summary>
+            <param name="jObject"></param>
+            <exception cref="T:System.Exception"></exception>
+        </member>
+        <member name="M:Griffins.WorkFlow.WfSwitchCase.ToJson">
+            <summary>
+            序列化为 JObject
+            </summary>
+        </member>
+        <member name="T:Griffins.WorkFlow.WfSwitchCaseList">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="M:Griffins.WorkFlow.WfSwitchCaseList.FromJArray(Newtonsoft.JsonG.Linq.JArray)">
+            <summary>
+            从JArray反序列化
+            </summary>
+            <param name="jArray">JArray实例</param>
+        </member>
+        <member name="M:Griffins.WorkFlow.WfSwitchCaseList.ToJArray">
+            <summary>
+            序列化为JArray
+            </summary>
+            <returns>JArray实例</returns>
+        </member>
+        <member name="T:Griffins.WorkFlow.WfSwitchMode">
+            <summary>
+            switch模式.
+            </summary>
+        </member>
+        <member name="F:Griffins.WorkFlow.WfSwitchMode.MatchFirst">
+            <summary>
+            返回第一个满足条件的结果
+            </summary>
+        </member>
+        <member name="F:Griffins.WorkFlow.WfSwitchMode.MatchAny">
+            <summary>
+            返回所有满足条件的结果
+            </summary>
+        </member>
+        <member name="T:Griffins.WorkFlow.BreakActivityDef">
+             <summary>
+            Break活动
+             </summary>
+        </member>
+        <member name="M:Griffins.WorkFlow.BreakActivityDef.#ctor">
+            <summary>
+             创建 BreakActivityDef 新实例
+            </summary>
+        </member>
+        <member name="M:Griffins.WorkFlow.BreakActivityDef.#ctor(System.String)">
+            <summary>
+            创建 BreakActivityDef 新实例
+            </summary>
+            <param name="id">活动唯一标识</param>
+        </member>
+        <member name="F:Griffins.WorkFlow.BreakActivityDef.ActivityType">
+            <summary>
+            活动类型常量
+            </summary>
+        </member>
+        <member name="M:Griffins.WorkFlow.BreakActivityDef.GetActivityType">
+            <summary>
+            获取活动类型
+            </summary>
+            <returns>活动类型</returns>
+        </member>
+        <member name="M:Griffins.WorkFlow.BreakActivityDef._FromJson(Newtonsoft.JsonG.Linq.JObject)">
+            <summary>
+            从JObject反序列化
+            </summary>
+        </member>
+        <member name="M:Griffins.WorkFlow.BreakActivityDef._ToJson(Newtonsoft.JsonG.Linq.JObject)">
+            <summary>
+            序列化
+            </summary>
+            <param name="jObject">json对象</param>
+        </member>
+        <member name="T:Griffins.WorkFlow.DelayActivityDef">
+             <summary>
+            延迟指定时间的活动
+             </summary>
+        </member>
+        <member name="M:Griffins.WorkFlow.DelayActivityDef.#ctor">
+            <summary>
+             创建 GfDelayActivityDef 新实例
+            </summary>
+        </member>
+        <member name="M:Griffins.WorkFlow.DelayActivityDef.#ctor(System.String)">
+            <summary>
+            创建 GfDelayActivityDef 新实例
+            </summary>
+            <param name="id">活动唯一标识</param>
+        </member>
+        <member name="F:Griffins.WorkFlow.DelayActivityDef.ActivityType">
+            <summary>
+            活动类型常量
+            </summary>
+        </member>
+        <member name="M:Griffins.WorkFlow.DelayActivityDef.GetActivityType">
+            <summary>
+            获取活动类型
+            </summary>
+            <returns>活动类型</returns>
+        </member>
+        <member name="P:Griffins.WorkFlow.DelayActivityDef.DelayTime">
+            <summary>
+            延迟的时间（毫秒）
+            </summary>
+        </member>
+        <member name="M:Griffins.WorkFlow.DelayActivityDef._FromJson(Newtonsoft.JsonG.Linq.JObject)">
+            <summary>
+            从JObject反序列化
+            </summary>
+            <param name="jObject">JObject对象</param>
+        </member>
+        <member name="M:Griffins.WorkFlow.DelayActivityDef._ToJson(Newtonsoft.JsonG.Linq.JObject)">
+            <summary>
+            序列化
+            </summary>
+            <param name="jObject">json对象</param>
+        </member>
+        <member name="M:Griffins.WorkFlow.DelayActivityDef._Check(System.Collections.Generic.List{System.String})">
+            <summary>
+            检查活动数据合法性：延时时间必须大于0
+            </summary>
+            <param name="errMsg">错误信息</param>
+            <returns>节点数据检查结果</returns>
+        </member>
+        <member name="T:Griffins.WorkFlow.EndActivityDef">
+             <summary>
+            End活动,标记流程图的结束，使流程图完成
+             </summary>
+        </member>
+        <member name="M:Griffins.WorkFlow.EndActivityDef.#ctor">
+            <summary>
+             创建 EndActivityDef 新实例
+            </summary>
+        </member>
+        <member name="M:Griffins.WorkFlow.EndActivityDef.#ctor(System.String)">
+            <summary>
+            创建 EndActivityDef 新实例
+            </summary>
+            <param name="id">活动唯一标识</param>
+        </member>
+        <member name="F:Griffins.WorkFlow.EndActivityDef.ActivityType">
+            <summary>
+            活动类型常量
+            </summary>
+        </member>
+        <member name="M:Griffins.WorkFlow.EndActivityDef.GetActivityType">
+            <summary>
+            获取活动类型
+            </summary>
+            <returns>活动类型</returns>
+        </member>
+        <member name="M:Griffins.WorkFlow.EndActivityDef._FromJson(Newtonsoft.JsonG.Linq.JObject)">
+            <summary>
+            从JObject反序列化
+            </summary>
+        </member>
+        <member name="M:Griffins.WorkFlow.EndActivityDef._ToJson(Newtonsoft.JsonG.Linq.JObject)">
+            <summary>
+            序列化
+            </summary>
+            <param name="jObject">json对象</param>
+        </member>
+        <member name="T:Griffins.WorkFlow.GenCsScriptActivityDef">
+            <summary>
+            通用C#脚本活动定义
+            </summary>
+        </member>
+        <member name="M:Griffins.WorkFlow.GenCsScriptActivityDef.#ctor">
+            <summary>
+            创建 GfCsScriptActivityDef 新实例
+            </summary>
+        </member>
+        <member name="M:Griffins.WorkFlow.GenCsScriptActivityDef.#ctor(System.String)">
+            <summary>
+            创建 GfCsScriptActivityDef 新实例
+            </summary>
+            <param name="id">活动唯一标识</param>
+        </member>
+        <member name="F:Griffins.WorkFlow.GenCsScriptActivityDef.ActivityType">
+            <summary>
+            活动类型常量
+            </summary>
+        </member>
+        <member name="M:Griffins.WorkFlow.GenCsScriptActivityDef.GetActivityType">
+            <summary>
+            获取活动类型
+            </summary>
+            <returns>活动类型</returns>
+        </member>
+        <member name="T:Griffins.WorkFlow.GenericGfScriptExectorGlobalsObjDef">
+            <summary>
+             通用脚本执行对象使用的全局对象定义
+             只定义方法，不用实现。用于脚本引擎校验语法
+            </summary>
+        </member>
+        <member name="M:Griffins.WorkFlow.GenericGfScriptExectorGlobalsObjDef.#ctor">
+            <summary>
+            构造
+            </summary>
+        </member>
+        <member name="M:Griffins.WorkFlow.GenericGfScriptExectorGlobalsObjDef.GetVariableValue(System.String)">
+            <summary>
+            获取工作流变量
+            </summary>
+            <param name="id">变量ID</param>
+            <returns></returns>
+        </member>
+        <member name="M:Griffins.WorkFlow.GenericGfScriptExectorGlobalsObjDef.SetVariableValue(System.String,System.Object)">
+            <summary>
+            设置工作流变量
+            </summary>
+            <param name="id">变量ID</param>
+            <param name="value">变量值</param>
+        </member>
+        <member name="M:Griffins.WorkFlow.GenericGfScriptExectorGlobalsObjDef.GetInputValue(System.String)">
+            <summary>
+            获取输入变量值
+            </summary>
+            <param name="id">输入变量ID</param>
+            <returns></returns>
+        </member>
+        <member name="M:Griffins.WorkFlow.GenericGfScriptExectorGlobalsObjDef.GetOutputVariable(System.String)">
+            <summary>
+            获取指定输出变量ID的输出变量
+            </summary>
+            <param name="id">指定输出变量ID</param>
+            <returns>输出变量</returns>
+        </member>
+        <member name="M:Griffins.WorkFlow.GenericGfScriptExectorGlobalsObjDef.SetOutputVariable(System.String,System.Object)">
+            <summary>
+            设置指定输出变量ID的输出变量值
+            </summary>
+            <param name="id">指定输出变量ID</param>
+            <param name="value">输出变量值</param>
+        </member>
+        <member name="T:Griffins.WorkFlow.GfCsScriptActivityDef">
+            <summary>
+            高飞C#脚本活动定义
+            </summary>
+        </member>
+        <member name="M:Griffins.WorkFlow.GfCsScriptActivityDef.#ctor">
+            <summary>
+             创建 GfCsScriptActivityDef 新实例
+            </summary>
+        </member>
+        <member name="M:Griffins.WorkFlow.GfCsScriptActivityDef.#ctor(System.String)">
+            <summary>
+            创建 GfCsScriptActivityDef 新实例
+            </summary>
+            <param name="id">活动唯一标识</param>
+        </member>
+        <member name="F:Griffins.WorkFlow.GfCsScriptActivityDef.ActivityType">
+            <summary>
+            活动类型常量
+            </summary>
+        </member>
+        <member name="M:Griffins.WorkFlow.GfCsScriptActivityDef.GetActivityType">
+            <summary>
+            获取活动类型
+            </summary>
+            <returns>活动类型</returns>
+        </member>
+        <member name="P:Griffins.WorkFlow.GfCsScriptActivityDef.Script">
+            <summary>
+            脚本
+            </summary>
+        </member>
+        <member name="M:Griffins.WorkFlow.GfCsScriptActivityDef._FromJson(Newtonsoft.JsonG.Linq.JObject)">
+            <summary>
+            从JObject反序列化
+            </summary>
+            <param name="jObject">JObject对象</param>
+        </member>
+        <member name="M:Griffins.WorkFlow.GfCsScriptActivityDef._ToJson(Newtonsoft.JsonG.Linq.JObject)">
+            <summary>
+            序列化
+            </summary>
+            <param name="jObject">json对象</param>
+        </member>
+        <member name="M:Griffins.WorkFlow.GfCsScriptActivityDef._Check(System.Collections.Generic.List{System.String})">
+            <summary>
+            检查活动数据合法性：脚本不能为空
+            </summary>
+            <param name="errMsg">错误信息</param>
+            <returns>节点数据检查结果</returns>
+        </member>
+        <member name="T:Griffins.WorkFlow.GfExpressionActivityDef">
+            <summary>
+            表达式活动定义
+            </summary>
+        </member>
+        <member name="M:Griffins.WorkFlow.GfExpressionActivityDef.#ctor">
+            <summary>
+             创建 GfExpressionActivityDef 新实例
+            </summary>
+        </member>
+        <member name="M:Griffins.WorkFlow.GfExpressionActivityDef.#ctor(System.String)">
+            <summary>
+            创建 GfExpressionActivityDef 新实例
+            </summary>
+            <param name="id">活动唯一标识</param>
+        </member>
+        <member name="F:Griffins.WorkFlow.GfExpressionActivityDef.ActivityType">
+            <summary>
+            活动类型常量
+            </summary>
+        </member>
+        <member name="M:Griffins.WorkFlow.GfExpressionActivityDef.GetActivityType">
+            <summary>
+            获取活动类型
+            </summary>
+            <returns>活动类型</returns>
+        </member>
+        <member name="P:Griffins.WorkFlow.GfExpressionActivityDef.ExpressionText">
+            <summary>
+            表达式文本
+            </summary>
+        </member>
+        <member name="M:Griffins.WorkFlow.GfExpressionActivityDef._FromJson(Newtonsoft.JsonG.Linq.JObject)">
+            <summary>
+            从JObject反序列化
+            </summary>
+            <param name="jObject">JObject对象</param>
+        </member>
+        <member name="M:Griffins.WorkFlow.GfExpressionActivityDef._ToJson(Newtonsoft.JsonG.Linq.JObject)">
+            <summary>
+            序列化
+            </summary>
+            <param name="jObject">json对象</param>
+        </member>
+        <member name="M:Griffins.WorkFlow.GfExpressionActivityDef._Check(System.Collections.Generic.List{System.String})">
+            <summary>
+            检查活动数据合法性：表达式不能为空
+            </summary>
+            <param name="errMsg">错误信息</param>
+            <returns>节点数据检查结果</returns>
+        </member>
+        <member name="T:Griffins.WorkFlow.ScriptActivityDefBase">
+            <summary>
+            脚本活动定义基类
+            </summary>
+        </member>
+        <member name="M:Griffins.WorkFlow.ScriptActivityDefBase.#ctor">
+            <summary>
+            创建 ScriptActivityDefBase 新实例
+            </summary>
+        </member>
+        <member name="M:Griffins.WorkFlow.ScriptActivityDefBase.#ctor(System.String)">
+            <summary>
+            创建 ScriptActivityDefBase 新实例
+            </summary>
+            <param name="id">活动唯一标识</param>
+        </member>
+        <member name="P:Griffins.WorkFlow.ScriptActivityDefBase.Script">
+            <summary>
+            脚本内容
+            </summary>
+        </member>
+        <member name="P:Griffins.WorkFlow.ScriptActivityDefBase.DataType">
+            <summary>
+             脚本执行返回值的数据类型
+            未知：表示无返回值void
+            </summary>
+        </member>
+        <member name="M:Griffins.WorkFlow.ScriptActivityDefBase._FromJson(Newtonsoft.JsonG.Linq.JObject)">
+            <summary>
+            从JObject反序列化
+            </summary>
+        </member>
+        <member name="M:Griffins.WorkFlow.ScriptActivityDefBase._ToJson(Newtonsoft.JsonG.Linq.JObject)">
+            <summary>
+            序列化
+            </summary>
+            <param name="jObject">json对象</param>
+        </member>
+        <member name="M:Griffins.WorkFlow.ScriptActivityDefBase._Check(System.Collections.Generic.List{System.String})">
+            <summary>
+            检查活动数据合法性：脚本不能为空
+            </summary>
+            <param name="errMsg">错误信息列表</param>
+            <returns>节点数据检查结果</returns>
+        </member>
+        <member name="T:Griffins.WorkFlow.StartActivityDef">
+             <summary>
+            Start活动,标志流程图开始的里程碑活动
+             </summary>
+        </member>
+        <member name="M:Griffins.WorkFlow.StartActivityDef.#ctor">
+            <summary>
+             创建 StartActivityDef 新实例
+            </summary>
+        </member>
+        <member name="M:Griffins.WorkFlow.StartActivityDef.#ctor(System.String)">
+            <summary>
+            创建 StartActivityDef 新实例
+            </summary>
+            <param name="id">活动唯一标识</param>
+        </member>
+        <member name="F:Griffins.WorkFlow.StartActivityDef.ActivityType">
+            <summary>
+            活动类型常量
+            </summary>
+        </member>
+        <member name="M:Griffins.WorkFlow.StartActivityDef.GetActivityType">
+            <summary>
+            获取活动类型
+            </summary>
+            <returns>活动类型</returns>
+        </member>
+        <member name="M:Griffins.WorkFlow.StartActivityDef._FromJson(Newtonsoft.JsonG.Linq.JObject)">
+            <summary>
+            从JObject反序列化
+            </summary>
+        </member>
+        <member name="M:Griffins.WorkFlow.StartActivityDef._ToJson(Newtonsoft.JsonG.Linq.JObject)">
+            <summary>
+            序列化
+            </summary>
+            <param name="jObject">json对象</param>
+        </member>
+        <member name="T:Griffins.WorkFlow.TerminateWFActivityDef">
+             <summary>
+            终止工作流活动：终止整个工作流
+             </summary>
+        </member>
+        <member name="M:Griffins.WorkFlow.TerminateWFActivityDef.#ctor">
+            <summary>
+             创建 TerminateWFActivityDef 新实例
+            </summary>
+        </member>
+        <member name="M:Griffins.WorkFlow.TerminateWFActivityDef.#ctor(System.String)">
+            <summary>
+            创建 TerminateWFActivityDef 新实例
+            </summary>
+            <param name="id">活动唯一标识</param>
+        </member>
+        <member name="F:Griffins.WorkFlow.TerminateWFActivityDef.ActivityType">
+            <summary>
+            活动类型常量
+            </summary>
+        </member>
+        <member name="M:Griffins.WorkFlow.TerminateWFActivityDef.GetActivityType">
+            <summary>
+            获取活动类型
+            </summary>
+            <returns>活动类型</returns>
+        </member>
+        <member name="M:Griffins.WorkFlow.TerminateWFActivityDef._FromJson(Newtonsoft.JsonG.Linq.JObject)">
+            <summary>
+            从JObject反序列化
+            </summary>
+        </member>
+        <member name="M:Griffins.WorkFlow.TerminateWFActivityDef._ToJson(Newtonsoft.JsonG.Linq.JObject)">
+            <summary>
+            序列化
+            </summary>
+            <param name="jObject">json对象</param>
+        </member>
+        <member name="T:Griffins.WorkFlow.ReturnInputActivityDef">
+            <summary>
+            获取输入变量值 执⾏功能:输出返回工作流的输入参数的值
+            </summary>
+        </member>
+        <member name="P:Griffins.WorkFlow.ReturnInputActivityDef.InputVariableID">
+            <summary>
+             要获取的工作流输入参数ID
+            </summary>
+        </member>
+        <member name="F:Griffins.WorkFlow.ReturnInputActivityDef.ActivityType">
+            <summary>
+            活动类型常量
+            </summary>
+        </member>
+        <member name="M:Griffins.WorkFlow.ReturnInputActivityDef.GetActivityType">
+            <summary>
+            获取活动类型
+            </summary>
+            <returns>活动类型</returns>
+        </member>
+        <member name="M:Griffins.WorkFlow.ReturnInputActivityDef._FromJson(Newtonsoft.JsonG.Linq.JObject)">
+            <summary>
+            从JObject反序列化
+            </summary>
+        </member>
+        <member name="M:Griffins.WorkFlow.ReturnInputActivityDef._ToJson(Newtonsoft.JsonG.Linq.JObject)">
+            <summary>
+            序列化
+            </summary>
+            <param name="jObject">json对象</param>
+        </member>
+        <member name="M:Griffins.WorkFlow.ReturnInputActivityDef._Check(System.Collections.Generic.List{System.String})">
+            <summary>
+            检查活动数据合法性：要获取的输入变量必须选择
+            </summary>
+            <param name="errMsg">错误信息</param>
+            <returns>节点数据检查结果</returns>
+        </member>
+        <member name="T:Griffins.WorkFlow.ReturnVariableActivityDef">
+            <summary>
+            获取变量 执行功能：输出返回工作流中指定变量ID的变量值 
+            </summary>
+        </member>
+        <member name="P:Griffins.WorkFlow.ReturnVariableActivityDef.VariableID">
+            <summary>
+             要获取的变量ID
+             工作流中定义的变量
+            </summary>
+        </member>
+        <member name="F:Griffins.WorkFlow.ReturnVariableActivityDef.ActivityType">
+            <summary>
+            活动类型常量
+            </summary>
+        </member>
+        <member name="M:Griffins.WorkFlow.ReturnVariableActivityDef.GetActivityType">
+            <summary>
+            获取活动类型
+            </summary>
+            <returns>活动类型</returns>
+        </member>
+        <member name="M:Griffins.WorkFlow.ReturnVariableActivityDef._FromJson(Newtonsoft.JsonG.Linq.JObject)">
+            <summary>
+            从JObject反序列化
+            </summary>
+        </member>
+        <member name="M:Griffins.WorkFlow.ReturnVariableActivityDef._ToJson(Newtonsoft.JsonG.Linq.JObject)">
+            <summary>
+            序列化
+            </summary>
+            <param name="jObject">json对象</param>
+        </member>
+        <member name="M:Griffins.WorkFlow.ReturnVariableActivityDef._Check(System.Collections.Generic.List{System.String})">
+            <summary>
+            检查活动数据合法性：要获取的变量必须选择
+            </summary>
+            <param name="errMsg">错误信息</param>
+            <returns>节点数据检查结果</returns>
+        </member>
+        <member name="T:Griffins.WorkFlow.SetOutputActivityDef">
+            <summary>
+             设置输出变量
+            </summary>
+        </member>
+        <member name="M:Griffins.WorkFlow.SetOutputActivityDef.#ctor">
+            <summary>
+             创建 SetOutputActivityDef 新实例
+            </summary>
+        </member>
+        <member name="M:Griffins.WorkFlow.SetOutputActivityDef.#ctor(System.String)">
+            <summary>
+            创建 SetOutputActivityDef 新实例
+            </summary>
+            <param name="id">活动唯一标识</param>
+        </member>
+        <member name="F:Griffins.WorkFlow.SetOutputActivityDef.ActivityType">
+            <summary>
+            活动类型常量
+            </summary>
+        </member>
+        <member name="M:Griffins.WorkFlow.SetOutputActivityDef.GetActivityType">
+            <summary>
+            获取活动类型
+            </summary>
+            <returns>活动类型</returns>
+        </member>
+        <member name="P:Griffins.WorkFlow.SetOutputActivityDef.OutputVariableID">
+            <summary>
+             工作流的输出变量ID
+            </summary>
+        </member>
+        <member name="P:Griffins.WorkFlow.SetOutputActivityDef.SetMode">
+            <summary>
+            设置方式
+            </summary>
+        </member>
+        <member name="P:Griffins.WorkFlow.SetOutputActivityDef.SpecifiedValue">
+            <summary>
+            变量值
+            在设置方式为“指定值”时有效
+            </summary>
+        </member>
+        <member name="M:Griffins.WorkFlow.SetOutputActivityDef._FromJson(Newtonsoft.JsonG.Linq.JObject)">
+            <summary>
+            从JObject反序列化
+            </summary>
+        </member>
+        <member name="M:Griffins.WorkFlow.SetOutputActivityDef._ToJson(Newtonsoft.JsonG.Linq.JObject)">
+            <summary>
+            序列化
+            </summary>
+            <param name="jObject">json对象</param>
+        </member>
+        <member name="M:Griffins.WorkFlow.SetOutputActivityDef.specifiedValueToJson(Newtonsoft.JsonG.Linq.JObject)">
+             <summary>
+            序列化指定值
+             </summary>
+             <param name="jObject"></param>
+        </member>
+        <member name="M:Griffins.WorkFlow.SetOutputActivityDef.specifiedValueFromJson(Newtonsoft.JsonG.Linq.JObject)">
+            <summary>
+            从JObject反序列化指定值
+            </summary>
+            <param name="jObject"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Griffins.WorkFlow.SetOutputActivityDef.inferBaseDataType(System.Object)">
+            <summary>
+            根据指定值自动推断GriffinsBaseDataType
+            </summary>
+        </member>
+        <member name="M:Griffins.WorkFlow.SetOutputActivityDef._Check(System.Collections.Generic.List{System.String})">
+            <summary>
+            检查活动数据合法性：输出变量必须选择
+            </summary>
+            <param name="errMsg">错误信息</param>
+            <returns>节点数据检查结果</returns>
+        </member>
+        <member name="T:Griffins.WorkFlow.SetVariableActivityDef">
+            <summary>
+            设置变量（为工作流变量赋值）
+            </summary>
+        </member>
+        <member name="M:Griffins.WorkFlow.SetVariableActivityDef.#ctor">
+            <summary>
+            创建 SetVariableActivityDef 新实例
+            </summary>
+        </member>
+        <member name="M:Griffins.WorkFlow.SetVariableActivityDef.#ctor(System.String)">
+            <summary>
+            创建 SetVariableActivityDef 新实例
+            </summary>
+            <param name="id">活动唯一标识</param>
+        </member>
+        <member name="F:Griffins.WorkFlow.SetVariableActivityDef.ActivityType">
+            <summary>
+            活动类型常量
+            </summary>
+        </member>
+        <member name="M:Griffins.WorkFlow.SetVariableActivityDef.GetActivityType">
+            <summary>
+            获取活动类型
+            </summary>
+            <returns>活动类型</returns>
+        </member>
+        <member name="P:Griffins.WorkFlow.SetVariableActivityDef.VariableID">
+            <summary>
+            变量ID
+            工作流中定义的变量
+            </summary>
+        </member>
+        <member name="P:Griffins.WorkFlow.SetVariableActivityDef.SetMode">
+            <summary>
+            设置方式
+            </summary>
+        </member>
+        <member name="P:Griffins.WorkFlow.SetVariableActivityDef.SpecifiedValue">
+            <summary>
+            变量值
+            在设置方式为“指定值”时有效
+            </summary>
+        </member>
+        <member name="M:Griffins.WorkFlow.SetVariableActivityDef._FromJson(Newtonsoft.JsonG.Linq.JObject)">
+            <summary>
+            从JObject反序列化
+            </summary>
+        </member>
+        <member name="M:Griffins.WorkFlow.SetVariableActivityDef._ToJson(Newtonsoft.JsonG.Linq.JObject)">
+            <summary>
+            序列化
+            </summary>
+            <param name="jObject">json对象</param>
+        </member>
+        <member name="M:Griffins.WorkFlow.SetVariableActivityDef._Check(System.Collections.Generic.List{System.String})">
+            <summary>
+            检查活动数据合法性：目标变量必须选择
+            </summary>
+            <param name="errMsg">错误信息</param>
+            <returns>节点数据检查结果</returns>
+        </member>
+        <member name="M:Griffins.WorkFlow.SetVariableActivityDef.specifiedValueToJson(Newtonsoft.JsonG.Linq.JObject)">
+             <summary>
+            序列化指定值
+             </summary>
+             <param name="jObject"></param>
+        </member>
+        <member name="M:Griffins.WorkFlow.SetVariableActivityDef.specifiedValueFromJson(Newtonsoft.JsonG.Linq.JObject)">
+            <summary>
+            从JObject反序列化指定值
+            </summary>
+            <param name="jObject"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Griffins.WorkFlow.SetVariableActivityDef.inferBaseDataType(System.Object)">
+            <summary>
+            根据指定值自动推断GriffinsBaseDataType
+            </summary>
+        </member>
+        <member name="T:Griffins.WorkFlow.CommandExecuteActivityDef">
+            <summary>
+            通用命令执行活动
+            用于执行外部分类下指定ID的业务命令
+            </summary>
+        </member>
+        <member name="F:Griffins.WorkFlow.CommandExecuteActivityDef.ActivityType">
+            <summary>
+            活动类型常量标识，引擎识别用
+            </summary>
+        </member>
+        <member name="M:Griffins.WorkFlow.CommandExecuteActivityDef.#ctor">
+            <summary>
+            无参构造
+            </summary>
+        </member>
+        <member name="M:Griffins.WorkFlow.CommandExecuteActivityDef.#ctor(System.String)">
+            <summary>
+            带局部活动ID构造函数
+            </summary>
+            <param name="id">当前活动在父容器内局部唯一ID</param>
+        </member>
+        <member name="P:Griffins.WorkFlow.CommandExecuteActivityDef.CommandCategoryId">
+            <summary>
+            命令分类ID
+            </summary>
+        </member>
+        <member name="P:Griffins.WorkFlow.CommandExecuteActivityDef.CommandId">
+            <summary>
+            命令ID
+            </summary>
+        </member>
+        <member name="P:Griffins.WorkFlow.CommandExecuteActivityDef.ParamSource">
+            <summary>
+            设置方式
+            </summary>
+        </member>
+        <member name="P:Griffins.WorkFlow.CommandExecuteActivityDef.CommandParam">
+            <summary>
+            命令参数
+            在设置方式为“指定值”时有效
+            </summary>
+        </member>
+        <member name="M:Griffins.WorkFlow.CommandExecuteActivityDef.GetActivityType">
+            <summary>
+            获取活动类型标识
+            </summary>
+            <returns>固定返回通用命令活动类型字符串</returns>
+        </member>
+        <member name="M:Griffins.WorkFlow.CommandExecuteActivityDef._FromJson(Newtonsoft.JsonG.Linq.JObject)">
+            <summary>
+            从JObject反序列化
+            </summary>
+        </member>
+        <member name="M:Griffins.WorkFlow.CommandExecuteActivityDef._ToJson(Newtonsoft.JsonG.Linq.JObject)">
+            <summary>
+            序列化
+            </summary>
+            <param name="jObject">json对象</param>
+        </member>
+        <member name="M:Griffins.WorkFlow.CommandExecuteActivityDef.commandParamToJson(Newtonsoft.JsonG.Linq.JObject)">
+             <summary>
+            序列化指定值
+             </summary>
+             <param name="jObject"></param>
+        </member>
+        <member name="M:Griffins.WorkFlow.CommandExecuteActivityDef.commandParamFromJson(Newtonsoft.JsonG.Linq.JObject)">
+            <summary>
+            从JObject反序列化指定值
+            </summary>
+            <param name="jObject"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Griffins.WorkFlow.CommandExecuteActivityDef.inferBaseDataType(System.Object)">
+            <summary>
+            根据指定值自动推断GriffinsBaseDataType
+            </summary>
+        </member>
+        <member name="M:Griffins.WorkFlow.CommandExecuteActivityDef._Check(System.Collections.Generic.List{System.String})">
+            <summary>
+            检查活动数据合法性：命令分类和命令必须配置
+            </summary>
+            <param name="errMsg">错误信息</param>
+            <returns>节点数据检查结果</returns>
+        </member>
+        <member name="T:Griffins.WorkFlow.WriteLineActivityDef">
+             <summary>
+            工作台信息打印（控制台输出）
+             </summary>
+        </member>
+        <member name="M:Griffins.WorkFlow.WriteLineActivityDef.#ctor">
+            <summary>
+             创建 WriteLineActivityDef 新实例
+            </summary>
+        </member>
+        <member name="M:Griffins.WorkFlow.WriteLineActivityDef.#ctor(System.String)">
+            <summary>
+            创建 WriteLineActivityDef 新实例
+            </summary>
+            <param name="id">活动唯一标识</param>
+        </member>
+        <member name="F:Griffins.WorkFlow.WriteLineActivityDef.ActivityType">
+            <summary>
+            活动类型常量
+            </summary>
+        </member>
+        <member name="M:Griffins.WorkFlow.WriteLineActivityDef.GetActivityType">
+            <summary>
+            获取活动类型
+            </summary>
+            <returns>活动类型</returns>
+        </member>
+        <member name="P:Griffins.WorkFlow.WriteLineActivityDef.TextExpression">
+            <summary>
+            输出的文本信息表达式
+            </summary>
+        </member>
+        <member name="M:Griffins.WorkFlow.WriteLineActivityDef._FromJson(Newtonsoft.JsonG.Linq.JObject)">
+            <summary>
+            从JObject反序列化
+            </summary>
+            <param name="jObject">JObject对象</param>
+        </member>
+        <member name="M:Griffins.WorkFlow.WriteLineActivityDef._ToJson(Newtonsoft.JsonG.Linq.JObject)">
+            <summary>
+            序列化
+            </summary>
+            <param name="jObject">json对象</param>
+        </member>
+        <member name="M:Griffins.WorkFlow.WriteLineActivityDef._Check(System.Collections.Generic.List{System.String})">
+            <summary>
+            检查活动数据合法性
+            </summary>
+            <param name="errMsg">错误信息</param>
+            <returns>活动数据检查结果</returns>
+        </member>
+        <member name="T:Griffins.WorkFlow.FlowDecisionActivityDef">
+            <summary>
+            IfElse 分支活动
+            用于评估布尔条件，并根据结果返回 "True" 或 "False" 分支，类似编程语言中的 if-else。
+            </summary>
+        </member>
+        <member name="M:Griffins.WorkFlow.FlowDecisionActivityDef.#ctor">
+            <summary>
+             创建 FlowDecisionActivityDef 新实例
+            </summary>
+        </member>
+        <member name="M:Griffins.WorkFlow.FlowDecisionActivityDef.#ctor(System.String)">
+            <summary>
+            创建 FlowDecisionActivityDef 新实例
+            </summary>
+            <param name="id">活动唯一标识</param>
+        </member>
+        <member name="F:Griffins.WorkFlow.FlowDecisionActivityDef.ActivityType">
+            <summary>
+            活动类型常量
+            </summary>
+        </member>
+        <member name="M:Griffins.WorkFlow.FlowDecisionActivityDef.GetActivityType">
+            <summary>
+            获取活动类型
+            </summary>
+            <returns>活动类型</returns>
+        </member>
+        <member name="P:Griffins.WorkFlow.FlowDecisionActivityDef.Condition">
+            <summary>
+            布尔条件表达式
+            </summary>
+        </member>
+        <member name="M:Griffins.WorkFlow.FlowDecisionActivityDef._FromJson(Newtonsoft.JsonG.Linq.JObject)">
+            <summary>
+            从JObject反序列化
+            </summary>
+        </member>
+        <member name="M:Griffins.WorkFlow.FlowDecisionActivityDef._ToJson(Newtonsoft.JsonG.Linq.JObject)">
+            <summary>
+            序列化
+            </summary>
+            <param name="jObject">json对象</param>
+        </member>
+        <member name="M:Griffins.WorkFlow.FlowDecisionActivityDef._Check(System.Collections.Generic.List{System.String})">
+            <summary>
+            检查活动数据合法性：条件表达式必须配置
+            </summary>
+            <param name="errMsg">错误信息</param>
+            <returns>节点数据检查结果</returns>
+        </member>
+        <member name="T:Griffins.WorkFlow.SwitchActivityDef">
+            <summary>
+             根据不同的条件进入不同的分支，有点类似C#中“Switch”
+            </summary>
+        </member>
+        <member name="M:Griffins.WorkFlow.SwitchActivityDef.#ctor">
+            <summary>
+             创建 GfSwitchActivityDef 新实例
+            </summary>
+        </member>
+        <member name="M:Griffins.WorkFlow.SwitchActivityDef.#ctor(System.String)">
+            <summary>
+            创建 GfSwitchActivityDef 新实例
+            </summary>
+            <param name="id">活动唯一标识</param>
+        </member>
+        <member name="F:Griffins.WorkFlow.SwitchActivityDef.ActivityType">
+            <summary>
+            活动类型常量
+            </summary>
+        </member>
+        <member name="M:Griffins.WorkFlow.SwitchActivityDef.GetActivityType">
+            <summary>
+            获取活动类型
+            </summary>
+            <returns>活动类型</returns>
+        </member>
+        <member name="P:Griffins.WorkFlow.SwitchActivityDef.Cases">
+            <summary>
+            要迭代的值集
+            </summary>
+        </member>
+        <member name="M:Griffins.WorkFlow.SwitchActivityDef._FromJson(Newtonsoft.JsonG.Linq.JObject)">
+            <summary>
+            从JObject反序列化
+            </summary>
+        </member>
+        <member name="M:Griffins.WorkFlow.SwitchActivityDef._ToJson(Newtonsoft.JsonG.Linq.JObject)">
+            <summary>
+            序列化
+            </summary>
+            <param name="jObject">json对象</param>
+        </member>
+        <member name="M:Griffins.WorkFlow.SwitchActivityDef._Check(System.Collections.Generic.List{System.String})">
+            <summary>
+            检查活动数据合法性：Case 端口名/条件表达式必须配置，且端口名不能重复
+            </summary>
+            <param name="errMsg">错误信息</param>
+            <returns>节点数据检查结果</returns>
+        </member>
+        <member name="T:Griffins.WorkFlow.GroupWaitActivityDef">
+            <summary>
+            组等待活动：同时监听多条同步信号，支持等待全部/任意一条触发
+            </summary>
+        </member>
+        <member name="F:Griffins.WorkFlow.GroupWaitActivityDef.ActivityType">
+            <summary>
+            活动类型标识
+            </summary>
+        </member>
+        <member name="M:Griffins.WorkFlow.GroupWaitActivityDef.#ctor">
+            <summary>
+            创建 GroupWaitActivityDef 新实例
+            </summary>
+        </member>
+        <member name="M:Griffins.WorkFlow.GroupWaitActivityDef.#ctor(System.String)">
+            <summary>
+            创建 GroupWaitActivityDef 新实例
+            </summary>
+            <param name="id"></param>
+        </member>
+        <member name="P:Griffins.WorkFlow.GroupWaitActivityDef.SyncList">
+            <summary>
+            同步信号列表
+            </summary>
+        </member>
+        <member name="P:Griffins.WorkFlow.GroupWaitActivityDef.DelayTime">
+            <summary>
+            超时时间（毫秒）
+            </summary>
+        </member>
+        <member name="P:Griffins.WorkFlow.GroupWaitActivityDef.WaitMode">
+            <summary>
+            等待方式：等待全部 / 等待任意一个
+            </summary>
+        </member>
+        <member name="M:Griffins.WorkFlow.GroupWaitActivityDef.GetActivityType">
+            <summary>
+            获取活动类型
+            </summary>
+            <returns>活动类型</returns>
+        </member>
+        <member name="M:Griffins.WorkFlow.GroupWaitActivityDef._FromJson(Newtonsoft.JsonG.Linq.JObject)">
+            <summary>
+            从JObject反序列化
+            </summary>
+            <param name="jObject">JObject对象</param>
+        </member>
+        <member name="M:Griffins.WorkFlow.GroupWaitActivityDef._ToJson(Newtonsoft.JsonG.Linq.JObject)">
+            <summary>
+            序列化为JObject
+            </summary>
+            <param name="jObject">json对象</param>
+        </member>
+        <member name="M:Griffins.WorkFlow.GroupWaitActivityDef._Check(System.Collections.Generic.List{System.String})">
+            <summary>
+            检查活动数据合法性：同步信号列表至少配置一项，且每项同步ID有效
+            </summary>
+            <param name="errMsg">错误信息</param>
+            <returns>节点数据检查结果</returns>
+        </member>
+        <member name="T:Griffins.WorkFlow.SyncItemDef">
+            <summary>
+            单个同步项定义（组等待内一条同步配置）
+            </summary>
+        </member>
+        <member name="P:Griffins.WorkFlow.SyncItemDef.SyncId">
+            <summary>
+            同步唯一标识，与Wait/GroupWait节点的SyncId匹配
+            复位操作会清除该ID对应的同步阻塞状态
+            </summary>
+        </member>
+        <member name="P:Griffins.WorkFlow.SyncItemDef.SyncType">
+            <summary>
+            同步类型：系统级 / 工作流级
+            </summary>
+        </member>
+        <member name="M:Griffins.WorkFlow.SyncItemDef.FromJson(Newtonsoft.JsonG.Linq.JObject)">
+            <summary>
+            序列化为JObject
+            </summary>
+            <param name="jObject">json对象</param>
+        </member>
+        <member name="M:Griffins.WorkFlow.SyncItemDef.ToJson">
+            <summary>
+            序列化为JObject
+            </summary>
+            <returns>JObject</returns>
+        </member>
+        <member name="T:Griffins.WorkFlow.GroupWaitMode">
+            <summary>
+            组等待聚合模式
+            </summary>
+        </member>
+        <member name="F:Griffins.WorkFlow.GroupWaitMode.WaitAll">
+            <summary>
+            等待所有同步信号全部到达才放行
+            </summary>
+        </member>
+        <member name="F:Griffins.WorkFlow.GroupWaitMode.WaitAny">
+            <summary>
+            任意一个同步信号到达立即放行
+            </summary>
+        </member>
+        <member name="T:Griffins.WorkFlow.ResetSyncActivityDef">
+            <summary>
+            同步复位活动定义
+            功能：清除指定SyncId对应的同步等待标记，释放阻塞的Wait/GroupWait节点
+            </summary>
+        </member>
+        <member name="F:Griffins.WorkFlow.ResetSyncActivityDef.ActivityType">
+            <summary>
+            活动类型固定标识，用于流程引擎识别节点类型
+            </summary>
+        </member>
+        <member name="M:Griffins.WorkFlow.ResetSyncActivityDef.#ctor">
+            <summary>
+            无参构造函数
+            </summary>
+        </member>
+        <member name="M:Griffins.WorkFlow.ResetSyncActivityDef.#ctor(System.String)">
+            <summary>
+            带局部唯一ID构造函数
+            </summary>
+            <param name="id">活动在父容器内的局部唯一Id</param>
+        </member>
+        <member name="P:Griffins.WorkFlow.ResetSyncActivityDef.SyncId">
+            <summary>
+            同步唯一标识，与Wait/GroupWait节点的SyncId匹配
+            复位操作会清除该ID对应的同步阻塞状态
+            </summary>
+        </member>
+        <member name="P:Griffins.WorkFlow.ResetSyncActivityDef.SyncType">
+            <summary>
+            同步域类型：系统级 / 工作流级
+            复位仅作用于同类型、同SyncId的等待节点
+            </summary>
+        </member>
+        <member name="M:Griffins.WorkFlow.ResetSyncActivityDef.GetActivityType">
+            <summary>
+            获取当前活动的类型标识，供引擎区分业务逻辑
+            </summary>
+            <returns>固定返回"ResetSyncActivity"</returns>
+        </member>
+        <member name="M:Griffins.WorkFlow.ResetSyncActivityDef._FromJson(Newtonsoft.JsonG.Linq.JObject)">
+            <summary>
+            子类专属反序列化逻辑，读取复位节点自定义参数
+            </summary>
+            <param name="jObject">当前活动的JSON数据对象</param>
+        </member>
+        <member name="M:Griffins.WorkFlow.ResetSyncActivityDef._ToJson(Newtonsoft.JsonG.Linq.JObject)">
+            <summary>
+            子类专属序列化逻辑，将复位参数写入JSON对象
+            </summary>
+            <param name="jObject">待填充的JSON根对象</param>
+        </member>
+        <member name="M:Griffins.WorkFlow.ResetSyncActivityDef._Check(System.Collections.Generic.List{System.String})">
+            <summary>
+            检查活动数据合法性：同步ID必须配置（否则无法匹配要复位的等待节点）
+            </summary>
+            <param name="errMsg">错误信息</param>
+            <returns>节点数据检查结果</returns>
+        </member>
+        <member name="T:Griffins.WorkFlow.WaitActivityDef">
+             <summary>
+            等待的活动（同步等待节点，支持同步ID、同步类型、超时时间）
+             </summary>
+        </member>
+        <member name="M:Griffins.WorkFlow.WaitActivityDef.#ctor">
+            <summary>
+             创建 WaitActivityDef 新实例
+            </summary>
+        </member>
+        <member name="M:Griffins.WorkFlow.WaitActivityDef.#ctor(System.String)">
+            <summary>
+            创建 WaitActivityDef 新实例
+            </summary>
+            <param name="id">活动唯一标识</param>
+        </member>
+        <member name="F:Griffins.WorkFlow.WaitActivityDef.ActivityType">
+            <summary>
+            活动类型常量
+            </summary>
+        </member>
+        <member name="M:Griffins.WorkFlow.WaitActivityDef.GetActivityType">
+            <summary>
+            获取活动类型
+            </summary>
+            <returns>活动类型</returns>
+        </member>
+        <member name="P:Griffins.WorkFlow.WaitActivityDef.DelayTime">
+            <summary>
+            超时的时间（毫秒）
+            </summary>
+        </member>
+        <member name="P:Griffins.WorkFlow.WaitActivityDef.SyncId">
+            <summary>
+            同步唯一ID，用于匹配外部同步信号
+            </summary>
+        </member>
+        <member name="P:Griffins.WorkFlow.WaitActivityDef.SyncType">
+            <summary>
+            同步类型：系统级 / 工作流级
+            </summary>
+        </member>
+        <member name="M:Griffins.WorkFlow.WaitActivityDef._FromJson(Newtonsoft.JsonG.Linq.JObject)">
+            <summary>
+            从JObject反序列化
+            </summary>
+            <param name="jObject">JObject对象</param>
+        </member>
+        <member name="M:Griffins.WorkFlow.WaitActivityDef._ToJson(Newtonsoft.JsonG.Linq.JObject)">
+            <summary>
+            序列化为JObject
+            </summary>
+            <param name="jObject">json对象</param>
+        </member>
+        <member name="M:Griffins.WorkFlow.WaitActivityDef._Check(System.Collections.Generic.List{System.String})">
+            <summary>
+            检查活动数据合法性：同步ID必须配置（否则无法匹配要复位的等待节点）
+            </summary>
+            <param name="errMsg">错误信息</param>
+            <returns>节点数据检查结果</returns>
+        </member>
+        <member name="T:Griffins.WorkFlow.SyncType">
+            <summary>
+            同步等待类型枚举
+            </summary>
+        </member>
+        <member name="F:Griffins.WorkFlow.SyncType.SystemLevel">
+            <summary>
+            系统级
+            </summary>
+        </member>
+        <member name="F:Griffins.WorkFlow.SyncType.WorkflowLevel">
+            <summary>
+            工作流级
+            </summary>
+        </member>
+        <member name="T:Griffins.WorkFlow.FlowchartActivityDef">
+            <summary>
+            子流程（流程控制活动）
+            用于定义基于条件分支的非线性工作流。
+            它允许活动之间通过 “连接”（Connections）自由跳转，适用于复杂的业务流程（如审批流程、状态机流转等）
+            </summary>
+        </member>
+        <member name="M:Griffins.WorkFlow.FlowchartActivityDef.#ctor">
+            <summary>
+             创建 FlowchartActivityDef 新实例
+            </summary>
+        </member>
+        <member name="M:Griffins.WorkFlow.FlowchartActivityDef.#ctor(System.String)">
+            <summary>
+            创建 FlowchartActivityDef 新实例
+            </summary>
+            <param name="id">活动唯一标识</param>
+        </member>
+        <member name="F:Griffins.WorkFlow.FlowchartActivityDef.ActivityType">
+            <summary>
+            活动类型常量
+            </summary>
+        </member>
+        <member name="M:Griffins.WorkFlow.FlowchartActivityDef.GetActivityType">
+            <summary>
+            获取活动类型
+            </summary>
+            <returns>活动类型</returns>
+        </member>
+        <member name="P:Griffins.WorkFlow.FlowchartActivityDef.Connections">
+            <summary>
+            活动间的连接信息列表
+            作用：存储活动之间的连接关系（Connection 类型包含源活动、目标活动、条件等信息）。
+            用途：定义活动的执行顺序和跳转规则（如 “活动 A 执行完成后，若条件满足则跳转到活动 B，否则跳转到活动 C”）。
+            </summary>
+        </member>
+        <member name="M:Griffins.WorkFlow.FlowchartActivityDef._FromJson(Newtonsoft.JsonG.Linq.JObject)">
+            <summary>
+            反序列化
+            </summary>
+            <param name="jObject"></param>
+        </member>
+        <member name="M:Griffins.WorkFlow.FlowchartActivityDef._ToJson(Newtonsoft.JsonG.Linq.JObject)">
+            <summary>
+            序列化
+            </summary>
+            <param name="jObject">json对象</param>
+        </member>
+        <member name="M:Griffins.WorkFlow.FlowchartActivityDef._Check(System.Collections.Generic.List{System.String})">
+            <summary>
+            检查活动数据合法性
+            </summary>
+            <param name="errMsg">错误信息</param>
+            <returns>活动数据检查结果</returns>
+        </member>
+        <member name="T:Griffins.WorkFlow.ParallelActivityDef">
+            <summary>
+            并行执行一组活动
+            </summary>
+        </member>
+        <member name="M:Griffins.WorkFlow.ParallelActivityDef.#ctor">
+            <summary>
+             创建 ParallelActivityDef 新实例
+            </summary>
+        </member>
+        <member name="M:Griffins.WorkFlow.ParallelActivityDef.#ctor(System.String)">
+            <summary>
+            创建 ParallelActivityDef 新实例
+            </summary>
+            <param name="id">活动唯一标识</param>
+        </member>
+        <member name="F:Griffins.WorkFlow.ParallelActivityDef.ActivityType">
+            <summary>
+            活动类型常量
+            </summary>
+        </member>
+        <member name="M:Griffins.WorkFlow.ParallelActivityDef.GetActivityType">
+            <summary>
+            获取活动类型
+            </summary>
+            <returns>活动类型</returns>
+        </member>
+        <member name="M:Griffins.WorkFlow.ParallelActivityDef._FromJson(Newtonsoft.JsonG.Linq.JObject)">
+            <summary>
+            从JObject反序列化容器型活动的基类
+            </summary>
+            <param name="jObject">jObject对象</param>
+        </member>
+        <member name="M:Griffins.WorkFlow.ParallelActivityDef._ToJson(Newtonsoft.JsonG.Linq.JObject)">
+            <summary>
+            序列化容器型活动的基类
+            </summary>
+            <param name="jObject">jObject对象</param>
+        </member>
+        <member name="T:Griffins.WorkFlow.SequenceActivityDef">
+            <summary>
+            按顺序执行一组子活动
+            </summary>
+        </member>
+        <member name="M:Griffins.WorkFlow.SequenceActivityDef.#ctor">
+            <summary>
+             创建 SequenceActivityDef 新实例
+            </summary>
+        </member>
+        <member name="M:Griffins.WorkFlow.SequenceActivityDef.#ctor(System.String)">
+            <summary>
+            创建 SequenceActivityDef 新实例
+            </summary>
+            <param name="id">活动唯一标识</param>
+        </member>
+        <member name="F:Griffins.WorkFlow.SequenceActivityDef.ActivityType">
+            <summary>
+            活动类型常量
+            </summary>
+        </member>
+        <member name="M:Griffins.WorkFlow.SequenceActivityDef.GetActivityType">
+            <summary>
+            获取活动类型
+            </summary>
+            <returns>活动类型</returns>
+        </member>
+        <member name="M:Griffins.WorkFlow.SequenceActivityDef._FromJson(Newtonsoft.JsonG.Linq.JObject)">
+            <summary>
+            从JObject反序列化容器型活动的基类
+            </summary>
+            <param name="jObject">jObject对象</param>
+        </member>
+        <member name="M:Griffins.WorkFlow.SequenceActivityDef._ToJson(Newtonsoft.JsonG.Linq.JObject)">
+            <summary>
+            序列化容器型活动的基类
+            </summary>
+            <param name="jObject">jObject对象</param>
+        </member>
+        <member name="T:Griffins.WorkFlow.ForActivityDef">
+            <summary>
+             For循环活动
+            </summary>
+        </member>
+        <member name="M:Griffins.WorkFlow.ForActivityDef.#ctor">
+            <summary>
+             创建 ForActivityDef 新实例
+            </summary>
+        </member>
+        <member name="M:Griffins.WorkFlow.ForActivityDef.#ctor(System.String)">
+            <summary>
+            创建 ForActivityDef 新实例
+            </summary>
+            <param name="id">活动唯一标识</param>
+        </member>
+        <member name="F:Griffins.WorkFlow.ForActivityDef.ActivityType">
+            <summary>
+            活动类型常量
+            </summary>
+        </member>
+        <member name="M:Griffins.WorkFlow.ForActivityDef.GetActivityType">
+            <summary>
+            获取活动类型
+            </summary>
+            <returns>活动类型</returns>
+        </member>
+        <member name="P:Griffins.WorkFlow.ForActivityDef.Start">
+            <summary>
+             开始值
+            </summary>
+        </member>
+        <member name="P:Griffins.WorkFlow.ForActivityDef.End">
+            <summary>
+            结束值
+            </summary>
+        </member>
+        <member name="P:Griffins.WorkFlow.ForActivityDef.Step">
+            <summary>
+            步长值
+            </summary>
+        </member>
+        <member name="P:Griffins.WorkFlow.ForActivityDef.OuterBoundInclusive">
+            <summary>
+            是否包含结束值
+            </summary>
+        </member>
+        <member name="P:Griffins.WorkFlow.ForActivityDef.Body">
+            <summary>
+            子流程活动节点
+            </summary>
+        </member>
+        <member name="M:Griffins.WorkFlow.ForActivityDef._FromJson(Newtonsoft.JsonG.Linq.JObject)">
+            <summary>
+            从JObject反序列化
+            </summary>
+        </member>
+        <member name="M:Griffins.WorkFlow.ForActivityDef._ToJson(Newtonsoft.JsonG.Linq.JObject)">
+            <summary>
+            序列化
+            </summary>
+            <param name="jObject">json对象</param>
+        </member>
+        <member name="M:Griffins.WorkFlow.ForActivityDef._Check(System.Collections.Generic.List{System.String})">
+            <summary>
+            检查活动数据合法性：步长不能为0（否则死循环）
+            </summary>
+            <param name="errMsg">错误信息</param>
+            <returns>节点数据检查结果</returns>
+        </member>
+        <member name="T:Griffins.WorkFlow.ForEachActivityDef">
+            <summary>
+             ForEach循环活动
+            </summary>
+        </member>
+        <member name="M:Griffins.WorkFlow.ForEachActivityDef.#ctor">
+            <summary>
+             创建 ForEachActivityDef 新实例
+            </summary>
+        </member>
+        <member name="M:Griffins.WorkFlow.ForEachActivityDef.#ctor(System.String)">
+            <summary>
+            创建 ForEachActivityDef 新实例
+            </summary>
+            <param name="id">活动唯一标识</param>
+        </member>
+        <member name="F:Griffins.WorkFlow.ForEachActivityDef.ActivityType">
+            <summary>
+            活动类型常量
+            </summary>
+        </member>
+        <member name="M:Griffins.WorkFlow.ForEachActivityDef.GetActivityType">
+            <summary>
+            获取活动类型
+            </summary>
+            <returns>活动类型</returns>
+        </member>
+        <member name="P:Griffins.WorkFlow.ForEachActivityDef.Items">
+            <summary>
+             要迭代的值集
+            </summary>
+        </member>
+        <member name="P:Griffins.WorkFlow.ForEachActivityDef.Body">
+            <summary>
+            执行体
+            </summary>
+        </member>
+        <member name="P:Griffins.WorkFlow.ForEachActivityDef.CurrentValue_VarName">
+            <summary>
+            存储每次迭代的当前值输出变量名称
+            </summary>
+        </member>
+        <member name="M:Griffins.WorkFlow.ForEachActivityDef._FromJson(Newtonsoft.JsonG.Linq.JObject)">
+            <summary>
+            从JObject反序列化
+            </summary>
+        </member>
+        <member name="M:Griffins.WorkFlow.ForEachActivityDef._ToJson(Newtonsoft.JsonG.Linq.JObject)">
+            <summary>
+            序列化
+            </summary>
+            <param name="jObject">json对象</param>
+        </member>
+        <member name="M:Griffins.WorkFlow.ForEachActivityDef._Check(System.Collections.Generic.List{System.String})">
+            <summary>
+            检查活动数据合法性：迭代值集为空时提示（循环体不会执行）
+            </summary>
+            <param name="errMsg">错误信息</param>
+            <returns>节点数据检查结果</returns>
+        </member>
+        <member name="T:Griffins.WorkFlow.ParallelForEachActivityDef">
+            <summary>
+            ForEach并行(为每个项并行执行一个活动)
+            </summary>
+        </member>
+        <member name="M:Griffins.WorkFlow.ParallelForEachActivityDef.#ctor">
+            <summary>
+             创建 ParallelForEachActivityDef 新实例
+            </summary>
+        </member>
+        <member name="M:Griffins.WorkFlow.ParallelForEachActivityDef.#ctor(System.String)">
+            <summary>
+            创建 ParallelForEachActivityDef 新实例
+            </summary>
+            <param name="id">活动唯一标识</param>
+        </member>
+        <member name="F:Griffins.WorkFlow.ParallelForEachActivityDef.ActivityType">
+            <summary>
+            活动类型常量
+            </summary>
+        </member>
+        <member name="M:Griffins.WorkFlow.ParallelForEachActivityDef.GetActivityType">
+            <summary>
+            获取活动类型
+            </summary>
+            <returns>活动类型</returns>
+        </member>
+        <member name="P:Griffins.WorkFlow.ParallelForEachActivityDef.Items">
+            <summary>
+             要迭代的值集
+            </summary>
+        </member>
+        <member name="P:Griffins.WorkFlow.ParallelForEachActivityDef.Body">
+            <summary>
+            执行体？？？
+            </summary>
+        </member>
+        <member name="M:Griffins.WorkFlow.ParallelForEachActivityDef._FromJson(Newtonsoft.JsonG.Linq.JObject)">
+            <summary>
+            从JObject反序列化
+            </summary>
+        </member>
+        <member name="M:Griffins.WorkFlow.ParallelForEachActivityDef._ToJson(Newtonsoft.JsonG.Linq.JObject)">
+            <summary>
+            序列化
+            </summary>
+            <param name="jObject">json对象</param>
+        </member>
+        <member name="M:Griffins.WorkFlow.ParallelForEachActivityDef._Check(System.Collections.Generic.List{System.String})">
+            <summary>
+            检查活动数据合法性：迭代值集为空时提示（循环体不会执行）
+            </summary>
+            <param name="errMsg">错误信息</param>
+            <returns>节点数据检查结果</returns>
+        </member>
+        <member name="T:Griffins.WorkFlow.WhileActivityDef">
+             <summary>
+            While循环活动
+             </summary>
+        </member>
+        <member name="M:Griffins.WorkFlow.WhileActivityDef.#ctor">
+            <summary>
+             创建 WhileActivityDef 新实例
+            </summary>
+        </member>
+        <member name="M:Griffins.WorkFlow.WhileActivityDef.#ctor(System.String)">
+            <summary>
+            创建 WhileActivityDef 新实例
+            </summary>
+            <param name="id">活动唯一标识</param>
+        </member>
+        <member name="F:Griffins.WorkFlow.WhileActivityDef.ActivityType">
+            <summary>
+            活动类型常量
+            </summary>
+        </member>
+        <member name="M:Griffins.WorkFlow.WhileActivityDef.GetActivityType">
+            <summary>
+            获取活动类型
+            </summary>
+            <returns>活动类型</returns>
+        </member>
+        <member name="P:Griffins.WorkFlow.WhileActivityDef.Condition">
+            <summary>
+            布尔条件表达式值
+            </summary>
+        </member>
+        <member name="P:Griffins.WorkFlow.WhileActivityDef.Body">
+            <summary>
+            执行体
+            </summary>
+        </member>
+        <member name="M:Griffins.WorkFlow.WhileActivityDef._FromJson(Newtonsoft.JsonG.Linq.JObject)">
+            <summary>
+            从JObject反序列化
+            </summary>
+        </member>
+        <member name="M:Griffins.WorkFlow.WhileActivityDef._ToJson(Newtonsoft.JsonG.Linq.JObject)">
+            <summary>
+            序列化
+            </summary>
+            <param name="jObject">json对象</param>
+        </member>
+        <member name="M:Griffins.WorkFlow.WhileActivityDef._Check(System.Collections.Generic.List{System.String})">
+            <summary>
+            检查活动数据合法性：循环条件必须配置
+            </summary>
+            <param name="errMsg">错误信息</param>
+            <returns>节点数据检查结果</returns>
+        </member>
+        <member name="T:Griffins.WorkFlow.ParamSetMode">
+            <summary>
+            参数设置方式枚举
+            </summary>
+        </member>
+        <member name="F:Griffins.WorkFlow.ParamSetMode.InputParam">
+            <summary>
+            输入参数（取自流程变量）
+            </summary>
+        </member>
+        <member name="F:Griffins.WorkFlow.ParamSetMode.SpecifiedValue">
+            <summary>
+            指定值
+            </summary>
+        </member>
+        <member name="T:Griffins.WorkFlow.CreateActivityFactory">
+            <summary>
+            创建活动工厂
+            </summary>
+        </member>
+        <member name="M:Griffins.WorkFlow.CreateActivityFactory.Create(System.String)">
+            <summary>
+            根据活动类型创建活动实例
+            </summary>
+            <param name="activityType">活动类型</param>
+            <returns>活动实例</returns>
+        </member>
+        <member name="T:Griffins.WorkFlow.SimpleActivityDef">
+             <summary>
+            示例活动
+             </summary>
+        </member>
+        <member name="M:Griffins.WorkFlow.SimpleActivityDef.#ctor">
+            <summary>
+             创建 SimpleActivityDef 新实例
+            </summary>
+        </member>
+        <member name="M:Griffins.WorkFlow.SimpleActivityDef.#ctor(System.String)">
+            <summary>
+            创建 SimpleActivityDef 新实例
+            </summary>
+            <param name="id">活动唯一标识</param>
+        </member>
+        <member name="F:Griffins.WorkFlow.SimpleActivityDef.ActivityType">
+            <summary>
+            活动类型常量
+            </summary>
+        </member>
+        <member name="M:Griffins.WorkFlow.SimpleActivityDef.GetActivityType">
+            <summary>
+            获取活动类型
+            </summary>
+            <returns>活动类型</returns>
+        </member>
+        <member name="P:Griffins.WorkFlow.SimpleActivityDef.CommandId">
+            <summary>
+            命令ID
+            </summary>
+        </member>
+        <member name="P:Griffins.WorkFlow.SimpleActivityDef.CmdParam">
+            <summary>
+            命令参数
+            </summary>
+        </member>
+        <member name="M:Griffins.WorkFlow.SimpleActivityDef._FromJson(Newtonsoft.JsonG.Linq.JObject)">
+            <summary>
+            从JObject反序列化
+            </summary>
+            <param name="jObject">JObject对象</param>
+        </member>
+        <member name="M:Griffins.WorkFlow.SimpleActivityDef._ToJson(Newtonsoft.JsonG.Linq.JObject)">
+            <summary>
+            序列化
+            </summary>
+            <param name="jObject">json对象</param>
+        </member>
+        <member name="T:Griffins.WorkFlow.WorkflowActivityRegister">
+            <summary>
+             工作流活动注册对象
+            </summary>
+        </member>
+        <member name="M:Griffins.WorkFlow.WorkflowActivityRegister.Register">
+            <summary>
+            注册
+            </summary>
+        </member>
+        <member name="M:Griffins.WorkFlow.WorkflowActivityRegister.Register``1">
+            <summary>
+             注册工作流活动
+            </summary>
+            <typeparam name="T">工作流活动定义对象类型</typeparam>
+        </member>
+        <member name="M:Griffins.WorkFlow.WorkflowActivityRegister.CheckRegister``1(System.String@)">
+            <summary>
+            检查并注册工作流活动
+            </summary>
+            <typeparam name="T">工作流活动定义对象类型</typeparam>
+            <param name="errMsg">注册失败的详细错误信息</param>
+            <returns>true:注册成功，false：注册失败</returns>
+        </member>
+        <member name="T:Griffins.WorkFlow.ArgumentDefinitionBase">
+             <summary>
+            工作流输入/输出参数共有的核心元数据
+             </summary>
+        </member>
+        <member name="P:Griffins.WorkFlow.ArgumentDefinitionBase.Name">
+             <summary>
+            参数名称（标识符）
+            作用：用于在代码、表达式或 API 中引用该参数（如 orderId、totalAmount）。
+            约束：default! 表示该字段为必填项，通常要求唯一且符合标识符规范（如不含特殊字符）。
+            用途：作为参数的 “键”，例如启动工作流时通过 Name 匹配传入的输入值（{ "orderId": "123" }）。
+             </summary>
+        </member>
+        <member name="P:Griffins.WorkFlow.ArgumentDefinitionBase.DisplayName">
+            <summary>
+            参数显示名称
+            作用：用于在可视化界面（如工作流设计器、表单）中展示（如 “订单 ID”“总金额”）。
+            </summary>
+        </member>
+        <member name="P:Griffins.WorkFlow.ArgumentDefinitionBase.Description">
+            <summary>
+            参数的详细描述信息
+            作用：说明参数的用途、取值范围、格式要求等（如 “订单的唯一标识，格式为 GUID”）。
+            用途：提升可维护性，帮助开发者或用户理解参数的具体含义和使用规则。
+            </summary>
+        </member>
+        <member name="P:Griffins.WorkFlow.ArgumentDefinitionBase.Category">
+             <summary>
+            参数所属的分类（如 “基本信息”“订单详情”“审批参数”）
+            作用：用于对参数进行分组管理。
+            用途：在可视化设计器中，可根据 Category 对参数进行归类展示（如分标签页显示不同分类的参数），提升界面整洁度。
+             </summary>
+        </member>
+        <member name="M:Griffins.WorkFlow.ArgumentDefinitionBase.FromJsonBase(Newtonsoft.JsonG.Linq.JObject)">
+            <summary>
+            从JObject反序列化基类字段
+            </summary>
+            <param name="jObject">JObject对象</param>
+        </member>
+        <member name="M:Griffins.WorkFlow.ArgumentDefinitionBase.ToJsonBase(Newtonsoft.JsonG.Linq.JObject)">
+            <summary>
+            序列化基类字段到JObject
+            </summary>
+            <param name="jObject">JObject对象</param>
+        </member>
+        <member name="T:Griffins.WorkFlow.ArgumentDefinition">
+             <summary>
+            工作流输入/输出参数共有的核心元数据
+             </summary>
+        </member>
+        <member name="P:Griffins.WorkFlow.ArgumentDefinition.Type">
+            <summary>
+            参数的数据类型
+            如 typeof(string)、typeof(int)、typeof(Order) 等
+            核心意义：确保参数值在传递、序列化或解析时遵循正确的类型规则（如输入参数需匹配该类型，输出参数会按该类型返回）。
+            </summary>
+        </member>
+        <member name="M:Griffins.WorkFlow.ArgumentDefinition.FromJsonBase(Newtonsoft.JsonG.Linq.JObject)">
+            <summary>
+            从JObject反序列化基类字段
+            </summary>
+            <param name="jObject">JObject对象</param>
+        </member>
+        <member name="M:Griffins.WorkFlow.ArgumentDefinition.ToJsonBase(Newtonsoft.JsonG.Linq.JObject)">
+            <summary>
+            序列化基类字段到JObject
+            </summary>
+            <param name="jObject">JObject对象</param>
+        </member>
+        <member name="T:Griffins.WorkFlow.InputDefinition">
+            <summary>
+            工作流输入参数
+            描述工作流启动或执行过程中需要外部传入的数据特征
+            如 “请假流程” 需要 “申请人 ID”“请假天数”
+            InputDefinition 是工作流与外部系统交互的 “输入契约”，通过继承 ArgumentDefinition 确保输入参数的基础规范性，通过 UIHint 指导前端展示，通过 StorageDriverType 控制存储方式。它使工作流的输入参数管理更标准化、可视化和灵活，是构建交互式工作流的重要基础。
+            </summary>
+        </member>
+        <member name="P:Griffins.WorkFlow.InputDefinition.UIHint">
+             <summary>
+            UI 组件类型
+            指定该输入参数在可视化设计器或表单中应使用的 UI 组件类型，用于指导前端渲染合适的输入控件。
+            常见取值示例：
+            "TextBox"：单行文本框（适用于短字符串）。
+            "TextArea"：多行文本框（适用于长文本）。
+            "Number"：数字输入框（带数值校验）。
+            "DatePicker"：日期选择器（适用于日期类型）。
+            "Dropdown"：下拉选择框（适用于枚举或固定选项集）。
+            意义：通过 UIHint 统一前后端对输入控件的约定，避免前端需要手动判断参数类型对应的控件，提升开发效率。
+             </summary>
+        </member>
+        <member name="P:Griffins.WorkFlow.InputDefinition.StorageDriverType">
+            <summary>
+            输入参数的存储驱动类型
+            决定输入值的持久化方式和生命周期。
+            场景：
+            默认为工作流实例中存储（内存中），执行结束后销毁。
+            若指定具体类型（如 DatabaseStorageDriver）：输入值会通过该驱动持久化到外部存储（如数据库），便于工作流暂停后恢复时重新获取，或用于后续审计。
+            注意：源码说临时方案：需要指定值，不然无法从工作流上下文找到Inputs值
+            TODO: This is a temporary solution. We need to find a better way to handle this.
+            var persistableInput = workflowExecutionContext.Workflow.Inputs.Where(x => x.StorageDriverType == typeof(WorkflowStorageDriver) || x.StorageDriverType == typeof(WorkflowInstanceStorageDriver)).ToList();
+            </summary>
+        </member>
+        <member name="M:Griffins.WorkFlow.InputDefinition.FromJson(Newtonsoft.JsonG.Linq.JObject)">
+            <summary>
+            从JObject反序列化
+            </summary>
+            <param name="jObject">jObject对象</param>
+        </member>
+        <member name="M:Griffins.WorkFlow.InputDefinition.ToJson">
+            <summary>
+            序列化为JObject
+            </summary>
+            <returns>jObject对象</returns>
+        </member>
+        <member name="T:Griffins.WorkFlow.InputDefinitionList">
+            <summary>
+            工作流输入参数列表
+            </summary>
+        </member>
+        <member name="M:Griffins.WorkFlow.InputDefinitionList.FindByName(System.String)">
+            <summary>
+            查找指定参数名称对应的工作流输入参数
+            </summary>
+            <param name="name">参数名称</param>
+            <returns>指定参数名称对应的工作流输入参数</returns>
+        </member>
+        <member name="M:Griffins.WorkFlow.InputDefinitionList.FromJson(Newtonsoft.JsonG.Linq.JArray)">
+            <summary>
+            从 JArray 反序列化
+            </summary>
+            <param name="jArray">JArray对象</param>
+            <returns>工作流输入参数列表</returns>
+        </member>
+        <member name="M:Griffins.WorkFlow.InputDefinitionList.ToJson">
+            <summary>
+            序列化为JArray
+            </summary>
+            <returns>JArray对象</returns>
+        </member>
+        <member name="T:Griffins.WorkFlow.OutputDefinition">
+             <summary>
+            工作流输出参数
+            用于标识工作流执行完成后需要返回给外部系统的数据结果
+            如：订单处理流程的输出可能包括 “处理结果”“总金额” 等；审批流程的输出可能包括 “审批状态”“审批人” 等。
+             </summary>
+        </member>
+        <member name="M:Griffins.WorkFlow.OutputDefinition.FromJson(Newtonsoft.JsonG.Linq.JObject)">
+            <summary>
+            从JObject反序列化
+            </summary>
+            <param name="jObject">jObject对象</param>
+        </member>
+        <member name="M:Griffins.WorkFlow.OutputDefinition.ToJson">
+            <summary>
+            序列化为JObject
+            </summary>
+            <returns>jObject对象</returns>
+        </member>
+        <member name="T:Griffins.WorkFlow.OutputDefinitionList">
+            <summary>
+            工作流输出参数列表
+            </summary>
+        </member>
+        <member name="M:Griffins.WorkFlow.OutputDefinitionList.FindByName(System.String)">
+            <summary>
+            查找指定参数名称对应的工作流输出参数
+            </summary>
+            <param name="name">参数名称</param>
+            <returns>指定参数名称对应的工作流输出参数</returns>
+        </member>
+        <member name="M:Griffins.WorkFlow.OutputDefinitionList.FromJson(Newtonsoft.JsonG.Linq.JArray)">
+            <summary>
+            从 JArray 反序列化
+            </summary>
+            <param name="jArray">JArray对象</param>
+            <returns>工作流输出参数列表</returns>
+        </member>
+        <member name="M:Griffins.WorkFlow.OutputDefinitionList.ToJson">
+            <summary>
+            序列化为JArray
+            </summary>
+            <returns>JArray对象</returns>
+        </member>
+        <member name="T:Griffins.WorkFlow.WfVariable">
+            <summary>
+            定义存储变量的元数据信息
+            </summary>
+        </member>
+        <member name="P:Griffins.WorkFlow.WfVariable.Id">
+            <summary>
+            唯一标识符
+            作用：用于在工作流中唯一区分不同的变量（类似数据库中的主键）。
+            场景：在序列化、存储或运行时，通过 Id 精准定位变量（例如，避免不同变量重名导致的冲突）。
+            </summary>
+        </member>
+        <member name="P:Griffins.WorkFlow.WfVariable.Name">
+            <summary>
+            变量名称
+            </summary>
+        </member>
+        <member name="P:Griffins.WorkFlow.WfVariable.TypeName">
+            <summary>
+            数据类型名称(废弃：没地方用到，)
+            如 "System.String"、"System.Int32"、"Order" 等。
+            </summary>
+        </member>
+        <member name="P:Griffins.WorkFlow.WfVariable.Value">
+            <summary>
+             变量的初始值
+            </summary>
+        </member>
+        <member name="M:Griffins.WorkFlow.WfVariable.FromJson(Newtonsoft.JsonG.Linq.JObject)">
+            <summary>
+            从 JObject 反序列化
+            </summary>
+            <param name="jObject">jObject对象</param>
+        </member>
+        <member name="M:Griffins.WorkFlow.WfVariable.ToJson">
+            <summary>
+            序列化为JObject
+            </summary>
+            <returns>JObject对象</returns>
+        </member>
+        <member name="M:Griffins.WorkFlow.WfVariable.ToElsaJson">
+            <summary>
+            序列化为Elsa支持的 JObject
+            </summary>
+            <returns>JObject对象</returns>
+        </member>
+        <member name="T:Griffins.WorkFlow.WfVariableList">
+            <summary>
+            定义存储变量的元数据信息列表
+            </summary>
+        </member>
+        <member name="M:Griffins.WorkFlow.WfVariableList.FindById(System.String)">
+            <summary>
+            查找指定变量ID对应的定义存储变量的元数据信息
+            </summary>
+            <param name="id">变量ID</param>
+            <returns>指定变量ID对应的定义存储变量的元数据信息</returns>
+        </member>
+        <member name="M:Griffins.WorkFlow.WfVariableList.FindByName(System.String)">
+            <summary>
+            查找指定变量名称对应的定义存储变量的元数据信息
+            </summary>
+            <param name="name">变量名称</param>
+            <returns>指定变量名称对应的定义存储变量的元数据信息</returns>
+        </member>
+        <member name="M:Griffins.WorkFlow.WfVariableList.FromJson(Newtonsoft.JsonG.Linq.JArray)">
+            <summary>
+            从 JArray 反序列化
+            </summary>
+            <param name="jArray">JArray对象</param>
+            <returns>定义存储变量的元数据信息列表</returns>
+        </member>
+        <member name="M:Griffins.WorkFlow.WfVariableList.ToJson">
+            <summary>
+            序列化为JArray
+            </summary>
+            <returns>JArray对象</returns>
+        </member>
+        <member name="M:Griffins.WorkFlow.WfVariableList.ToElsaJson">
+            <summary>
+            序列化为JArray
+            </summary>
+            <returns>JArray对象</returns>
+        </member>
+        <member name="T:Griffins.WorkFlow.WorkflowOptions">
+            <summary>
+            工作流核心行为和特性配置项
+            它定义了工作流在激活、版本更新、错误处理等方面的关键选项，为工作流的运行时行为提供了灵活的定制能力。
+            </summary>
+        </member>
+        <member name="P:Griffins.WorkFlow.WorkflowOptions.ActivationStrategyType">
+            <summary>
+            工作流激活策略配置
+            作用：指定工作流实例创建时使用的激活策略类型（实现 IWorkflowActivationStrategy 接口的类型）。
+            激活策略的意义：控制工作流实例如何被激活（如是否允许并行实例、是否复用现有实例、实例创建的条件等）。
+            例如：某些策略可能限制同一工作流在同一时间只能有一个实例运行。另一些策略可能允许根据业务标识（如订单 ID）创建唯一实例，避免重复处理。
+            使用场景：通过指定不同的策略类型，适配不同的业务需求（如 “排他性处理” 或 “并行处理”）。
+            框架预留策略：
+            "Elsa.Workflows.Runtime.ActivationValidators.Always, Elsa.Workflows.Runtime":始终允许创建新的工作流实例
+            "Elsa.Workflows.Runtime.ActivationValidators.CorrelationStrategy, Elsa.Workflows.Runtime":限制：关联 ID，确保同一关联 ID 下不会存在多个运行中的工作流实例，避免并发冲突。
+            "Elsa.Workflows.Runtime.ActivationValidators.CorrelatedSingletonStrategy, Elsa.Workflows.Runtime":限制： “工作流定义 ID + 关联 ID”,同一业务实体在同一流程中不允许并行（如订单的支付流程不能并行，但可同时执行物流流程）。
+            "Elsa.Workflows.Runtime.ActivationValidators.SingletonStrategy, Elsa.Workflows.Runtime":限制：定义 ID，同一定义下不允许任何并行（忽略关联 ID）,场景：系统初始化、全局定时任务
+            注意：需要手动执行激活校验:checkAllowActivationAsync方法
+            </summary>
+        </member>
+        <member name="P:Griffins.WorkFlow.WorkflowOptions.UsableAsActivity">
+             <summary>
+            子工作流相关配置
+            作用：标识当前工作流是否可以被作为其他工作流中的一个子活动（子工作流） 使用。
+            取值含义：
+            true：允许在其他工作流中引用该工作流作为一个活动节点（类似 “嵌套工作流”）。
+            false：禁止作为子活动使用，该工作流只能独立运行。
+            null：可能使用框架默认规则（通常为 false）。
+            意义：支持工作流的模块化设计，允许将复杂流程拆分为多个可复用的子工作流。
+             </summary>
+        </member>
+        <member name="P:Griffins.WorkFlow.WorkflowOptions.ActivityCategory">
+             <summary>
+            作用：当当前工作流被用作子活动时，指定其在可视化设计器中的分类（如 “订单相关”“审批相关”）。
+            用途：在设计器中，子工作流活动会按 ActivityCategory 归类显示，便于用户查找和使用（类似文件夹分类）。
+             </summary>
+        </member>
+        <member name="P:Griffins.WorkFlow.WorkflowOptions.AutoUpdateConsumingWorkflows">
+             <summary>
+            作用：当当前工作流发布新版本时，是否自动更新所有引用它的 “消费工作流”（即把这些工作流中对旧版本的引用替换为新版本）。
+            场景：若一个子工作流发布了 v2 版本，依赖它的父工作流会自动使用 v2 而无需手动修改，简化版本管理。
+            注意：默认值为 false，需显式开启以避免意外更新导致的兼容性问题。
+             </summary>
+        </member>
+        <member name="P:Griffins.WorkFlow.WorkflowOptions.IncidentStrategyType">
+            <summary>
+            错误处理策略配置
+            作用：指定工作流执行过程中发生错误（故障）时使用的异常处理策略类型（实现 IIncidentStrategy 接口的类型）。
+            策略示例：
+            重试策略：发生错误后自动重试指定次数。
+            暂停策略：暂停工作流，等待人工干预。
+            跳过策略：忽略错误，继续执行后续步骤。
+            意义：根据业务对错误的容忍度，定制工作流的故障处理逻辑，提高鲁棒性。
+            使用用例参见：IncidentStrategyTests
+            框架预留策略，如：
+            "Elsa.Workflows.IncidentStrategies.ContinueWithIncidentsStrategy, Elsa.Workflows.Core":处理方式：记录错误，继续执行。适用场景：容错场景，非核心步骤错误
+            </summary>
+        </member>
+        <member name="P:Griffins.WorkFlow.WorkflowOptions.CommitStrategyName">
+            <summary>
+            状态提交策略配置
+            作用：用于指定工作流状态（如变量、执行进度、活动状态等）的持久化策略，其核心目的是控制状态何时、如何被保存到存储（如数据库）中。
+            常见策略：
+            “Transactional”：在事务中提交状态，确保数据一致性。
+            “Incremental”：增量提交，仅保存变更的状态，提升性能。
+            “OnComplete”：仅在工作流完成时一次性提交所有状态。
+            意义：平衡性能与数据一致性，适配不同的存储需求（如高频短流程可能需要轻量提交，而关键业务流程需要强事务保障）。
+            需手动实现：类：CommitStrategyHandler
+            </summary>
+        </member>
+        <member name="M:Griffins.WorkFlow.WorkflowOptions.FromJson(Newtonsoft.JsonG.Linq.JObject)">
+            <summary>
+            从JObject反序列化
+            </summary>
+            <param name="jObject">jObject对象</param>
+        </member>
+        <member name="M:Griffins.WorkFlow.WorkflowOptions.ToJson">
+            <summary>
+            序列化为JObject
+            </summary>
+            <returns>JObject对象</returns>
+        </member>
+        <member name="T:Griffins.WorkFlow.IWorkFlowCallBackBase">
+            <summary>
+            工作流执行回调基类接口
+            </summary>
+        </member>
+        <member name="M:Griffins.WorkFlow.IWorkFlowCallBackBase.GetSyncObj(System.Guid)">
+            <summary>
+            获取系统级同步对象
+            </summary>
+            <param name="syncObjID">同步对象ID</param>
+            <returns>系统级同步对象</returns>
+        </member>
+        <member name="M:Griffins.WorkFlow.IWorkFlowCallBackBase.ExecGenCommand(System.String,System.String,System.Object,Griffins.WorkFlow.IWorkFlowActivityCallBack)">
+            <summary>
+             执行通用命令
+            </summary>
+            <param name="cmdCategoryID">命令分类ID</param>
+            <param name="cmdID">命令ID</param>
+            <param name="cmdArgs">命令参数</param>
+            <param name="iWorkFlowActivityCallBack">工作流活动回调接口</param>
+            <returns>命令返回值</returns>
+        </member>
+        <member name="T:Griffins.WorkFlow.IWorkFlowActivityCallBack">
+            <summary>
+            工作流活动回调接口
+            </summary>
+        </member>
+        <member name="M:Griffins.WorkFlow.IWorkFlowActivityCallBack.GetVariable(System.String)">
+            <summary>
+            获取指定变量ID的变量
+            是获取命令自定义命令的变量时如果不存在则返回空
+            </summary>
+            <param name="id">指定变量ID</param>
+            <returns>变量值</returns>
+        </member>
+        <member name="M:Griffins.WorkFlow.IWorkFlowActivityCallBack.SetVariable(System.String,System.Object)">
+            <summary>
+            设置指定变量ID的变量值
+            是设置命令自定义命令的变量时如果不存在则加入
+            </summary>
+            <param name="id">指定变量ID</param>
+            <param name="value">变量值</param>
+        </member>
+        <member name="M:Griffins.WorkFlow.IWorkFlowActivityCallBack.GetInputVariable(System.String)">
+            <summary>
+            获取指定输入变量ID的输入变量
+            </summary>
+            <param name="id">指定输入变量ID</param>
+            <returns>输入变量</returns>
+        </member>
+        <member name="M:Griffins.WorkFlow.IWorkFlowActivityCallBack.GetOutputVariable(System.String)">
+            <summary>
+            获取指定输出变量ID的输出变量
+            </summary>
+            <param name="id">指定输出变量ID</param>
+            <returns>输出变量</returns>
+        </member>
+        <member name="M:Griffins.WorkFlow.IWorkFlowActivityCallBack.SetOutputVariable(System.String,System.Object)">
+            <summary>
+            设置指定输出变量ID的输出变量值
+            </summary>
+            <param name="id">指定输出变量ID</param>
+            <param name="value">输出变量值</param>
+        </member>
+        <member name="T:Griffins.WorkFlow.GfFuncExecParamDef">
+            <summary>
+            高飞功能执行方法（事件）参数定义
+            </summary>
+        </member>
+        <member name="M:Griffins.WorkFlow.GfFuncExecParamDef.#ctor">
+            <summary>
+            创建 GfFuncExecParamDef 新实例
+            </summary>
+        </member>
+        <member name="M:Griffins.WorkFlow.GfFuncExecParamDef.#ctor(System.String,Griffins.GriffinsBaseDataType,System.String)">
+            <summary>
+            创建 GfFuncExecParamDef 新实例
+            </summary>
+            <param name="id">参数标识</param>
+            <param name="dataType">参数的数据类型</param>
+            <param name="displayName">参数显示名称</param>
+        </member>
+        <member name="M:Griffins.WorkFlow.GfFuncExecParamDef.ToGfWfInputDef">
+            <summary>
+             转换为GfWfInputDef
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:Griffins.WorkFlow.GfFuncExecParamDef.ToGfWfOutputDef">
+            <summary>
+             转换为GfWfOutputDef
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="T:Griffins.WorkFlow.GfFuncExecParamDefList">
+            <summary>
+            高飞功能执行方法（事件）参数定义列表
+            </summary>
+        </member>
+        <member name="M:Griffins.WorkFlow.GfFuncExecParamDefList.Find(System.String)">
+            <summary>
+             查找参数ID对应的方法（事件）参数定义
+            </summary>
+            <param name="id">参数ID</param>
+            <returns>参数ID对应的方法（事件）参数定义</returns>
+        </member>
+        <member name="M:Griffins.WorkFlow.GfFuncExecParamDefList.ToGfWfInputDefList">
+            <summary>
+             转换为GfWfInputDefList
+            </summary>
+            <returns>GfWfInputDefList实例</returns>
+        </member>
+        <member name="M:Griffins.WorkFlow.GfFuncExecParamDefList.ToGfWfOutputDefList">
+            <summary>
+             转换为GfWfOutputDefList
+            </summary>
+            <returns>GfWfOutputDefList实例</returns>
+        </member>
+        <member name="T:Griffins.WorkFlow.GfFuncExecParamValueDict">
+            <summary>
+            高飞功能执行方法（事件）参数值字典，Key为参数ID，Value为参数值
+            </summary>
+        </member>
+        <member name="M:Griffins.WorkFlow.GfFuncExecParamValueDict.ToGfWfInputValueDict">
+            <summary>
+            
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="T:Griffins.WorkFlow.GfWfArgumentDefBase">
+            <summary>
+            高飞工作流参数定义
+            </summary>
+        </member>
+        <member name="P:Griffins.WorkFlow.GfWfArgumentDefBase.ID">
+            <summary>
+            参数标识
+            </summary>
+        </member>
+        <member name="P:Griffins.WorkFlow.GfWfArgumentDefBase.DisplayName">
+            <summary>
+             参数显示名称
+            </summary>
+        </member>
+        <member name="M:Griffins.WorkFlow.GfWfArgumentDefBase.FromJson(Newtonsoft.JsonG.Linq.JObject)">
+            <summary>
+            把Json数据对象转换为逻辑数据对象
+            </summary>
+            <param name="jObject">Json数据对象</param>
+        </member>
+        <member name="M:Griffins.WorkFlow.GfWfArgumentDefBase.ToJson">
+            <summary>
+            把逻辑数据对象转换Json数据对象
+            </summary>
+            <returns>Json数据对象</returns>
+        </member>
+        <member name="T:Griffins.WorkFlow.GfWfArgumentDef">
+            <summary>
+            高飞工作流参数定义
+            </summary>
+        </member>
+        <member name="P:Griffins.WorkFlow.GfWfArgumentDef.DataType">
+            <summary>
+            参数的数据类型
+            </summary>
+        </member>
+        <member name="M:Griffins.WorkFlow.GfWfArgumentDef.GetTypeName(Griffins.GriffinsBaseDataType)">
+            <summary>
+            
+            </summary>
+            <param name="dataType"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Griffins.WorkFlow.GfWfArgumentDef.FromJson(Newtonsoft.JsonG.Linq.JObject)">
+            <summary>
+            把Json数据对象转换为逻辑数据对象
+            </summary>
+            <param name="jObject">Json数据对象</param>
+        </member>
+        <member name="M:Griffins.WorkFlow.GfWfArgumentDef.ToJson">
+            <summary>
+            把逻辑数据对象转换Json数据对象
+            </summary>
+            <returns>Json数据对象</returns>
+        </member>
+        <member name="T:Griffins.WorkFlow.GfWfArgumentValue">
+            <summary>
+            高飞工作流参数值
+            </summary>
+        </member>
+        <member name="P:Griffins.WorkFlow.GfWfArgumentValue.ID">
+            <summary>
+            参数标识
+            </summary>
+        </member>
+        <member name="P:Griffins.WorkFlow.GfWfArgumentValue.Value">
+            <summary>
+            参数值
+            </summary>
+        </member>
+        <member name="T:Griffins.WorkFlow.GfWfArgumentValueDict">
+            <summary>
+            高飞工作流参数值字典,Key为参数ID，Value为参数值
+            </summary>
+        </member>
+        <member name="T:Griffins.WorkFlow.GfWfInputDef">
+            <summary>
+            高飞工作流输入参数
+            </summary>
+        </member>
+        <member name="M:Griffins.WorkFlow.GfWfInputDef.#ctor">
+            <summary>
+            创建 GfWfInputDef 新实例
+            </summary>
+        </member>
+        <member name="M:Griffins.WorkFlow.GfWfInputDef.#ctor(System.String,Griffins.GriffinsBaseDataType,System.String)">
+            <summary>
+            创建 GfWfInputDef 新实例
+            </summary>
+            <param name="id">参数标识</param>
+            <param name="dataType">参数的数据类型</param>
+            <param name="displayName">参数显示名称</param>
+        </member>
+        <member name="M:Griffins.WorkFlow.GfWfInputDef.ToInputDefinition">
+            <summary>
+             转换为WfVariable 
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="T:Griffins.WorkFlow.GfWfInputDefList">
+            <summary>
+            高飞工作流输入参数列表
+            </summary>
+        </member>
+        <member name="M:Griffins.WorkFlow.GfWfInputDefList.FindByName(System.String)">
+            <summary>
+            查找指定参数标识对应的工作流输入参数
+            </summary>
+            <param name="id">参数标识</param>
+            <returns>指定参数标识对应的工作流输入参数</returns>
+        </member>
+        <member name="M:Griffins.WorkFlow.GfWfInputDefList.ToInputDefinitionList">
+            <summary>
+             转换为WfVariableList
+            </summary>
+            <returns>WfVariableList实例</returns>
+        </member>
+        <member name="T:Griffins.WorkFlow.GfWfInputValueDict">
+            <summary>
+            高飞工作流输入参数值字典，Key为参数ID，Value为参数值
+            </summary>
+        </member>
+        <member name="T:Griffins.WorkFlow.GfWfOutputDef">
+            <summary>
+            高飞工作流输出参数
+            </summary>
+        </member>
+        <member name="M:Griffins.WorkFlow.GfWfOutputDef.#ctor">
+            <summary>
+            创建 GfWfOutputDef 新实例
+            </summary>
+        </member>
+        <member name="M:Griffins.WorkFlow.GfWfOutputDef.#ctor(System.String,System.String)">
+            <summary>
+            创建 GfWfOutputDef 新实例
+            </summary>
+            <param name="id">参数标识</param>
+            <param name="displayName">参数显示名称</param>
+        </member>
+        <member name="M:Griffins.WorkFlow.GfWfOutputDef.#ctor(System.String,Griffins.GriffinsBaseDataType,System.String)">
+            <summary>
+            创建 GfWfOutputDef 新实例
+            </summary>
+            <param name="id">参数标识</param>
+            <param name="dataType">参数的数据类型</param>
+            <param name="displayName">参数显示名称</param>
+        </member>
+        <member name="M:Griffins.WorkFlow.GfWfOutputDef.ToOutputDefinition">
+            <summary>
+             转换为WfVariable
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="T:Griffins.WorkFlow.GfWfOutputDefList">
+            <summary>
+            智能制造设备工作流输入参数列表
+            </summary>
+        </member>
+        <member name="M:Griffins.WorkFlow.GfWfOutputDefList.FindByName(System.String)">
+            <summary>
+            查找指定参数标识对应的工作流输入参数
+            </summary>
+            <param name="id">参数标识</param>
+            <returns>指定参数标识对应的工作流输入参数</returns>
+        </member>
+        <member name="M:Griffins.WorkFlow.GfWfOutputDefList.ToOutputDefinitionList">
+            <summary>
+             转换为WfVariableList
+            </summary>
+            <returns>WfVariableList实例</returns>
+        </member>
+        <member name="T:Griffins.WorkFlow.GfWfOutputValueDict">
+            <summary>
+            高飞工作流输出参数值字典，Key为参数ID，Value为参数值
+            </summary>
+        </member>
+        <member name="M:Griffins.WorkFlow.GfWfOutputValueDict.ToGfFuncExecParamValueDict">
+            <summary>
+            
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="T:Griffins.WorkFlow.GfWorkflowDefModel">
+            <summary>
+            高飞标准工作流描述数据
+            </summary>
+        </member>
+        <member name="P:Griffins.WorkFlow.GfWorkflowDefModel.Name">
+            <summary>
+            工作流定义的名称,用于可视化展示和人工识别
+            </summary>
+        </member>
+        <member name="P:Griffins.WorkFlow.GfWorkflowDefModel.Description">
+            <summary>
+            工作流定义的详细描述，说明该工作流的用途、业务场景等附加信息（可选）。
+            </summary>
+        </member>
+        <member name="P:Griffins.WorkFlow.GfWorkflowDefModel.Variables">
+            <summary>
+            工作流内部使用的变量定义集合
+            定义了工作流运行过程中需要存储和传递的数据。
+            </summary>
+        </member>
+        <member name="P:Griffins.WorkFlow.GfWorkflowDefModel.Inputs">
+            <summary>
+            工作流的输入变量定义集合
+            </summary>
+        </member>
+        <member name="P:Griffins.WorkFlow.GfWorkflowDefModel.Outputs">
+            <summary>
+            工作流的输出变量定义集合
+            </summary>
+        </member>
+        <member name="P:Griffins.WorkFlow.GfWorkflowDefModel.Root">
+            <summary>
+            工作流的根活动
+            </summary>
+        </member>
+        <member name="P:Griffins.WorkFlow.GfWorkflowDefModel.SyncObjDefInfo">
+            <summary>
+            同步对象定义信息
+            </summary>
+        </member>
+        <member name="M:Griffins.WorkFlow.GfWorkflowDefModel.CheckValid">
+            <summary>
+            校验工作流描述数据的合法性
+            不合法则抛出异常信息
+            </summary>
+        </member>
+        <member name="M:Griffins.WorkFlow.GfWorkflowDefModel.ToJObject">
+            <summary>
+            序列化为JObject（内部封装全部字段、Root多态、集合）
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:Griffins.WorkFlow.GfWorkflowDefModel.FromJObject(Newtonsoft.JsonG.Linq.JObject)">
+            <summary>
+            从JObject反序列化，处理Root多态、集合、字典
+            </summary>
+            <param name="jObj"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Griffins.WorkFlow.GfWorkflowDefModel.ToJson(System.Boolean)">
+            <summary>
+            序列化为JSON字符串
+            </summary>
+            <param name="indented">是否格式化缩进输出</param>
+            <returns>json文本</returns>
+        </member>
+        <member name="M:Griffins.WorkFlow.GfWorkflowDefModel.FromJson(System.String)">
+            <summary>
+            从JSON字符串反序列化为GfWorkflowDefModel
+            </summary>
+            <param name="json">json字符串</param>
+            <returns></returns>
+        </member>
+        <member name="T:Griffins.WorkFlow.GriffinsWorkFlowConst">
+            <summary>
+            高飞工作流常量
+            </summary>
+        </member>
+        <member name="T:Griffins.WorkFlow.ResourceError">
+            <summary>
+              一个强类型的资源类，用于查找本地化的字符串等。
+            </summary>
+        </member>
+        <member name="P:Griffins.WorkFlow.ResourceError.ResourceManager">
+            <summary>
+              返回此类使用的缓存的 ResourceManager 实例。
+            </summary>
+        </member>
+        <member name="P:Griffins.WorkFlow.ResourceError.Culture">
+            <summary>
+              重写当前线程的 CurrentUICulture 属性，对
+              使用此强类型资源类的所有资源查找执行重写。
+            </summary>
+        </member>
+        <member name="P:Griffins.WorkFlow.ResourceError.BNSBDQD">
+            <summary>
+              查找类似 不能识别的驱动 的本地化字符串。
+            </summary>
+        </member>
+        <member name="P:Griffins.WorkFlow.ResourceError.Err_DevicePluginNotExist">
+            <summary>
+              查找类似 不存在对应的设备驱动插件 的本地化字符串。
+            </summary>
+        </member>
+        <member name="P:Griffins.WorkFlow.ResourceError.ManagingPointKindPluginNotExist">
+            <summary>
+              查找类似 不存在对应的管理点种类插件 的本地化字符串。
+            </summary>
+        </member>
+        <member name="P:Griffins.WorkFlow.ResourceError.MPGrpPropertyWildcardError1">
+            <summary>
+              查找类似 管理点组属性通配符错误：通配符不在末尾 的本地化字符串。
+            </summary>
+        </member>
+        <member name="P:Griffins.WorkFlow.ResourceError.MPKindSubDevBindTplInfoWildcardError1">
+            <summary>
+              查找类似 管理点种类与子设备绑定信息通配符错误：数量超过一个 的本地化字符串。
+            </summary>
+        </member>
+        <member name="P:Griffins.WorkFlow.ResourceError.MPKindSubDevBindTplInfoWildcardError2">
+            <summary>
+              查找类似 管理点种类与子设备绑定信息通配符错误：通配符不在段的末尾 的本地化字符串。
+            </summary>
+        </member>
+        <member name="P:Griffins.WorkFlow.ResourceError.MPKindSubDevBindTplInfoWildcardError3">
+            <summary>
+              查找类似 管理点种类与子设备绑定信息通配符错误：不存在指定的可绑定的管理点属性 的本地化字符串。
+            </summary>
+        </member>
+        <member name="P:Griffins.WorkFlow.ResourceError.MPKindSubDevBindTplInfoWildcardError4">
+            <summary>
+              查找类似 管理点种类与子设备绑定信息通配符错误：管理点属性子设备的数据类型或输入输出类型不匹配 的本地化字符串。
+            </summary>
+        </member>
+        <member name="P:Griffins.WorkFlow.ResourceError.MPPropertyNotExist">
+            <summary>
+              查找类似 不存在指定的管理点属性 的本地化字符串。
+            </summary>
+        </member>
+        <member name="P:Griffins.WorkFlow.ResourceError.MPPropertyWildcardError1">
+            <summary>
+              查找类似 管理点属性通配符错误：通配符不在末尾 的本地化字符串。
+            </summary>
+        </member>
+        <member name="P:Griffins.WorkFlow.ResourceError.ObjNotConvertFromDevEventInfoList">
+            <summary>
+              查找类似 对象值不是DevEventInfoList转换的 的本地化字符串。
+            </summary>
+        </member>
+        <member name="T:Griffins.WorkFlow.ResourceStrings">
+            <summary>
+              一个强类型的资源类，用于查找本地化的字符串等。
+            </summary>
+        </member>
+        <member name="P:Griffins.WorkFlow.ResourceStrings.ResourceManager">
+            <summary>
+              返回此类使用的缓存的 ResourceManager 实例。
+            </summary>
+        </member>
+        <member name="P:Griffins.WorkFlow.ResourceStrings.Culture">
+            <summary>
+              重写当前线程的 CurrentUICulture 属性，对
+              使用此强类型资源类的所有资源查找执行重写。
+            </summary>
+        </member>
+        <member name="P:Griffins.WorkFlow.ResourceStrings.CanNotCvtToSubMechCompPropValueType">
+            <summary>
+              查找类似 该对象值不能转换为属性值对象类型 的本地化字符串。
+            </summary>
+        </member>
+        <member name="P:Griffins.WorkFlow.ResourceStrings.CanNotCvtToThisValueType">
+            <summary>
+              查找类似 该对象不能转换为指定类型 的本地化字符串。
+            </summary>
+        </member>
+        <member name="P:Griffins.WorkFlow.ResourceStrings.Cmd_DevCfgCommand">
+            <summary>
+              查找类似 设备配置命令 的本地化字符串。
+            </summary>
+        </member>
+        <member name="P:Griffins.WorkFlow.ResourceStrings.Cmd_Get_DeviceAddr">
+            <summary>
+              查找类似 读取设备通讯地址 的本地化字符串。
+            </summary>
+        </member>
+        <member name="P:Griffins.WorkFlow.ResourceStrings.Cmd_Get_DeviceStatus">
+            <summary>
+              查找类似 读取设备状态信息 的本地化字符串。
+            </summary>
+        </member>
+        <member name="P:Griffins.WorkFlow.ResourceStrings.Cmd_Read_DateTime">
+            <summary>
+              查找类似 读取设备时间 的本地化字符串。
+            </summary>
+        </member>
+        <member name="P:Griffins.WorkFlow.ResourceStrings.Cmd_Set_DateTime">
+            <summary>
+              查找类似 设置设备时间命令 的本地化字符串。
+            </summary>
+        </member>
+        <member name="P:Griffins.WorkFlow.ResourceStrings.Cmd_Set_DeviceAddr">
+            <summary>
+              查找类似 设置设备通讯地址 的本地化字符串。
+            </summary>
+        </member>
+        <member name="P:Griffins.WorkFlow.ResourceStrings.Cmd_SetLoopSubDevices">
+            <summary>
+              查找类似 设置轮询子设备命令 的本地化字符串。
+            </summary>
+        </member>
+        <member name="P:Griffins.WorkFlow.ResourceStrings.Err_BaseDataTypeNotExist">
+            <summary>
+              查找类似 不存在该基本类型 的本地化字符串。
+            </summary>
+        </member>
+        <member name="P:Griffins.WorkFlow.ResourceStrings.InvalidSubMechCompPropValueType">
+            <summary>
+              查找类似 非法的属性值对象类型 的本地化字符串。
+            </summary>
+        </member>
+        <member name="P:Griffins.WorkFlow.ResourceStrings.MMZDDYDSZFA">
+            <summary>
+              查找类似 没有找到对应的设置方案，设为自定义方式 的本地化字符串。
+            </summary>
+        </member>
+        <member name="P:Griffins.WorkFlow.ResourceStrings.MPProperty_DESC">
+            <summary>
+              查找类似 描述 的本地化字符串。
+            </summary>
+        </member>
+        <member name="P:Griffins.WorkFlow.ResourceStrings.MPProperty_IsVirtual">
+            <summary>
+              查找类似 虚点 的本地化字符串。
+            </summary>
+        </member>
+        <member name="P:Griffins.WorkFlow.ResourceStrings.MPProperty_MPID">
+            <summary>
+              查找类似 标识 的本地化字符串。
+            </summary>
+        </member>
+        <member name="P:Griffins.WorkFlow.ResourceStrings.MPProperty_MPKindID">
+            <summary>
+              查找类似 类型 的本地化字符串。
+            </summary>
+        </member>
+        <member name="P:Griffins.WorkFlow.ResourceStrings.MPProperty_MPKindName">
+            <summary>
+              查找类似 类型名称 的本地化字符串。
+            </summary>
+        </member>
+        <member name="P:Griffins.WorkFlow.ResourceStrings.MPProperty_MPName">
+            <summary>
+              查找类似 名称 的本地化字符串。
+            </summary>
+        </member>
+        <member name="P:Griffins.WorkFlow.ResourceStrings.MPProperty_MPNo">
+            <summary>
+              查找类似 编号 的本地化字符串。
+            </summary>
+        </member>
+        <member name="P:Griffins.WorkFlow.ResourceStrings.MPProperty_PMU">
+            <summary>
+              查找类似 权限管理单元 的本地化字符串。
+            </summary>
+        </member>
+        <member name="P:Griffins.WorkFlow.ResourceStrings.Prop_InstanceCount">
+            <summary>
+              查找类似 子机械部件数量 的本地化字符串。
+            </summary>
+        </member>
+        <member name="P:Griffins.WorkFlow.ResourceStrings.TS">
+            <summary>
+              查找类似 提示 的本地化字符串。
+            </summary>
+        </member>
+        <member name="P:Griffins.WorkFlow.ResourceStrings.ZDY">
+            <summary>
+              查找类似 [自定义] 的本地化字符串。
+            </summary>
+        </member>
+    </members>
+</doc>

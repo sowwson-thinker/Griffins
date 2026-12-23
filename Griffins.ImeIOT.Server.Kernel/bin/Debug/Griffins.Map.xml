@@ -1,0 +1,4131 @@
+<?xml version="1.0"?>
+<doc>
+    <assembly>
+        <name>Griffins.Map2</name>
+    </assembly>
+    <members>
+        <member name="T:Griffins.Map.Cmd.MapCmdExector">
+            <summary>
+             图控北向接口命令执行对象
+            </summary>
+        </member>
+        <member name="F:Griffins.Map.Cmd.MapCmdExector.FuncCategoryID">
+            <summary>
+            图控北向接口功能分类ID
+            </summary>
+        </member>
+        <member name="M:Griffins.Map.Cmd.MapCmdExector.#ctor(Griffins.PF.INorthSvrCommandExec)">
+            <summary>
+            创建 MapCmdExector 实例
+            </summary>
+            <param name="iNorthSvrCommandExec">图控北向接口命令执行接口实例</param>
+        </member>
+        <member name="M:Griffins.Map.Cmd.MapCmdExector.GetAllUIDataObjKindInfoes(System.Int32)">
+            <summary>
+            读所有的界面数据种类信息列表
+            </summary>
+            <param name="maxWaitingTime">等待时间</param>
+            <returns>界面数据种类信息列表</returns>
+        </member>
+        <member name="T:Griffins.Map.Cmd.MapCmdExector.GetAllUIDataObjKindInfoes_Param">
+            <summary>
+            读所有的界面数据种类信息列表参数
+            </summary>
+        </member>
+        <member name="T:Griffins.Map.Cmd.MapCmdExector.GetAllUIDataObjKindInfoes_Response">
+            <summary>
+            读所有的界面数据种类信息列表响应
+            </summary>
+        </member>
+        <member name="P:Griffins.Map.Cmd.MapCmdExector.GetAllUIDataObjKindInfoes_Response.Data">
+            <summary>
+            界面数据种类信息列表
+            </summary>
+        </member>
+        <member name="M:Griffins.Map.Cmd.MapCmdExector.ReadAllUIDataObjInstInfoes(System.Int32)">
+            <summary>
+            读所有的界面数据对象实例列表
+            </summary>
+            <param name="maxWaitingTime">等待时间</param>
+            <returns>管理点列表</returns>
+        </member>
+        <member name="T:Griffins.Map.Cmd.MapCmdExector.ReadAllUIDataObjInstInfoes_Param">
+            <summary>
+            读所有的界面数据对象实例列表参数
+            </summary>
+        </member>
+        <member name="T:Griffins.Map.Cmd.MapCmdExector.ReadAllUIDataObjInstInfoes_Response">
+            <summary>
+            读所有的界面数据对象实例列表响应
+            </summary>
+        </member>
+        <member name="P:Griffins.Map.Cmd.MapCmdExector.ReadAllUIDataObjInstInfoes_Response.Data">
+            <summary>
+            界面数据对象实例列表
+            </summary>
+        </member>
+        <member name="M:Griffins.Map.Cmd.MapCmdExector.GetSubUIProObjItemNames(System.String,Griffins.ManagingPointKind,Griffins.ObjInstPropPath,System.Int32)">
+            <summary>
+            获取子界面数据对象项名称字典
+            </summary>
+            <param name="alias">界面数据对象实例别名</param>
+            <param name="objKind">界面数据对象种类</param>
+            <param name="objInstPropPath">属性路径</param>
+            <param name="maxWaitingTime">等待时间</param>
+            <returns>子界面数据对象项名称字典</returns>
+        </member>
+        <member name="T:Griffins.Map.Cmd.MapCmdExector.GetSubUIProObjItemNames_Param">
+            <summary>
+            获取子界面数据对象项名称字典参数
+            </summary>
+        </member>
+        <member name="P:Griffins.Map.Cmd.MapCmdExector.GetSubUIProObjItemNames_Param.Alias">
+            <summary>
+            界面数据对象实例别名
+            </summary>
+        </member>
+        <member name="P:Griffins.Map.Cmd.MapCmdExector.GetSubUIProObjItemNames_Param.ObjKind">
+            <summary>
+            界面数据对象种类
+            </summary>
+        </member>
+        <member name="P:Griffins.Map.Cmd.MapCmdExector.GetSubUIProObjItemNames_Param.ObjInstPropPath">
+            <summary>
+            属性路径
+            </summary>
+        </member>
+        <member name="T:Griffins.Map.Cmd.MapCmdExector.GetSubUIProObjItemNames_Response">
+            <summary>
+            获取子界面数据对象项名称字典响应
+            </summary>
+        </member>
+        <member name="P:Griffins.Map.Cmd.MapCmdExector.GetSubUIProObjItemNames_Response.Data">
+            <summary>
+            子界面数据对象项名称字典
+            </summary>
+        </member>
+        <member name="M:Griffins.Map.Cmd.MapCmdExector.ReadUIDataObjPropPathValues(System.String,System.Int32)">
+            <summary>
+            读指定实例别名的界面数据对象属性路径值
+            </summary>
+            <param name="alias">界面数据对象实例别名</param>
+            <param name="maxWaitingTime">等待时间</param>
+            <returns>组件界面数据对象属性路径值列表</returns>
+        </member>
+        <member name="T:Griffins.Map.Cmd.MapCmdExector.ReadUIDataObjPropPathValues_Param">
+            <summary>
+            读指定实例别名的界面数据对象属性路径值参数
+            </summary>
+        </member>
+        <member name="P:Griffins.Map.Cmd.MapCmdExector.ReadUIDataObjPropPathValues_Param.Alias">
+            <summary>
+            界面数据对象实例别名
+            </summary>
+        </member>
+        <member name="T:Griffins.Map.Cmd.MapCmdExector.ReadUIDataObjPropPathValues_Response">
+            <summary>
+            读指定实例别名的界面数据对象属性路径值响应
+            </summary>
+        </member>
+        <member name="P:Griffins.Map.Cmd.MapCmdExector.ReadUIDataObjPropPathValues_Response.Data">
+            <summary>
+            组件界面数据对象属性路径值列表
+            </summary>
+        </member>
+        <member name="M:Griffins.Map.Cmd.MapCmdExector.ReadUIDataObjPropPathValuesA(System.String[],System.Int32)">
+            <summary>
+            读指定实例别名列表的组件界面数据对象属性路径值
+            </summary>
+            <param name="aliases">界面数据对象实例别名列表</param>
+            <param name="maxWaitingTime">等待时间</param>
+            <returns>组件界面数据对象属性路径值列表</returns>
+        </member>
+        <member name="T:Griffins.Map.Cmd.MapCmdExector.ReadUIDataObjPropPathValuesA_Param">
+            <summary>
+            读指定实例别名列表的组件界面数据对象属性路径值参数
+            </summary>
+        </member>
+        <member name="P:Griffins.Map.Cmd.MapCmdExector.ReadUIDataObjPropPathValuesA_Param.Aliases">
+            <summary>
+            界面数据对象实例别名
+            </summary>
+        </member>
+        <member name="T:Griffins.Map.Cmd.MapCmdExector.ReadUIDataObjPropPathValuesA_Response">
+            <summary>
+            读指定实例别名列表的组件界面数据对象属性路径值响应
+            </summary>
+        </member>
+        <member name="P:Griffins.Map.Cmd.MapCmdExector.ReadUIDataObjPropPathValuesA_Response.Data">
+            <summary>
+            组件界面数据对象属性路径值列表
+            </summary>
+        </member>
+        <member name="M:Griffins.Map.Cmd.MapCmdExector.GetUIDataObjPropPathValues(System.Collections.Generic.List{Griffins.Map.Cmd.MapCmdExector.AliasObjInstPropPaths},System.Int32)">
+            <summary>
+            获取指定实例别名列表的组件界面数据对象属性路径值
+            </summary>
+            <param name="aliasObjInstPropPaths">实例别名属性路径值列表</param>
+            <param name="maxWaitingTime">等待时间</param>
+            <returns>组件界面数据对象属性路径值列表</returns>
+        </member>
+        <member name="T:Griffins.Map.Cmd.MapCmdExector.GetUIDataObjPropPathValues_Param">
+            <summary>
+            获取指定实例别名列表的组件界面数据对象属性路径值参数
+            </summary>
+        </member>
+        <member name="P:Griffins.Map.Cmd.MapCmdExector.GetUIDataObjPropPathValues_Param.Data">
+            <summary>
+            实例路径列表
+            </summary>
+        </member>
+        <member name="T:Griffins.Map.Cmd.MapCmdExector.GetUIDataObjPropPathValues_Response">
+            <summary>
+            获取指定实例别名列表的组件界面数据对象属性路径值响应
+            </summary>
+        </member>
+        <member name="P:Griffins.Map.Cmd.MapCmdExector.GetUIDataObjPropPathValues_Response.Data">
+            <summary>
+            组件界面数据对象属性路径值列表
+            </summary>
+        </member>
+        <member name="M:Griffins.Map.Cmd.MapCmdExector.SetUIDataObjPropPathValues(Griffins.UIDataObjPropPathValueList,System.Int32)">
+            <summary>
+            设置一组组件界面数据对象属性路径值
+            </summary>
+            <param name="uiDataObjPropValues">组件界面数据对象属性路径值列表</param>
+            <param name="maxWaitingTime">等待时间</param>
+        </member>
+        <member name="T:Griffins.Map.Cmd.MapCmdExector.SetUIDataObjPropPathValues_Param">
+            <summary>
+            设置一组组件界面数据对象属性路径值参数
+            </summary>
+        </member>
+        <member name="P:Griffins.Map.Cmd.MapCmdExector.SetUIDataObjPropPathValues_Param.UIDataObjPropPathValues">
+            <summary>
+            组件界面数据对象属性路径值列表
+            </summary>
+        </member>
+        <member name="T:Griffins.Map.Cmd.MapCmdExector.SetUIDataObjPropPathValues_Response">
+            <summary>
+            设置一组组件界面数据对象属性路径值响应
+            </summary>
+        </member>
+        <member name="M:Griffins.Map.Cmd.MapCmdExector.ExecUIDataObjCommand(System.String,System.String,Griffins.GFBaseTypeParamValueList,System.Int32)">
+            <summary>
+            执行界面数据对象命令
+            </summary>
+            <param name="alias">实例ID</param>
+            <param name="cmdID">命令ID</param>
+            <param name="cmdParam">命令参数</param>
+            <param name="maxWaitingTime">等待时间</param>
+            <returns>命令返回值</returns>
+        </member>
+        <member name="T:Griffins.Map.Cmd.MapCmdExector.ExecUIDataObjCommand_Param">
+            <summary>
+            执行界面数据对象命令参数
+            </summary>
+        </member>
+        <member name="P:Griffins.Map.Cmd.MapCmdExector.ExecUIDataObjCommand_Param.Alias">
+            <summary>
+            实例别名
+            </summary>
+        </member>
+        <member name="P:Griffins.Map.Cmd.MapCmdExector.ExecUIDataObjCommand_Param.CmdID">
+            <summary>
+            命令ID
+            </summary>
+        </member>
+        <member name="P:Griffins.Map.Cmd.MapCmdExector.ExecUIDataObjCommand_Param.CmdParam">
+            <summary>
+            命令参数列表
+            </summary>
+        </member>
+        <member name="T:Griffins.Map.Cmd.MapCmdExector.ExecUIDataObjCommand_Response">
+            <summary>
+            执行界面数据对象命令响应
+            </summary>
+        </member>
+        <member name="P:Griffins.Map.Cmd.MapCmdExector.ExecUIDataObjCommand_Response.Data">
+            <summary>
+            命令返回值
+            </summary>
+        </member>
+        <member name="M:Griffins.Map.Cmd.MapCmdExector.CloseMessageBox(System.Guid,Griffins.Map.ImeDialogResult,System.Int32)">
+            <summary>
+            关闭消息框
+            </summary>
+            <param name="uniqueID">唯一ID</param>
+            <param name="dialogResult">消息框返回值</param>
+            <param name="maxWaitingTime">最长等待时间（毫秒），Timeout.Infinite（-1）表示一直等待</param>
+        </member>
+        <member name="T:Griffins.Map.Cmd.MapCmdExector.CloseMessageBox_Param">
+            <summary>
+            参数
+            </summary>
+        </member>
+        <member name="P:Griffins.Map.Cmd.MapCmdExector.CloseMessageBox_Param.UniqueID">
+            <summary>
+            唯一ID
+            </summary>
+        </member>
+        <member name="P:Griffins.Map.Cmd.MapCmdExector.CloseMessageBox_Param.DialogResult">
+            <summary>
+            消息框返回值
+            </summary>
+        </member>
+        <member name="T:Griffins.Map.Cmd.MapCmdExector.CloseMessageBox_Response">
+            <summary>
+            返回结果
+            </summary>
+        </member>
+        <member name="M:Griffins.Map.Cmd.MapCmdExector.GetCanJumpPageTypes(System.Int32)">
+            <summary>
+            获取可以跳转页面类型ID列表
+            </summary>
+            <param name="maxWaitingTime">最长等待时间（毫秒），Timeout.Infinite（-1）表示一直等待</param>
+            <returns>可以跳转的页面类型列表</returns>
+        </member>
+        <member name="T:Griffins.Map.Cmd.MapCmdExector.GetCanJumpPageTypes_Param">
+            <summary>
+            参数
+            </summary>
+        </member>
+        <member name="T:Griffins.Map.Cmd.MapCmdExector.GetCanJumpPageTypes_Response">
+            <summary>
+            返回结果
+            </summary>
+        </member>
+        <member name="P:Griffins.Map.Cmd.MapCmdExector.GetCanJumpPageTypes_Response.CanJumpPageTypes">
+            <summary>
+            可以跳转的页面类型列表
+            </summary>
+        </member>
+        <member name="M:Griffins.Map.Cmd.MapCmdExector.CanPublishMapDescData(System.String,System.String@,System.Int32)">
+            <summary>
+            是否可以发布图控描述数据
+            </summary>
+            <param name="dataSourceName">数据来源</param>
+            <param name="reason">不可以发布原因</param>
+            <param name="maxWaitingTime">最长等待时间（毫秒），Timeout.Infinite（-1）表示一直等待</param>
+            <returns>True:可以发布,False:不可发布</returns>
+        </member>
+        <member name="T:Griffins.Map.Cmd.MapCmdExector.CanPublishMapDescData_Param">
+            <summary>
+            参数
+            </summary>
+        </member>
+        <member name="P:Griffins.Map.Cmd.MapCmdExector.CanPublishMapDescData_Param.DataSourceName">
+            <summary>
+            数据来源
+            </summary>
+        </member>
+        <member name="T:Griffins.Map.Cmd.MapCmdExector.CanPublishMapDescData_Response">
+            <summary>
+            返回结果
+            </summary>
+        </member>
+        <member name="P:Griffins.Map.Cmd.MapCmdExector.CanPublishMapDescData_Response.CanPublish">
+            <summary>
+            是否可以发布图控描述数据
+            </summary>
+        </member>
+        <member name="P:Griffins.Map.Cmd.MapCmdExector.CanPublishMapDescData_Response.Reason">
+            <summary>
+            不可以发布的原因
+            </summary>
+        </member>
+        <member name="M:Griffins.Map.Cmd.MapCmdExector.PublishMapDescData(System.Byte[],System.Int32)">
+            <summary>
+            发布图控描述数据
+            </summary>
+            <param name="data">图控描述数据字节数据</param>
+            <param name="maxWaitingTime">最长等待时间（毫秒），Timeout.Infinite（-1）表示一直等待</param>
+        </member>
+        <member name="T:Griffins.Map.Cmd.MapCmdExector.PublishMapDescData_Param">
+            <summary>
+            参数
+            </summary>
+        </member>
+        <member name="T:Griffins.Map.Cmd.MapCmdExector.PublishMapDescData_Response">
+            <summary>
+            返回结果
+            </summary>
+        </member>
+        <member name="M:Griffins.Map.Cmd.MapCmdExector.ReadMapDescData(System.Int32)">
+            <summary>
+            读取图控描述数据
+            </summary>
+            <param name="maxWaitingTime">最长等待时间（毫秒），Timeout.Infinite（-1）表示一直等待</param>
+            <returns>图控描述数据</returns>
+        </member>
+        <member name="T:Griffins.Map.Cmd.MapCmdExector.ReadMapDescData_Param">
+            <summary>
+            参数
+            </summary>
+        </member>
+        <member name="T:Griffins.Map.Cmd.MapCmdExector.ReadMapDescData_Response">
+            <summary>
+            返回结果
+            </summary>
+        </member>
+        <member name="T:Griffins.Map.CustomUIDataObjInstInfo">
+            <summary>
+            自定义界面数据对象实例信息
+            </summary>
+        </member>
+        <member name="M:Griffins.Map.CustomUIDataObjInstInfo.CopyFrom(Griffins.Map.CustomUIDataObjInstInfo)">
+            <summary>
+            复制
+            </summary>
+            <param name="source">复制源</param>
+        </member>
+        <member name="T:Griffins.Map.CustomUIDataObjInstInfoList">
+            <summary>
+            自定义界面数据对象实例信息列表
+            </summary>
+        </member>
+        <member name="T:Griffins.Map.CustomUIDataRegister">
+            <summary>
+             自定义界面数据对象种类注册对象
+            </summary>
+        </member>
+        <member name="P:Griffins.Map.CustomUIDataRegister.CustomUIDataObjKindDict">
+            <summary>
+            自定义界面数据对象种类插件字典
+            </summary>
+        </member>
+        <member name="P:Griffins.Map.CustomUIDataRegister.CustomUIDataObjKindProcessDict">
+            <summary>
+            自定义界面数据对象处理字典
+            </summary>
+        </member>
+        <member name="P:Griffins.Map.CustomUIDataRegister.UIDataObjKindInfos">
+            <summary>
+            界面数据对象种类信息列表
+            </summary>
+        </member>
+        <member name="M:Griffins.Map.CustomUIDataRegister.GetAllUIDataObjKindDefObjKinds">
+            <summary>
+            获取所有界面数据对象种类定义的界面数据对象种类列表
+            </summary>
+            <returns>所有界面数据对象种类定义的界面数据对象种类列表</returns>
+        </member>
+        <member name="M:Griffins.Map.CustomUIDataRegister.ContainsUIDataObjKind(Griffins.ManagingPointKind)">
+            <summary>
+            是否存在界面数据对象种类对应的界面数据对象插件
+            </summary>
+            <param name="objKind">界面数据对象种类</param>
+            <returns>true:存在，false:不存在</returns>
+        </member>
+        <member name="M:Griffins.Map.CustomUIDataRegister.ContainsUIDataProcess(Griffins.ManagingPointKind)">
+            <summary>
+            是否存在界面数据对象种类对应的界面数据对象处理
+            </summary>
+            <param name="objKind">界面数据对象种类</param>
+            <returns>true:存在，false:不存在</returns>
+        </member>
+        <member name="M:Griffins.Map.CustomUIDataRegister.GetUIDataObjKindInfo(Griffins.ManagingPointKind)">
+            <summary>
+            获取界面数据对象种类对应的界面数据对象种类信息
+            </summary>
+            <param name="objKind">界面数据对象种类</param>
+            <returns>界面数据对象种类对应的界面数据对象种类信息</returns>
+        </member>
+        <member name="M:Griffins.Map.CustomUIDataRegister.GetAllUIDataObjProcessObjKinds">
+            <summary>
+            获取所有界面数据对象处理接口的界面数据对象种类列表
+            </summary>
+            <returns>所有界面数据对象处理接口的界面数据对象种类列表</returns>
+        </member>
+        <member name="M:Griffins.Map.CustomUIDataRegister.GetIUIDataObjKindPlugin(Griffins.ManagingPointKind)">
+            <summary>
+            根据界面数据对象种类获取界面数据对象种类插件接口
+            </summary>
+            <param name="objKind">界面数据对象种类</param>
+            <returns>界面数据对象种类插件接口</returns>
+            <exception cref="T:System.Exception">未找到注册信息</exception>
+        </member>
+        <member name="M:Griffins.Map.CustomUIDataRegister.GetSubUIProObjItemNames(Griffins.ManagingPointKind,System.Byte[],Griffins.ObjInstPropPath)">
+            <summary>
+            获取子界面数据对象项名称字典
+            </summary>
+            <param name="objKind">界面数据对象种类</param>
+            <param name="cfgData">自定义界面数据对象实例配置参数</param>
+            <param name="objInstPropPath">属性路径</param>
+            <returns>子界面数据对象项名称字典</returns>
+        </member>
+        <member name="M:Griffins.Map.CustomUIDataRegister.CreateUIDataObjProcess(Griffins.ManagingPointKind,System.Byte[],Griffins.Map.IUIDataObjProcessCallBack)">
+            <summary>
+            根据界面数据对象种类创建界面数据对象处理接口
+            </summary>
+            <param name="objKind">界面数据对象种类</param>
+            <param name="cfgData">界面数据对象配置数据</param>
+            <param name="callBack">界面数据对象处理回调接口</param>
+            <returns>界面数据对象处理接口</returns>
+            <exception cref="T:System.Exception">未找到注册信息</exception>
+        </member>
+        <member name="M:Griffins.Map.CustomUIDataRegister.RegisterUIDataObjKind``2(Griffins.SubSysID,Griffins.ManagingPointKind)">
+            <summary>
+             注册自定义界面数据对象种类
+            </summary>
+            <typeparam name="TUIDataObjKind">自定义界面数据对象种类类型</typeparam>
+            <typeparam name="TUIDataObjProcess">自定义界面数据对象处理类型</typeparam>
+            <param name="subSysID">子系统ID</param>
+            <param name="objKind">界面数据对象种类</param>
+        </member>
+        <member name="M:Griffins.Map.CustomUIDataRegister.CheckRegisterUIDataObjKind``2(Griffins.SubSysID,Griffins.ManagingPointKind,System.String@)">
+            <summary>
+            检查并自定义界面数据对象种类
+            </summary>
+            <typeparam name="TUIDataObjKind">自定义界面数据对象种类类型</typeparam>
+            <typeparam name="TUIDataObjProcess">自定义界面数据对象处理类型</typeparam>
+            <param name="subSysID">子系统ID</param>
+            <param name="objKind">界面数据对象种类</param>
+            <param name="errMsg">注册失败的详细错误信息</param>
+            <returns>true:注册成功，false：注册失败</returns>
+        </member>
+        <member name="T:Griffins.Map.Generic.KeyValue">
+            <summary>
+            字典值
+            </summary>
+        </member>
+        <member name="M:Griffins.Map.Generic.KeyValue.#ctor(System.String,System.String)">
+            <summary>
+            创建KeyValue新实例
+            </summary>
+            <param name="id">值的标识</param>
+            <param name="value">值</param>
+        </member>
+        <member name="P:Griffins.Map.Generic.KeyValue.ID">
+            <summary>
+            值的标识
+            </summary>
+        </member>
+        <member name="P:Griffins.Map.Generic.KeyValue.Value">
+            <summary>
+            值
+            </summary>
+        </member>
+        <member name="T:Griffins.Map.Generic.KeyValueList">
+            <summary>
+            字典值列表
+            </summary>
+        </member>
+        <member name="M:Griffins.Map.Generic.KeyValueList.Find(System.String)">
+            <summary>
+            查找指定值的标识的字典值
+            </summary>
+            <param name="id">值的标识</param>
+            <returns>指定值的标识的字典值，没有找到返回null</returns>
+        </member>
+        <member name="M:Griffins.Map.Generic.KeyValueList.IndexOf(System.String)">
+            <summary>
+            查找指定值的标识的字典值索引值
+            </summary>
+            <param name="id">值的标识</param>
+            <returns>指定值的标识的字典值索引值,没有找到返回-1</returns>
+        </member>
+        <member name="T:Griffins.Map.IMessageBoxMng">
+            <summary>
+            消息框管理接口
+            </summary>
+        </member>
+        <member name="M:Griffins.Map.IMessageBoxMng.ShowMessageBox(Griffins.MapMonitorKind,System.String,System.String,Griffins.Map.ImeMessageBoxButtons,Griffins.Map.ImeMessageBoxIcon,System.Int32)">
+            <summary>
+            服务端通知客户端服务端弹出一个人机交互消息窗口，方法参数包括提示信息、标题、按钮类型、提示图标类型，超时时间，返回值为按钮ID，
+            方法执行时先阻塞服务端程序流程的执行，把参数推送给客户端，直到收到客户端返回值或超时时才返回。
+            </summary>
+            <param name="mapMonitorKind">图控终端ID</param> 
+            <param name="text">要在消息框中显示的文本</param>
+            <param name="caption">要在消息框的标题栏中显示的文本</param>
+            <param name="buttons">在消息框中显示哪些按钮</param>
+            <param name="icon">在消息框中显示哪个图标</param>
+            <param name="maxWaitingTime">最长等待时间（毫秒），Timeout.Infinite（-1）表示一直等待</param>
+            <returns>ImeDialogResult值之一，表示按了那个按钮</returns>
+        </member>
+        <member name="M:Griffins.Map.IMessageBoxMng.CloseMessageBox(System.Guid,Griffins.Map.ImeDialogResult)">
+            <summary>
+            关闭消息框
+            </summary>
+            <param name="uniqueID">唯一ID</param>
+            <param name="dialogResult">消息框返回值</param>
+        </member>
+        <member name="T:Griffins.Map.INavigationMng">
+            <summary>
+            导航管理接口
+            </summary>
+        </member>
+        <member name="M:Griffins.Map.INavigationMng.CanPublishMapDescData(System.String,System.String@)">
+            <summary>
+            是否可以发布图控描述数据
+            </summary>
+            <param name="dataSourceName">数据来源</param>
+            <param name="reason">不可发布原因</param>
+            <returns>True:可以发布,False:不可发布</returns>
+        </member>
+        <member name="M:Griffins.Map.INavigationMng.PublishMapDescData(System.Byte[])">
+            <summary>
+            发布图控描述数据
+            </summary>
+            <param name="data">图控描述数据字节数组</param>
+        </member>
+        <member name="M:Griffins.Map.INavigationMng.ReadMapDescData">
+            <summary>
+            读取图控描述数据
+            </summary>
+            <returns>图控描述数据</returns>
+        </member>
+        <member name="M:Griffins.Map.INavigationMng.GetCanJumpPageTypes">
+            <summary>
+            获取可以跳转页面类型列表
+            </summary>
+            <returns>跳转页面类型列表</returns>
+        </member>
+        <member name="T:Griffins.Map.IUIDataObjBuffReader">
+            <summary>
+            界面数据对象缓存读接口
+            </summary>
+        </member>
+        <member name="M:Griffins.Map.IUIDataObjBuffReader.GetAllUIDataObjKindInfoes">
+            <summary>
+            获取所有的界面数据对象种类信息列表
+            </summary>
+            <returns>所有的界面数据对象种类信息列表</returns>
+        </member>
+        <member name="M:Griffins.Map.IUIDataObjBuffReader.ReadAllUIDataObjKindInfoes(Griffins.SubSysID)">
+            <summary>
+             获取指定子系统的界面数据对象种类信息列表
+            </summary>
+            <param name="subSysID">子系统ID</param>
+            <returns>指定子系统的界面数据对象种类信息列表</returns>
+        </member>
+        <member name="M:Griffins.Map.IUIDataObjBuffReader.ReadUIDataObjKindInfoes(Griffins.ManagingPointKind[])">
+            <summary>
+             获取一组界面数据对象种类的界面数据对象种类信息列表
+            </summary>
+            <param name="objKinds">界面数据对象种类列表</param>
+            <returns>一组界面数据对象种类的界面数据对象种类信息列表</returns>
+        </member>
+        <member name="M:Griffins.Map.IUIDataObjBuffReader.ReadUIDataObjKindInfo(Griffins.ManagingPointKind)">
+            <summary>
+             获取指定界面数据对象种类的界面数据对象种类信息
+            </summary>
+            <param name="objKind">界面数据对象种类</param>
+            <returns>指定界面数据对象种类的界面数据对象种类信息</returns>
+        </member>
+        <member name="M:Griffins.Map.IUIDataObjBuffReader.ReadAllUIDataObjInstInfoes">
+            <summary>
+             获取所有的界面数据对象实例信息列表
+            </summary>
+            <returns>所有的界面数据对象实例信息列表</returns>
+        </member>
+        <member name="M:Griffins.Map.IUIDataObjBuffReader.ReadUIDataObjInstInfoes(Griffins.ManagingPointKind)">
+            <summary>
+             获取指定界面数据对象种类的界面数据对象实例信息列表
+            </summary>
+            <param name="objKind"></param>
+            <returns>指定界面数据对象种类的界面数据对象实例信息列表</returns>
+        </member>
+        <member name="M:Griffins.Map.IUIDataObjBuffReader.ReadUIDataObjInstInfoes(Griffins.ManagingPointKind[])">
+            <summary>
+             获取一组界面数据对象种类的界面数据对象实例信息列表
+            </summary>
+            <param name="objKinds">界面数据对象种类列表</param>
+            <returns>一组界面数据对象种类的界面数据对象实例信息列表</returns>
+        </member>
+        <member name="M:Griffins.Map.IUIDataObjBuffReader.ReadUIDataObjInstInfo(System.String)">
+            <summary>
+            读指定界面数据对象实例信息
+            </summary>
+            <param name="alias">实例别名</param>
+            <returns>指定界面数据对象实例信息</returns>
+        </member>
+        <member name="M:Griffins.Map.IUIDataObjBuffReader.ReadUIDataObjInstInfoes(System.String[])">
+            <summary>
+            读指定界面数据对象实例信息列表
+            </summary>
+            <param name="aliases">实例别名列表</param>
+            <returns>指定界面数据对象实例信息列表</returns>
+        </member>
+        <member name="M:Griffins.Map.IUIDataObjBuffReader.RefreshUIDataObjInst">
+            <summary>
+            刷新界面数据对象实例
+            </summary>
+        </member>
+        <member name="M:Griffins.Map.IUIDataObjBuffReader.ReadUIDataObjPropValues(System.String)">
+            <summary>
+            读指定实例别名的界面数据对象属性值
+            </summary>
+            <param name="alias">组件界面数据对象实例别名</param>
+            <returns>指定实例别名的组件界面数据对象属性值列表</returns>
+        </member>
+        <member name="M:Griffins.Map.IUIDataObjBuffReader.ReadUIDataObjPropValues(System.String[])">
+            <summary>
+            读指定实例别名列表的组件界面数据对象属性值
+            </summary>
+            <param name="aliases">组件界面数据对象实例别名列表</param>
+            <returns>指定实例别名列表的组件界面数据对象属性值列表</returns>
+        </member>
+        <member name="M:Griffins.Map.IUIDataObjBuffReader.ReadUIDataObjPropValue(System.String,Griffins.MPPropertyID)">
+            <summary>
+            读指定实例别名的组件界面数据对象属性当前值
+            </summary>
+            <param name="alias">组件界面数据对象实例别名</param>
+             <param name="propertyID">组件界面数据对象属性ID</param>
+            <returns>指定实例别名的组件界面数据对象属性当前值</returns>
+        </member>
+        <member name="M:Griffins.Map.IUIDataObjBuffReader.ReadUIDataObjPropValues(System.String,Griffins.MPPropertyID[])">
+            <summary>
+            读指定实例别名一组属性当前值
+            </summary>
+            <param name="alias">组件界面数据对象实例别名</param>
+             <param name="propertyIDs">组件界面数据对象属性ID列表</param>
+            <returns>指定实例别名一组属性当前值列表</returns>
+        </member>
+        <member name="M:Griffins.Map.IUIDataObjBuffReader.ReadUIDataObjPropPathValues(System.String)">
+            <summary>
+            读指定实例别名的界面数据对象属性路径值
+            </summary>
+            <param name="alias">组件界面数据对象实例别名</param>
+            <returns>指定实例别名的组件界面数据对象属性路径值列表</returns>
+        </member>
+        <member name="M:Griffins.Map.IUIDataObjBuffReader.ReadUIDataObjPropPathValues(System.String[])">
+            <summary>
+            读指定实例别名列表的组件界面数据对象属性路径值
+            </summary>
+            <param name="aliases">组件界面数据对象实例别名列表</param>
+            <returns>指定实例别名列表的组件界面数据对象属性路径值列表</returns>
+        </member>
+        <member name="M:Griffins.Map.IUIDataObjBuffReader.ReadUIDataObjPropPathValue(System.String,Griffins.ObjInstPropPath)">
+            <summary>
+            读指定实例别名的组件界面数据对象属性路径当前值
+            </summary>
+            <param name="alias">组件界面数据对象实例别名</param>
+             <param name="objInstPropPath">组件界面数据对象属性路径ID</param>
+            <returns>指定实例别名的组件界面数据对象属性路径当前值</returns>
+        </member>
+        <member name="M:Griffins.Map.IUIDataObjBuffReader.ReadUIDataObjPropPathValues(System.String,Griffins.ObjInstPropPath[])">
+            <summary>
+            读指定实例别名一组属性路径当前值
+            </summary>
+            <param name="alias">组件界面数据对象实例别名</param>
+             <param name="objInstPropPaths">组件界面数据对象属性路径ID列表</param>
+            <returns>指定实例别名一组属性路径当前值列表</returns>
+        </member>
+        <member name="M:Griffins.Map.IUIDataObjBuffReader.GetSubUIProObjItemNames(System.String,Griffins.ManagingPointKind,Griffins.ObjInstPropPath)">
+            <summary>
+            获取子界面数据对象项名称字典
+            </summary>
+            <param name="alias">界面数据对象实例别名</param>
+            <param name="objKind">界面数据对象种类</param>
+            <param name="objInstPropPath">属性路径</param>
+            <returns>子界面数据对象项名称字典</returns>
+        </member>
+        <member name="T:Griffins.Map.IUIDataObjPropValRW">
+            <summary>
+            界面数据对象属性读写接口
+            </summary>
+        </member>
+        <member name="M:Griffins.Map.IUIDataObjPropValRW.ExecUIDataObjCommand(System.String,System.String,System.String,Griffins.GFBaseTypeParamValueList)">
+            <summary>
+             执行界面数据对象命令
+            </summary>
+            <param name="projectID">项目ID，如果用于网关，该项无效</param>
+            <param name="alias">组件界面数据对象实例别名</param>
+            <param name="cmdID">命令ID</param>
+            <param name="cmdParam">命令参数</param>
+            <returns>命令返回值</returns>
+        </member>
+        <member name="M:Griffins.Map.IUIDataObjPropValRW.GetUIDataObjPropPathValues(System.String,System.String)">
+            <summary>
+            获取指定实例别名的组件界面数据对象属性路径值
+            </summary>
+            <param name="projectID">项目ID，如果用于网关，该项无效</param>
+            <param name="alias">组件界面数据对象实例别名</param>
+            <returns>指定实例别名的组件界面数据对象属性路径值列表</returns>
+        </member>
+        <member name="M:Griffins.Map.IUIDataObjPropValRW.GetUIDataObjPropPathValues(System.String,System.String[])">
+            <summary>
+            获取指定实例别名列表的组件界面数据对象属性路径值
+            </summary>
+            <param name="projectID">项目ID，如果用于网关，该项无效</param>
+            <param name="aliases">组件界面数据对象实例别名列表</param>
+            <returns>指定实例别名列表的组件界面数据对象属性路径值列表</returns>
+        </member>
+        <member name="M:Griffins.Map.IUIDataObjPropValRW.GetUIDataObjPropPathValue(System.String,System.String,Griffins.ObjInstPropPath)">
+            <summary>
+            获取指定实例别名的组件界面数据对象属性当前值
+            </summary>
+            <param name="projectID">项目ID，如果用于网关，该项无效</param>
+            <param name="alias">组件界面数据对象实例别名</param>
+            <param name="objInstPropPath">组件界面数据对象属性路径ID</param>
+            <returns>指定实例别名的组件界面数据对象属性路径当前值</returns>
+        </member>
+        <member name="M:Griffins.Map.IUIDataObjPropValRW.GetUIDataObjPropPathValues(System.String,System.String,Griffins.ObjInstPropPath[])">
+            <summary>
+            获取指定实例别名一组属性当前值
+            </summary>
+            <param name="projectID">项目ID，如果用于网关，该项无效</param>
+            <param name="alias">组件界面数据对象实例别名</param>
+            <param name="objInstPropPaths">组件界面数据对象属性路径ID列表</param>
+            <returns>指定实例别名一组属性路径当前值列表</returns>
+        </member>
+        <member name="M:Griffins.Map.IUIDataObjPropValRW.SetUIDataObjPropPathValue(System.String,Griffins.UIDataObjPropPathValue)">
+            <summary>
+            设置组件界面数据对象属性路径值
+            </summary>
+            <param name="projectID">项目ID，如果用于网关，该项无效</param>
+            <param name="uIDataObjPropPathValue">组件界面数据对象属性路径值</param>
+        </member>
+        <member name="M:Griffins.Map.IUIDataObjPropValRW.SetUIDataObjPropPathValues(System.String,Griffins.UIDataObjPropPathValueList)">
+            <summary>
+            设置一组组件界面数据对象属性路径值
+            </summary>
+            <param name="projectID">项目ID，如果用于网关，该项无效</param>
+            <param name="uIDataObjPropPathValues">组件界面数据对象属性路径值列表</param>
+        </member>
+        <member name="T:Griffins.Map.PageTypeID">
+            <summary>
+            页面类型ID（如：出厂配置页面、初始化配置页面、产品配方参数配置页面）
+            </summary>
+        </member>
+        <member name="M:Griffins.Map.PageTypeID.#ctor(System.String)">
+            <summary>
+            使用指定值初始化 PageTypeID 类的新实例
+            </summary>
+            <param name="id">Guid值</param>
+        </member>
+        <member name="F:Griffins.Map.PageTypeID.Unknown">
+            <summary>
+            未知
+            </summary>
+        </member>
+        <member name="F:Griffins.Map.PageTypeID.GeneralPageStr">
+            <summary>
+            通用页面字符串
+            </summary>
+        </member>
+        <member name="F:Griffins.Map.PageTypeID.GeneralPage">
+            <summary>
+            通用页面
+            </summary>
+        </member>
+        <member name="M:Griffins.Map.PageTypeID.ToString">
+            <summary>
+            返回 PageTypeID 类的此实例值的 String 表示形式
+            </summary>
+            <returns>PageTypeID 类的此实例值的 String 表示形式</returns>
+        </member>
+        <member name="M:Griffins.Map.PageTypeID.Parse(System.String)">
+            <summary>
+            把字符串值转换为PageTypeID
+            </summary>
+            <param name="val">字符串值</param>
+            <returns>转换的PageTypeID</returns>
+        </member>
+        <member name="M:Griffins.Map.PageTypeID.Equals(System.Object)">
+            <summary>
+            确定指定的PageTypeID是否等于当前的PageTypeID
+            </summary>
+            <param name="obj">与当前的PageTypeID比较的PageTypeID</param>
+            <returns>true:相等，false:不等</returns>
+        </member>
+        <member name="M:Griffins.Map.PageTypeID.GetHashCode">
+            <summary>
+            用作特定类型的哈希函数，适合在哈希算法和数据结构（如哈希表）中使用。
+            </summary>
+            <returns>当前 PageTypeID的哈希代码</returns>
+        </member>
+        <member name="M:Griffins.Map.PageTypeID.op_Equality(Griffins.Map.PageTypeID,Griffins.Map.PageTypeID)">
+            <summary>
+            比较两个PageTypeID是否相等。
+            </summary>
+            <param name="a">要比较的PageTypeID a</param>
+            <param name="b">要比较的PageTypeID b</param>
+            <returns>true:相等，false: 不等</returns>
+        </member>
+        <member name="M:Griffins.Map.PageTypeID.op_Inequality(Griffins.Map.PageTypeID,Griffins.Map.PageTypeID)">
+            <summary>
+            比较两个PageTypeID是否不等。
+            </summary>
+            <param name="a">要比较的PageTypeID a</param>
+            <param name="b">要比较的PageTypeID b</param>
+            <returns>true:不等，false: 相等</returns>
+        </member>
+        <member name="M:Griffins.Map.PageTypeID.Griffins#IGriffinsCode#ToStrCode">
+            <summary>
+            转换成字符串方式表示的编码
+            </summary>
+            <returns>字符串方式表示的编码</returns>
+        </member>
+        <member name="T:Griffins.Map.InnerSubPageTypeID">
+            <summary>
+            内部子页面类型ID
+            </summary>
+        </member>
+        <member name="M:Griffins.Map.InnerSubPageTypeID.#ctor(System.String)">
+            <summary>
+            使用指定值初始化 InnerSubPageTypeID 类的新实例
+            </summary>
+            <param name="id">Guid值</param>
+        </member>
+        <member name="F:Griffins.Map.InnerSubPageTypeID.Unknown">
+            <summary>
+            未知
+            </summary>
+        </member>
+        <member name="M:Griffins.Map.InnerSubPageTypeID.ToString">
+            <summary>
+            返回 InnerSubPageTypeID 类的此实例值的 String 表示形式
+            </summary>
+            <returns>InnerSubPageTypeID 类的此实例值的 String 表示形式</returns>
+        </member>
+        <member name="M:Griffins.Map.InnerSubPageTypeID.Parse(System.String)">
+            <summary>
+            把字符串值转换为InnerSubPageTypeID
+            </summary>
+            <param name="val">字符串值</param>
+            <returns>转换的InnerSubPageTypeID</returns>
+        </member>
+        <member name="M:Griffins.Map.InnerSubPageTypeID.Equals(System.Object)">
+            <summary>
+            确定指定的InnerSubPageTypeID是否等于当前的InnerSubPageTypeID
+            </summary>
+            <param name="obj">与当前的InnerSubPageTypeID比较的InnerSubPageTypeID</param>
+            <returns>true:相等，false:不等</returns>
+        </member>
+        <member name="M:Griffins.Map.InnerSubPageTypeID.GetHashCode">
+            <summary>
+            用作特定类型的哈希函数，适合在哈希算法和数据结构（如哈希表）中使用。
+            </summary>
+            <returns>当前 InnerSubPageTypeID的哈希代码</returns>
+        </member>
+        <member name="M:Griffins.Map.InnerSubPageTypeID.op_Equality(Griffins.Map.InnerSubPageTypeID,Griffins.Map.InnerSubPageTypeID)">
+            <summary>
+            比较两个InnerSubPageTypeID是否相等。
+            </summary>
+            <param name="a">要比较的InnerSubPageTypeID a</param>
+            <param name="b">要比较的InnerSubPageTypeID b</param>
+            <returns>true:相等，false: 不等</returns>
+        </member>
+        <member name="M:Griffins.Map.InnerSubPageTypeID.op_Inequality(Griffins.Map.InnerSubPageTypeID,Griffins.Map.InnerSubPageTypeID)">
+            <summary>
+            比较两个InnerSubPageTypeID是否不等。
+            </summary>
+            <param name="a">要比较的InnerSubPageTypeID a</param>
+            <param name="b">要比较的InnerSubPageTypeID b</param>
+            <returns>true:不等，false: 相等</returns>
+        </member>
+        <member name="M:Griffins.Map.InnerSubPageTypeID.Griffins#IGriffinsCode#ToStrCode">
+            <summary>
+            转换成字符串方式表示的编码
+            </summary>
+            <returns>字符串方式表示的编码</returns>
+        </member>
+        <member name="T:Griffins.Map.CompTypeID">
+            <summary>
+            组件类型ID（如机械模组/子机械模组/基础软件组件等）
+            </summary>
+        </member>
+        <member name="M:Griffins.Map.CompTypeID.#ctor(System.String)">
+            <summary>
+            使用指定值初始化 CompTypeID 类的新实例
+            </summary>
+            <param name="id">Guid值</param>
+        </member>
+        <member name="F:Griffins.Map.CompTypeID.Unknown">
+            <summary>
+            未知
+            </summary>
+        </member>
+        <member name="M:Griffins.Map.CompTypeID.ToString">
+            <summary>
+            返回 CompTypeID 类的此实例值的 String 表示形式
+            </summary>
+            <returns>CompTypeID 类的此实例值的 String 表示形式</returns>
+        </member>
+        <member name="M:Griffins.Map.CompTypeID.Parse(System.String)">
+            <summary>
+            把字符串值转换为CompTypeID
+            </summary>
+            <param name="val">字符串值</param>
+            <returns>转换的CompTypeID</returns>
+        </member>
+        <member name="M:Griffins.Map.CompTypeID.Equals(System.Object)">
+            <summary>
+            确定指定的CompTypeID是否等于当前的CompTypeID
+            </summary>
+            <param name="obj">与当前的CompTypeID比较的CompTypeID</param>
+            <returns>true:相等，false:不等</returns>
+        </member>
+        <member name="M:Griffins.Map.CompTypeID.GetHashCode">
+            <summary>
+            用作特定类型的哈希函数，适合在哈希算法和数据结构（如哈希表）中使用。
+            </summary>
+            <returns>当前 CompTypeID的哈希代码</returns>
+        </member>
+        <member name="M:Griffins.Map.CompTypeID.op_Equality(Griffins.Map.CompTypeID,Griffins.Map.CompTypeID)">
+            <summary>
+            比较两个CompTypeID是否相等。
+            </summary>
+            <param name="a">要比较的CompTypeID a</param>
+            <param name="b">要比较的CompTypeID b</param>
+            <returns>true:相等，false: 不等</returns>
+        </member>
+        <member name="M:Griffins.Map.CompTypeID.op_Inequality(Griffins.Map.CompTypeID,Griffins.Map.CompTypeID)">
+            <summary>
+            比较两个CompTypeID是否不等。
+            </summary>
+            <param name="a">要比较的CompTypeID a</param>
+            <param name="b">要比较的CompTypeID b</param>
+            <returns>true:不等，false: 相等</returns>
+        </member>
+        <member name="M:Griffins.Map.CompTypeID.Griffins#IGriffinsCode#ToStrCode">
+            <summary>
+            转换成字符串方式表示的编码
+            </summary>
+            <returns>字符串方式表示的编码</returns>
+        </member>
+        <member name="T:Griffins.Map.CompID">
+            <summary>
+            组件ID
+            </summary>
+        </member>
+        <member name="M:Griffins.Map.CompID.#ctor(System.String)">
+            <summary>
+            使用指定值初始化 CompID 类的新实例
+            </summary>
+            <param name="id">Guid值</param>
+        </member>
+        <member name="F:Griffins.Map.CompID.Unknown">
+            <summary>
+            未知
+            </summary>
+        </member>
+        <member name="M:Griffins.Map.CompID.ToString">
+            <summary>
+            返回 CompID 类的此实例值的 String 表示形式
+            </summary>
+            <returns>CompID 类的此实例值的 String 表示形式</returns>
+        </member>
+        <member name="M:Griffins.Map.CompID.Parse(System.String)">
+            <summary>
+            把字符串值转换为CompID
+            </summary>
+            <param name="val">字符串值</param>
+            <returns>转换的CompID</returns>
+        </member>
+        <member name="M:Griffins.Map.CompID.Equals(System.Object)">
+            <summary>
+            确定指定的CompID是否等于当前的CompID
+            </summary>
+            <param name="obj">与当前的CompID比较的CompID</param>
+            <returns>true:相等，false:不等</returns>
+        </member>
+        <member name="M:Griffins.Map.CompID.GetHashCode">
+            <summary>
+            用作特定类型的哈希函数，适合在哈希算法和数据结构（如哈希表）中使用。
+            </summary>
+            <returns>当前 CompID的哈希代码</returns>
+        </member>
+        <member name="M:Griffins.Map.CompID.op_Equality(Griffins.Map.CompID,Griffins.Map.CompID)">
+            <summary>
+            比较两个CompID是否相等。
+            </summary>
+            <param name="a">要比较的CompID a</param>
+            <param name="b">要比较的CompID b</param>
+            <returns>true:相等，false: 不等</returns>
+        </member>
+        <member name="M:Griffins.Map.CompID.op_Inequality(Griffins.Map.CompID,Griffins.Map.CompID)">
+            <summary>
+            比较两个CompID是否不等。
+            </summary>
+            <param name="a">要比较的CompID a</param>
+            <param name="b">要比较的CompID b</param>
+            <returns>true:不等，false: 相等</returns>
+        </member>
+        <member name="M:Griffins.Map.CompID.Griffins#IGriffinsCode#ToStrCode">
+            <summary>
+            转换成字符串方式表示的编码
+            </summary>
+            <returns>字符串方式表示的编码</returns>
+        </member>
+        <member name="T:Griffins.Map.CompInstanceID">
+            <summary>
+            组件实例ID
+            </summary>
+        </member>
+        <member name="M:Griffins.Map.CompInstanceID.#ctor(System.String)">
+            <summary>
+            使用指定值初始化 CompInstanceID 类的新实例
+            </summary>
+            <param name="id">Guid值</param>
+        </member>
+        <member name="F:Griffins.Map.CompInstanceID.Unknown">
+            <summary>
+            未知
+            </summary>
+        </member>
+        <member name="M:Griffins.Map.CompInstanceID.ToString">
+            <summary>
+            返回 CompInstanceID 类的此实例值的 String 表示形式
+            </summary>
+            <returns>CompInstanceID 类的此实例值的 String 表示形式</returns>
+        </member>
+        <member name="M:Griffins.Map.CompInstanceID.Parse(System.String)">
+            <summary>
+            把字符串值转换为CompInstanceID
+            </summary>
+            <param name="val">字符串值</param>
+            <returns>转换的CompInstanceID</returns>
+        </member>
+        <member name="M:Griffins.Map.CompInstanceID.Equals(System.Object)">
+            <summary>
+            确定指定的CompInstanceID是否等于当前的CompInstanceID
+            </summary>
+            <param name="obj">与当前的CompInstanceID比较的CompInstanceID</param>
+            <returns>true:相等，false:不等</returns>
+        </member>
+        <member name="M:Griffins.Map.CompInstanceID.GetHashCode">
+            <summary>
+            用作特定类型的哈希函数，适合在哈希算法和数据结构（如哈希表）中使用。
+            </summary>
+            <returns>当前 CompInstanceID的哈希代码</returns>
+        </member>
+        <member name="M:Griffins.Map.CompInstanceID.op_Equality(Griffins.Map.CompInstanceID,Griffins.Map.CompInstanceID)">
+            <summary>
+            比较两个CompInstanceID是否相等。
+            </summary>
+            <param name="a">要比较的CompInstanceID a</param>
+            <param name="b">要比较的CompInstanceID b</param>
+            <returns>true:相等，false: 不等</returns>
+        </member>
+        <member name="M:Griffins.Map.CompInstanceID.op_Inequality(Griffins.Map.CompInstanceID,Griffins.Map.CompInstanceID)">
+            <summary>
+            比较两个CompInstanceID是否不等。
+            </summary>
+            <param name="a">要比较的CompInstanceID a</param>
+            <param name="b">要比较的CompInstanceID b</param>
+            <returns>true:不等，false: 相等</returns>
+        </member>
+        <member name="M:Griffins.Map.CompInstanceID.Griffins#IGriffinsCode#ToStrCode">
+            <summary>
+            转换成字符串方式表示的编码
+            </summary>
+            <returns>字符串方式表示的编码</returns>
+        </member>
+        <member name="T:Griffins.Map.PageID">
+            <summary>
+            页面实例ID
+            </summary>
+        </member>
+        <member name="M:Griffins.Map.PageID.#ctor(System.Guid)">
+            <summary>
+            使用指定的Guid值初始化 PageID 类的新实例
+            </summary>
+            <param name="id">Guid值</param>
+        </member>
+        <member name="M:Griffins.Map.PageID.#ctor(System.Byte[])">
+            <summary>
+            使用指定的字节数组初始化 PageID 类的新实例
+            </summary>
+            <param name="b">包含初始化 PageID 的值的 16 元素字节数组</param>
+        </member>
+        <member name="M:Griffins.Map.PageID.#ctor(System.String)">
+            <summary>
+            使用指定字符串所表示的值初始化 PageID 类的新实例。
+            </summary>
+            <param name="s">32 个连续的十六进制数字	dddddddddddddddddddddddddddddddd </param>
+        </member>
+        <member name="M:Griffins.Map.PageID.ToGuid">
+            <summary>
+            返回 PageID 类的此实例值的 Guid 表示形式
+            </summary>
+            <returns>Guid 表示形式</returns>
+        </member>
+        <member name="F:Griffins.Map.PageID.Empty">
+            <summary>
+            空
+            </summary>
+        </member>
+        <member name="M:Griffins.Map.PageID.NewPageID">
+            <summary>
+             创建新的PageID
+            </summary>
+            <returns>新的PageID</returns>
+        </member>
+        <member name="M:Griffins.Map.PageID.ToString">
+            <summary>
+            返回 PageID 类的此实例值的 String 表示形式
+            </summary>
+            <returns>PageID 类的此实例值的 String 表示形式</returns>
+        </member>
+        <member name="M:Griffins.Map.PageID.Parse(System.String)">
+            <summary>
+            把32 个连续的十六进制数字表示的字符串值转换为PageID
+            </summary>
+            <param name="val">32 个连续的十六进制数字表示的字符串值</param>
+            <returns>转换的PageID</returns>
+        </member>
+        <member name="M:Griffins.Map.PageID.Equals(System.Object)">
+            <summary>
+            确定指定的PageID是否等于当前的PageID
+            </summary>
+            <param name="obj">与当前的PageID比较的PageID</param>
+            <returns>true:相等，false:不等</returns>
+        </member>
+        <member name="M:Griffins.Map.PageID.GetHashCode">
+            <summary>
+            用作特定类型的哈希函数，适合在哈希算法和数据结构（如哈希表）中使用。
+            </summary>
+            <returns>当前 PageID的哈希代码</returns>
+        </member>
+        <member name="M:Griffins.Map.PageID.op_Equality(Griffins.Map.PageID,Griffins.Map.PageID)">
+            <summary>
+            比较两个PageID是否相等。
+            </summary>
+            <param name="a">要比较的PageID a</param>
+            <param name="b">要比较的PageID b</param>
+            <returns>true:相等，false: 不等</returns>
+        </member>
+        <member name="M:Griffins.Map.PageID.op_Inequality(Griffins.Map.PageID,Griffins.Map.PageID)">
+            <summary>
+            比较两个PageID是否不等。
+            </summary>
+            <param name="a">要比较的PageID a</param>
+            <param name="b">要比较的PageID b</param>
+            <returns>true:不等，false: 相等</returns>
+        </member>
+        <member name="M:Griffins.Map.PageID.Griffins#IGriffinsCode#ToStrCode">
+            <summary>
+            转换成字符串方式表示的编码
+            </summary>
+            <returns>字符串方式表示的编码</returns>
+        </member>
+        <member name="T:Griffins.Map.SubPageID">
+            <summary>
+            子页面实例ID
+            </summary>
+        </member>
+        <member name="M:Griffins.Map.SubPageID.#ctor(System.Guid)">
+            <summary>
+            使用指定的Guid值初始化 SubPageID 类的新实例
+            </summary>
+            <param name="id">Guid值</param>
+        </member>
+        <member name="M:Griffins.Map.SubPageID.#ctor(System.Byte[])">
+            <summary>
+            使用指定的字节数组初始化 SubPageID 类的新实例
+            </summary>
+            <param name="b">包含初始化 SubPageID 的值的 16 元素字节数组</param>
+        </member>
+        <member name="M:Griffins.Map.SubPageID.#ctor(System.String)">
+            <summary>
+            使用指定字符串所表示的值初始化 SubPageID 类的新实例。
+            </summary>
+            <param name="s">32 个连续的十六进制数字	dddddddddddddddddddddddddddddddd </param>
+        </member>
+        <member name="M:Griffins.Map.SubPageID.ToGuid">
+            <summary>
+            返回 SubPageID 类的此实例值的 Guid 表示形式
+            </summary>
+            <returns>Guid 表示形式</returns>
+        </member>
+        <member name="F:Griffins.Map.SubPageID.Empty">
+            <summary>
+            空
+            </summary>
+        </member>
+        <member name="M:Griffins.Map.SubPageID.NewSubPageID">
+            <summary>
+             创建新的SubPageID
+            </summary>
+            <returns>新的SubPageID</returns>
+        </member>
+        <member name="M:Griffins.Map.SubPageID.ToString">
+            <summary>
+            返回 SubPageID 类的此实例值的 String 表示形式
+            </summary>
+            <returns>SubPageID 类的此实例值的 String 表示形式</returns>
+        </member>
+        <member name="M:Griffins.Map.SubPageID.Parse(System.String)">
+            <summary>
+            把32 个连续的十六进制数字表示的字符串值转换为SubPageID
+            </summary>
+            <param name="val">32 个连续的十六进制数字表示的字符串值</param>
+            <returns>转换的SubPageID</returns>
+        </member>
+        <member name="M:Griffins.Map.SubPageID.Equals(System.Object)">
+            <summary>
+            确定指定的SubPageID是否等于当前的SubPageID
+            </summary>
+            <param name="obj">与当前的SubPageID比较的SubPageID</param>
+            <returns>true:相等，false:不等</returns>
+        </member>
+        <member name="M:Griffins.Map.SubPageID.GetHashCode">
+            <summary>
+            用作特定类型的哈希函数，适合在哈希算法和数据结构（如哈希表）中使用。
+            </summary>
+            <returns>当前 SubPageID的哈希代码</returns>
+        </member>
+        <member name="M:Griffins.Map.SubPageID.op_Equality(Griffins.Map.SubPageID,Griffins.Map.SubPageID)">
+            <summary>
+            比较两个SubPageID是否相等。
+            </summary>
+            <param name="a">要比较的SubPageID a</param>
+            <param name="b">要比较的SubPageID b</param>
+            <returns>true:相等，false: 不等</returns>
+        </member>
+        <member name="M:Griffins.Map.SubPageID.op_Inequality(Griffins.Map.SubPageID,Griffins.Map.SubPageID)">
+            <summary>
+            比较两个SubPageID是否不等。
+            </summary>
+            <param name="a">要比较的SubPageID a</param>
+            <param name="b">要比较的SubPageID b</param>
+            <returns>true:不等，false: 相等</returns>
+        </member>
+        <member name="M:Griffins.Map.SubPageID.Griffins#IGriffinsCode#ToStrCode">
+            <summary>
+            转换成字符串方式表示的编码
+            </summary>
+            <returns>字符串方式表示的编码</returns>
+        </member>
+        <member name="T:Griffins.Map.SubPageContainerTypeID">
+            <summary>
+            子页面容器类型ID
+            </summary>
+        </member>
+        <member name="M:Griffins.Map.SubPageContainerTypeID.#ctor(System.String)">
+            <summary>
+            使用指定值初始化 SubPageContainerTypeID 类的新实例
+            </summary>
+            <param name="id">Guid值</param>
+        </member>
+        <member name="F:Griffins.Map.SubPageContainerTypeID.Unknown">
+            <summary>
+            未知
+            </summary>
+        </member>
+        <member name="M:Griffins.Map.SubPageContainerTypeID.ToString">
+            <summary>
+            返回 SubPageContainerTypeID 类的此实例值的 String 表示形式
+            </summary>
+            <returns>SubPageContainerTypeID 类的此实例值的 String 表示形式</returns>
+        </member>
+        <member name="M:Griffins.Map.SubPageContainerTypeID.Parse(System.String)">
+            <summary>
+            把字符串值转换为SubPageContainerTypeID
+            </summary>
+            <param name="val">字符串值</param>
+            <returns>转换的SubPageContainerTypeID</returns>
+        </member>
+        <member name="M:Griffins.Map.SubPageContainerTypeID.Equals(System.Object)">
+            <summary>
+            确定指定的SubPageContainerTypeID是否等于当前的SubPageContainerTypeID
+            </summary>
+            <param name="obj">与当前的SubPageContainerTypeID比较的SubPageContainerTypeID</param>
+            <returns>true:相等，false:不等</returns>
+        </member>
+        <member name="M:Griffins.Map.SubPageContainerTypeID.GetHashCode">
+            <summary>
+            用作特定类型的哈希函数，适合在哈希算法和数据结构（如哈希表）中使用。
+            </summary>
+            <returns>当前 SubPageContainerTypeID的哈希代码</returns>
+        </member>
+        <member name="M:Griffins.Map.SubPageContainerTypeID.op_Equality(Griffins.Map.SubPageContainerTypeID,Griffins.Map.SubPageContainerTypeID)">
+            <summary>
+            比较两个SubPageContainerTypeID是否相等。
+            </summary>
+            <param name="a">要比较的SubPageContainerTypeID a</param>
+            <param name="b">要比较的SubPageContainerTypeID b</param>
+            <returns>true:相等，false: 不等</returns>
+        </member>
+        <member name="M:Griffins.Map.SubPageContainerTypeID.op_Inequality(Griffins.Map.SubPageContainerTypeID,Griffins.Map.SubPageContainerTypeID)">
+            <summary>
+            比较两个SubPageContainerTypeID是否不等。
+            </summary>
+            <param name="a">要比较的SubPageContainerTypeID a</param>
+            <param name="b">要比较的SubPageContainerTypeID b</param>
+            <returns>true:不等，false: 相等</returns>
+        </member>
+        <member name="M:Griffins.Map.SubPageContainerTypeID.Griffins#IGriffinsCode#ToStrCode">
+            <summary>
+            转换成字符串方式表示的编码
+            </summary>
+            <returns>字符串方式表示的编码</returns>
+        </member>
+        <member name="T:Griffins.Map.PageFrameTemplateID">
+            <summary>
+            页面框架模板ID
+            </summary>
+        </member>
+        <member name="M:Griffins.Map.PageFrameTemplateID.#ctor(System.String)">
+            <summary>
+            使用指定值初始化 PageFrameTemplateID 类的新实例
+            </summary>
+            <param name="id">Guid值</param>
+        </member>
+        <member name="F:Griffins.Map.PageFrameTemplateID.Unknown">
+            <summary>
+            未知
+            </summary>
+        </member>
+        <member name="M:Griffins.Map.PageFrameTemplateID.ToString">
+            <summary>
+            返回 PageFrameTemplateID 类的此实例值的 String 表示形式
+            </summary>
+            <returns>PageFrameTemplateID 类的此实例值的 String 表示形式</returns>
+        </member>
+        <member name="M:Griffins.Map.PageFrameTemplateID.Parse(System.String)">
+            <summary>
+            把字符串值转换为PageFrameTemplateID
+            </summary>
+            <param name="val">字符串值</param>
+            <returns>转换的PageFrameTemplateID</returns>
+        </member>
+        <member name="M:Griffins.Map.PageFrameTemplateID.Equals(System.Object)">
+            <summary>
+            确定指定的PageFrameTemplateID是否等于当前的PageFrameTemplateID
+            </summary>
+            <param name="obj">与当前的PageFrameTemplateID比较的PageFrameTemplateID</param>
+            <returns>true:相等，false:不等</returns>
+        </member>
+        <member name="M:Griffins.Map.PageFrameTemplateID.GetHashCode">
+            <summary>
+            用作特定类型的哈希函数，适合在哈希算法和数据结构（如哈希表）中使用。
+            </summary>
+            <returns>当前 PageFrameTemplateID的哈希代码</returns>
+        </member>
+        <member name="M:Griffins.Map.PageFrameTemplateID.op_Equality(Griffins.Map.PageFrameTemplateID,Griffins.Map.PageFrameTemplateID)">
+            <summary>
+            比较两个PageFrameTemplateID是否相等。
+            </summary>
+            <param name="a">要比较的PageFrameTemplateID a</param>
+            <param name="b">要比较的PageFrameTemplateID b</param>
+            <returns>true:相等，false: 不等</returns>
+        </member>
+        <member name="M:Griffins.Map.PageFrameTemplateID.op_Inequality(Griffins.Map.PageFrameTemplateID,Griffins.Map.PageFrameTemplateID)">
+            <summary>
+            比较两个PageFrameTemplateID是否不等。
+            </summary>
+            <param name="a">要比较的PageFrameTemplateID a</param>
+            <param name="b">要比较的PageFrameTemplateID b</param>
+            <returns>true:不等，false: 相等</returns>
+        </member>
+        <member name="M:Griffins.Map.PageFrameTemplateID.Griffins#IGriffinsCode#ToStrCode">
+            <summary>
+            转换成字符串方式表示的编码
+            </summary>
+            <returns>字符串方式表示的编码</returns>
+        </member>
+        <member name="T:Griffins.Map.MapObjID">
+            <summary>
+            图形对象ID
+            </summary>
+        </member>
+        <member name="M:Griffins.Map.MapObjID.#ctor(System.Guid)">
+            <summary>
+            使用指定的Guid值初始化 MapCellID 类的新实例
+            </summary>
+            <param name="id">Guid值</param>
+        </member>
+        <member name="M:Griffins.Map.MapObjID.#ctor(System.Byte[])">
+            <summary>
+            使用指定的字节数组初始化 MapCellID 类的新实例
+            </summary>
+            <param name="b">包含初始化 MapCellID 的值的 16 元素字节数组</param>
+        </member>
+        <member name="M:Griffins.Map.MapObjID.#ctor(System.String)">
+            <summary>
+            使用指定字符串所表示的值初始化 MapCellID 类的新实例。
+            </summary>
+            <param name="s">32 个连续的十六进制数字	dddddddddddddddddddddddddddddddd </param>
+        </member>
+        <member name="M:Griffins.Map.MapObjID.ToGuid">
+            <summary>
+            返回 MapCellID 类的此实例值的 Guid 表示形式
+            </summary>
+            <returns>Guid 表示形式</returns>
+        </member>
+        <member name="F:Griffins.Map.MapObjID.Unknown">
+            <summary>
+            未知
+            </summary>
+        </member>
+        <member name="M:Griffins.Map.MapObjID.NewMapObjID">
+            <summary>
+            创建新的图元ID
+            </summary>
+            <returns>新的图元ID</returns>
+        </member>
+        <member name="M:Griffins.Map.MapObjID.ToString">
+            <summary>
+            返回 MapCellID 类的此实例值的 String 表示形式
+            </summary>
+            <returns>MapCellID 类的此实例值的 String 表示形式</returns>
+        </member>
+        <member name="M:Griffins.Map.MapObjID.Parse(System.String)">
+            <summary>
+            把32 个连续的十六进制数字表示的字符串值转换为MapCellID
+            </summary>
+            <param name="val">32 个连续的十六进制数字表示的字符串值</param>
+            <returns>转换的MapCellID</returns>
+        </member>
+        <member name="M:Griffins.Map.MapObjID.Equals(System.Object)">
+            <summary>
+            确定指定的MapCellID是否等于当前的MapCellID
+            </summary>
+            <param name="obj">与当前的MapCellID比较的MapCellID</param>
+            <returns>true:相等，false:不等</returns>
+        </member>
+        <member name="M:Griffins.Map.MapObjID.GetHashCode">
+            <summary>
+            用作特定类型的哈希函数，适合在哈希算法和数据结构（如哈希表）中使用。
+            </summary>
+            <returns>当前 MapCellID的哈希代码</returns>
+        </member>
+        <member name="M:Griffins.Map.MapObjID.op_Equality(Griffins.Map.MapObjID,Griffins.Map.MapObjID)">
+            <summary>
+            比较两个MapCellID是否相等。
+            </summary>
+            <param name="a">要比较的MapCellID a</param>
+            <param name="b">要比较的MapCellID b</param>
+            <returns>true:相等，false: 不等</returns>
+        </member>
+        <member name="M:Griffins.Map.MapObjID.op_Inequality(Griffins.Map.MapObjID,Griffins.Map.MapObjID)">
+            <summary>
+            比较两个MapCellID是否不等。
+            </summary>
+            <param name="a">要比较的MapCellID a</param>
+            <param name="b">要比较的MapCellID b</param>
+            <returns>true:不等，false: 相等</returns>
+        </member>
+        <member name="M:Griffins.Map.MapObjID.Griffins#IGriffinsCode#ToStrCode">
+            <summary>
+            转换成字符串方式表示的编码
+            </summary>
+            <returns>字符串方式表示的编码</returns>
+        </member>
+        <member name="T:Griffins.Map.MapObjCellType">
+            <summary>
+            图形单元类型
+            </summary>
+        </member>
+        <member name="M:Griffins.Map.MapObjCellType.#ctor(System.Guid)">
+            <summary>
+            使用指定的Guid值初始化 MapObjCellType 类的新实例
+            </summary>
+            <param name="id">Guid值</param>
+        </member>
+        <member name="M:Griffins.Map.MapObjCellType.#ctor(System.Byte[])">
+            <summary>
+            使用指定的字节数组初始化 MapObjCellType 类的新实例
+            </summary>
+            <param name="b">包含初始化 MapObjCellType 的值的 16 元素字节数组</param>
+        </member>
+        <member name="M:Griffins.Map.MapObjCellType.#ctor(System.String)">
+            <summary>
+            使用指定字符串所表示的值初始化 MapObjCellType 类的新实例。
+            </summary>
+            <param name="s">32 个连续的十六进制数字	dddddddddddddddddddddddddddddddd </param>
+        </member>
+        <member name="M:Griffins.Map.MapObjCellType.ToGuid">
+            <summary>
+            返回 MapObjCellType 类的此实例值的 Guid 表示形式
+            </summary>
+            <returns>Guid 表示形式</returns>
+        </member>
+        <member name="F:Griffins.Map.MapObjCellType.Unknown">
+            <summary>
+            未知
+            </summary>
+        </member>
+        <member name="M:Griffins.Map.MapObjCellType.ToString">
+            <summary>
+            返回 MapObjCellType 类的此实例值的 String 表示形式
+            </summary>
+            <returns>MapObjCellType 类的此实例值的 String 表示形式</returns>
+        </member>
+        <member name="M:Griffins.Map.MapObjCellType.Parse(System.String)">
+            <summary>
+            把32 个连续的十六进制数字表示的字符串值转换为MapObjCellType
+            </summary>
+            <param name="val">32 个连续的十六进制数字表示的字符串值</param>
+            <returns>转换的MapObjCellType</returns>
+        </member>
+        <member name="M:Griffins.Map.MapObjCellType.Equals(System.Object)">
+            <summary>
+            确定指定的MapObjCellType是否等于当前的MapObjCellType
+            </summary>
+            <param name="obj">与当前的MapObjCellType比较的MapObjCellType</param>
+            <returns>true:相等，false:不等</returns>
+        </member>
+        <member name="M:Griffins.Map.MapObjCellType.GetHashCode">
+            <summary>
+            用作特定类型的哈希函数，适合在哈希算法和数据结构（如哈希表）中使用。
+            </summary>
+            <returns>当前 MapObjCellType的哈希代码</returns>
+        </member>
+        <member name="M:Griffins.Map.MapObjCellType.op_Equality(Griffins.Map.MapObjCellType,Griffins.Map.MapObjCellType)">
+            <summary>
+            比较两个MapObjCellType是否相等。
+            </summary>
+            <param name="a">要比较的MapObjCellType a</param>
+            <param name="b">要比较的MapObjCellType b</param>
+            <returns>true:相等，false: 不等</returns>
+        </member>
+        <member name="M:Griffins.Map.MapObjCellType.op_Inequality(Griffins.Map.MapObjCellType,Griffins.Map.MapObjCellType)">
+            <summary>
+            比较两个MapObjCellType是否不等。
+            </summary>
+            <param name="a">要比较的MapObjCellType a</param>
+            <param name="b">要比较的MapObjCellType b</param>
+            <returns>true:不等，false: 相等</returns>
+        </member>
+        <member name="M:Griffins.Map.MapObjCellType.Griffins#IGriffinsCode#ToStrCode">
+            <summary>
+            转换成字符串方式表示的编码
+            </summary>
+            <returns>字符串方式表示的编码</returns>
+        </member>
+        <member name="T:Griffins.Map.MapOprtID">
+            <summary>
+            图控操作ID
+            </summary>
+        </member>
+        <member name="M:Griffins.Map.MapOprtID.#ctor(System.String)">
+            <summary>
+            使用指定值初始化 MapOprtID 类的新实例
+            </summary>
+            <param name="id">Guid值</param>
+        </member>
+        <member name="F:Griffins.Map.MapOprtID.Unknown">
+            <summary>
+            未知
+            </summary>
+        </member>
+        <member name="M:Griffins.Map.MapOprtID.ToString">
+            <summary>
+            返回 MapOprtID 类的此实例值的 String 表示形式
+            </summary>
+            <returns>MapOprtID 类的此实例值的 String 表示形式</returns>
+        </member>
+        <member name="M:Griffins.Map.MapOprtID.Parse(System.String)">
+            <summary>
+            把字符串值转换为MapOprtID
+            </summary>
+            <param name="val">字符串值</param>
+            <returns>转换的MapOprtID</returns>
+        </member>
+        <member name="M:Griffins.Map.MapOprtID.Equals(System.Object)">
+            <summary>
+            确定指定的MapOprtID是否等于当前的MapOprtID
+            </summary>
+            <param name="obj">与当前的MapOprtID比较的MapOprtID</param>
+            <returns>true:相等，false:不等</returns>
+        </member>
+        <member name="M:Griffins.Map.MapOprtID.GetHashCode">
+            <summary>
+            用作特定类型的哈希函数，适合在哈希算法和数据结构（如哈希表）中使用。
+            </summary>
+            <returns>当前 MapOprtID的哈希代码</returns>
+        </member>
+        <member name="M:Griffins.Map.MapOprtID.op_Equality(Griffins.Map.MapOprtID,Griffins.Map.MapOprtID)">
+            <summary>
+            比较两个MapOprtID是否相等。
+            </summary>
+            <param name="a">要比较的MapOprtID a</param>
+            <param name="b">要比较的MapOprtID b</param>
+            <returns>true:相等，false: 不等</returns>
+        </member>
+        <member name="M:Griffins.Map.MapOprtID.op_Inequality(Griffins.Map.MapOprtID,Griffins.Map.MapOprtID)">
+            <summary>
+            比较两个MapOprtID是否不等。
+            </summary>
+            <param name="a">要比较的MapOprtID a</param>
+            <param name="b">要比较的MapOprtID b</param>
+            <returns>true:不等，false: 相等</returns>
+        </member>
+        <member name="M:Griffins.Map.MapOprtID.Griffins#IGriffinsCode#ToStrCode">
+            <summary>
+            转换成字符串方式表示的编码
+            </summary>
+            <returns>字符串方式表示的编码</returns>
+        </member>
+        <member name="T:Griffins.Map.MapOprtCellID">
+            <summary>
+            图控操作原子ID
+            </summary>
+        </member>
+        <member name="M:Griffins.Map.MapOprtCellID.#ctor(System.Guid)">
+            <summary>
+            使用指定的Guid值初始化 MapOprtCellID 类的新实例
+            </summary>
+            <param name="id">Guid值</param>
+        </member>
+        <member name="M:Griffins.Map.MapOprtCellID.#ctor(System.Byte[])">
+            <summary>
+            使用指定的字节数组初始化 MapOprtCellID 类的新实例
+            </summary>
+            <param name="b">包含初始化 MapOprtCellID 的值的 16 元素字节数组</param>
+        </member>
+        <member name="M:Griffins.Map.MapOprtCellID.#ctor(System.String)">
+            <summary>
+            使用指定字符串所表示的值初始化 MapOprtCellID 类的新实例。
+            </summary>
+            <param name="s">32 个连续的十六进制数字	dddddddddddddddddddddddddddddddd </param>
+        </member>
+        <member name="M:Griffins.Map.MapOprtCellID.ToGuid">
+            <summary>
+            返回 MapOprtCellID 类的此实例值的 Guid 表示形式
+            </summary>
+            <returns>Guid 表示形式</returns>
+        </member>
+        <member name="F:Griffins.Map.MapOprtCellID.Unknown">
+            <summary>
+            未知
+            </summary>
+        </member>
+        <member name="M:Griffins.Map.MapOprtCellID.ToString">
+            <summary>
+            返回 MapOprtCellID 类的此实例值的 String 表示形式
+            </summary>
+            <returns>MapOprtCellID 类的此实例值的 String 表示形式</returns>
+        </member>
+        <member name="M:Griffins.Map.MapOprtCellID.Parse(System.String)">
+            <summary>
+            把32 个连续的十六进制数字表示的字符串值转换为MapOprtCellID
+            </summary>
+            <param name="val">32 个连续的十六进制数字表示的字符串值</param>
+            <returns>转换的MapOprtCellID</returns>
+        </member>
+        <member name="M:Griffins.Map.MapOprtCellID.Equals(System.Object)">
+            <summary>
+            确定指定的MapOprtCellID是否等于当前的MapOprtCellID
+            </summary>
+            <param name="obj">与当前的MapOprtCellID比较的MapOprtCellID</param>
+            <returns>true:相等，false:不等</returns>
+        </member>
+        <member name="M:Griffins.Map.MapOprtCellID.GetHashCode">
+            <summary>
+            用作特定类型的哈希函数，适合在哈希算法和数据结构（如哈希表）中使用。
+            </summary>
+            <returns>当前 MapOprtCellID的哈希代码</returns>
+        </member>
+        <member name="M:Griffins.Map.MapOprtCellID.op_Equality(Griffins.Map.MapOprtCellID,Griffins.Map.MapOprtCellID)">
+            <summary>
+            比较两个MapOprtCellID是否相等。
+            </summary>
+            <param name="a">要比较的MapOprtCellID a</param>
+            <param name="b">要比较的MapOprtCellID b</param>
+            <returns>true:相等，false: 不等</returns>
+        </member>
+        <member name="M:Griffins.Map.MapOprtCellID.op_Inequality(Griffins.Map.MapOprtCellID,Griffins.Map.MapOprtCellID)">
+            <summary>
+            比较两个MapOprtCellID是否不等。
+            </summary>
+            <param name="a">要比较的MapOprtCellID a</param>
+            <param name="b">要比较的MapOprtCellID b</param>
+            <returns>true:不等，false: 相等</returns>
+        </member>
+        <member name="M:Griffins.Map.MapOprtCellID.Griffins#IGriffinsCode#ToStrCode">
+            <summary>
+            转换成字符串方式表示的编码
+            </summary>
+            <returns>字符串方式表示的编码</returns>
+        </member>
+        <member name="T:Griffins.Map.MapObjKindCategory">
+            <summary>
+            图元种类分类
+            </summary>
+        </member>
+        <member name="M:Griffins.Map.MapObjKindCategory.#ctor(System.Guid)">
+            <summary>
+            使用指定的Guid值初始化 MapCellGroup 类的新实例
+            </summary>
+            <param name="id">Guid值</param>
+        </member>
+        <member name="M:Griffins.Map.MapObjKindCategory.#ctor(System.Byte[])">
+            <summary>
+            使用指定的字节数组初始化 MapCellGroup 类的新实例
+            </summary>
+            <param name="b">包含初始化 MapCellGroup 的值的 16 元素字节数组</param>
+        </member>
+        <member name="M:Griffins.Map.MapObjKindCategory.#ctor(System.String)">
+            <summary>
+            使用指定字符串所表示的值初始化 MapCellGroup 类的新实例。
+            </summary>
+            <param name="s">32 个连续的十六进制数字	dddddddddddddddddddddddddddddddd </param>
+        </member>
+        <member name="M:Griffins.Map.MapObjKindCategory.ToGuid">
+            <summary>
+            返回 MapCellGroup 类的此实例值的 Guid 表示形式
+            </summary>
+            <returns>Guid 表示形式</returns>
+        </member>
+        <member name="F:Griffins.Map.MapObjKindCategory.Default">
+            <summary>
+            缺省
+            </summary>
+        </member>
+        <member name="M:Griffins.Map.MapObjKindCategory.ToString">
+            <summary>
+            返回 MapCellGroup 类的此实例值的 String 表示形式
+            </summary>
+            <returns>MapCellGroup 类的此实例值的 String 表示形式</returns>
+        </member>
+        <member name="M:Griffins.Map.MapObjKindCategory.Parse(System.String)">
+            <summary>
+            把32 个连续的十六进制数字表示的字符串值转换为MapCellGroup
+            </summary>
+            <param name="val">32 个连续的十六进制数字表示的字符串值</param>
+            <returns>转换的MapCellGroup</returns>
+        </member>
+        <member name="M:Griffins.Map.MapObjKindCategory.Equals(System.Object)">
+            <summary>
+            确定指定的MapCellGroup是否等于当前的MapCellGroup
+            </summary>
+            <param name="obj">与当前的MapCellGroup比较的MapCellGroup</param>
+            <returns>true:相等，false:不等</returns>
+        </member>
+        <member name="M:Griffins.Map.MapObjKindCategory.GetHashCode">
+            <summary>
+            用作特定类型的哈希函数，适合在哈希算法和数据结构（如哈希表）中使用。
+            </summary>
+            <returns>当前 MapCellGroup的哈希代码</returns>
+        </member>
+        <member name="M:Griffins.Map.MapObjKindCategory.op_Equality(Griffins.Map.MapObjKindCategory,Griffins.Map.MapObjKindCategory)">
+            <summary>
+            比较两个MapCellGroup是否相等。
+            </summary>
+            <param name="a">要比较的MapCellGroup a</param>
+            <param name="b">要比较的MapCellGroup b</param>
+            <returns>true:相等，false: 不等</returns>
+        </member>
+        <member name="M:Griffins.Map.MapObjKindCategory.op_Inequality(Griffins.Map.MapObjKindCategory,Griffins.Map.MapObjKindCategory)">
+            <summary>
+            比较两个MapCellGroup是否不等。
+            </summary>
+            <param name="a">要比较的MapCellGroup a</param>
+            <param name="b">要比较的MapCellGroup b</param>
+            <returns>true:不等，false: 相等</returns>
+        </member>
+        <member name="M:Griffins.Map.MapObjKindCategory.Griffins#IGriffinsCode#ToStrCode">
+            <summary>
+            转换成字符串方式表示的编码
+            </summary>
+            <returns>字符串方式表示的编码</returns>
+        </member>
+        <member name="T:Griffins.Map.InfoDisplayID">
+            <summary>
+            信息显示ID
+            </summary>
+        </member>
+        <member name="M:Griffins.Map.InfoDisplayID.#ctor(System.String)">
+            <summary>
+            使用指定值初始化 InfoDisplayID 类的新实例
+            </summary>
+            <param name="id">字符串值</param>
+        </member>
+        <member name="F:Griffins.Map.InfoDisplayID.Unknown">
+            <summary>
+            未知
+            </summary>
+        </member>
+        <member name="M:Griffins.Map.InfoDisplayID.ToString">
+            <summary>
+            返回 InfoDisplayID 类的此实例值的 String 表示形式
+            </summary>
+            <returns>InfoDisplayID 类的此实例值的 String 表示形式</returns>
+        </member>
+        <member name="M:Griffins.Map.InfoDisplayID.Parse(System.String)">
+            <summary>
+            把字符串值转换为InfoDisplayID
+            </summary>
+            <param name="val">字符串值</param>
+            <returns>转换的InfoDisplayID</returns>
+        </member>
+        <member name="M:Griffins.Map.InfoDisplayID.Equals(System.Object)">
+            <summary>
+            确定指定的InfoDisplayID是否等于当前的InfoDisplayID
+            </summary>
+            <param name="obj">与当前的InfoDisplayID比较的InfoDisplayID</param>
+            <returns>true:相等，false:不等</returns>
+        </member>
+        <member name="M:Griffins.Map.InfoDisplayID.GetHashCode">
+            <summary>
+            用作特定类型的哈希函数，适合在哈希算法和数据结构（如哈希表）中使用。
+            </summary>
+            <returns>当前 InfoDisplayID的哈希代码</returns>
+        </member>
+        <member name="M:Griffins.Map.InfoDisplayID.op_Equality(Griffins.Map.InfoDisplayID,Griffins.Map.InfoDisplayID)">
+            <summary>
+            比较两个InfoDisplayID是否相等。
+            </summary>
+            <param name="a">要比较的InfoDisplayID a</param>
+            <param name="b">要比较的InfoDisplayID b</param>
+            <returns>true:相等，false: 不等</returns>
+        </member>
+        <member name="M:Griffins.Map.InfoDisplayID.op_Inequality(Griffins.Map.InfoDisplayID,Griffins.Map.InfoDisplayID)">
+            <summary>
+            比较两个InfoDisplayID是否不等。
+            </summary>
+            <param name="a">要比较的InfoDisplayID a</param>
+            <param name="b">要比较的InfoDisplayID b</param>
+            <returns>true:不等，false: 相等</returns>
+        </member>
+        <member name="M:Griffins.Map.InfoDisplayID.Griffins#IGriffinsCode#ToStrCode">
+            <summary>
+            转换成字符串方式表示的编码
+            </summary>
+            <returns>字符串方式表示的编码</returns>
+        </member>
+        <member name="T:Griffins.Map.MapConst">
+            <summary>
+            图控平台常量
+            </summary>
+        </member>
+        <member name="F:Griffins.Map.MapConst.SERVERKINDID_Str">
+            <summary>
+            图控平台服务种类标识(字符串)
+            </summary>
+        </member>
+        <member name="F:Griffins.Map.MapConst.SERVERKINDID">
+            <summary>
+            图控平台服务种类标识
+            </summary>
+        </member>
+        <member name="F:Griffins.Map.MapConst.DefaultMapMonitorKind_Str">
+            <summary>
+            默认图控终端种类ID
+            </summary>
+        </member>
+        <member name="F:Griffins.Map.MapConst.DefaultMapMonitorKind">
+            <summary>
+            默认图控终端种类ID
+            </summary>
+        </member>
+        <member name="T:Griffins.Map.MapUIDataObjKindConst">
+            <summary>
+            界面数据对象种类表
+            </summary>
+        </member>
+        <member name="F:Griffins.Map.MapUIDataObjKindConst.TableAlias">
+            <summary>
+            表别名
+            </summary>
+        </member>
+        <member name="F:Griffins.Map.MapUIDataObjKindConst.FIELD_ObjKind">
+            <summary>
+            对象种类(和机械模组编号、子机械模组型号对应)
+            </summary>
+        </member>
+        <member name="F:Griffins.Map.MapUIDataObjKindConst.FIELD_ObjKindName">
+            <summary>
+            界面数据对象种类名称
+            </summary>
+        </member>
+        <member name="F:Griffins.Map.MapUIDataObjKindConst.FIELD_Category">
+             <summary>
+            界面数据对象类别
+             </summary>
+        </member>
+        <member name="F:Griffins.Map.MapUIDataObjKindConst.FIELD_SubSysID">
+            <summary>
+            所属子系统ID字段
+            </summary>
+        </member>
+        <member name="F:Griffins.Map.MapUIDataObjKindConst.FIELD_Description">
+             <summary>
+            界面数据对象种类描述字段
+             </summary>
+        </member>
+        <member name="T:Griffins.Map.Map_UIDataObjPropConst">
+            <summary>
+            界面数据对象属性信息表
+            </summary>
+        </member>
+        <member name="F:Griffins.Map.Map_UIDataObjPropConst.TableAlias">
+            <summary>
+            表别名
+            </summary>
+        </member>
+        <member name="F:Griffins.Map.Map_UIDataObjPropConst.FIELD_ObjKind">
+            <summary>
+            所属对象种类
+            </summary>
+        </member>
+        <member name="F:Griffins.Map.Map_UIDataObjPropConst.FIELD_PropertyID">
+            <summary>
+            界面数据对象属性ID
+            </summary>
+        </member>
+        <member name="F:Griffins.Map.Map_UIDataObjPropConst.FIELD_PropertyName">
+            <summary>
+            界面数据对象属性名称
+            </summary>
+        </member>
+        <member name="F:Griffins.Map.Map_UIDataObjPropConst.FIELD_ReadWrite">
+            <summary>
+            读写种类
+            </summary>
+        </member>
+        <member name="F:Griffins.Map.Map_UIDataObjPropConst.FIELD_DataType">
+            <summary>
+            界面数据对象属性数据类型字段
+            </summary>
+        </member>
+        <member name="F:Griffins.Map.Map_UIDataObjPropConst.FIELD_ObjectID">
+            <summary>
+            界面数据对象属性数据对象标识，只有DataType的类型为Object才有用,否则为Guid.Empty
+            </summary>
+        </member>
+        <member name="F:Griffins.Map.Map_UIDataObjPropConst.FIELD_EditKind">
+            <summary>
+            编辑种类
+            </summary>
+        </member>
+        <member name="F:Griffins.Map.Map_UIDataObjPropConst.FIELD_ValueRange">
+            <summary>
+            取值范围
+            </summary>
+        </member>
+        <member name="F:Griffins.Map.Map_UIDataObjPropConst.FIELD_ValueNamePairs">
+            <summary>
+            属性名称列表
+            </summary>
+        </member>
+        <member name="F:Griffins.Map.Map_UIDataObjPropConst.FIELD_SubPropDefInfoes">
+            <summary>
+            子属性的属性列表
+            </summary>
+        </member>
+        <member name="T:Griffins.Map.Map_UIDataObjCmdConst">
+            <summary>
+            界面数据对象命令信息表
+            </summary>
+        </member>
+        <member name="F:Griffins.Map.Map_UIDataObjCmdConst.TableAlias">
+            <summary>
+            表别名
+            </summary>
+        </member>
+        <member name="F:Griffins.Map.Map_UIDataObjCmdConst.FIELD_ObjKind">
+            <summary>
+            所属对象种类
+            </summary>
+        </member>
+        <member name="F:Griffins.Map.Map_UIDataObjCmdConst.FIELD_MethodID">
+            <summary>
+            界面数据对象方法ID
+            </summary>
+        </member>
+        <member name="F:Griffins.Map.Map_UIDataObjCmdConst.FIELD_MethodName">
+             <summary>
+            界面数据对象方法名称
+             </summary>
+        </member>
+        <member name="F:Griffins.Map.Map_UIDataObjCmdConst.FIELD_Memo">
+             <summary>
+            备注
+             </summary>
+        </member>
+        <member name="F:Griffins.Map.Map_UIDataObjCmdConst.FIELD_ParamDefInfoes">
+            <summary>
+            方法参数定义信息列表
+            </summary>
+        </member>
+        <member name="F:Griffins.Map.Map_UIDataObjCmdConst.FIELD_RetValDefInfoes">
+             <summary>
+            方法返回值参数定义信息列表
+             </summary>
+        </member>
+        <member name="T:Griffins.Map.MapUIDataObjInstConst">
+            <summary>
+            界面数据对象实例表
+            </summary>
+        </member>
+        <member name="F:Griffins.Map.MapUIDataObjInstConst.TableAlias">
+            <summary>
+            表别名
+            </summary>
+        </member>
+        <member name="F:Griffins.Map.MapUIDataObjInstConst.FIELD_Alias">
+            <summary>
+            实例别名
+            </summary>
+        </member>
+        <member name="F:Griffins.Map.MapUIDataObjInstConst.FIELD_InstName">
+            <summary>
+            实例名称
+            </summary>
+        </member>
+        <member name="F:Griffins.Map.MapUIDataObjInstConst.FIELD_ObjKind">
+            <summary>
+            对象种类(和机械模组编号、子机械模组型号对应)
+            </summary>
+        </member>
+        <member name="F:Griffins.Map.MapUIDataObjInstConst.FIELD_Category">
+             <summary>
+            界面数据对象类别
+             </summary>
+        </member>
+        <member name="F:Griffins.Map.MapUIDataObjInstConst.FIELD_SubSysID">
+            <summary>
+            所属子系统ID字段
+            </summary>
+        </member>
+        <member name="F:Griffins.Map.MapUIDataObjInstConst.FIELD_Description">
+            <summary>
+            描述信息
+            </summary>
+        </member>
+        <member name="F:Griffins.Map.MapUIDataObjInstConst.FIELD_CfgInfo">
+            <summary>
+            配置数据
+            </summary>
+        </member>
+        <member name="T:Griffins.Map.Map_UIDataObjPropValConst">
+            <summary>
+             界面数据对象实例属性当前值表
+            </summary>
+        </member>
+        <member name="F:Griffins.Map.Map_UIDataObjPropValConst.TableAlias">
+            <summary>
+            表别名
+            </summary>
+        </member>
+        <member name="F:Griffins.Map.Map_UIDataObjPropValConst.FIELD_Alias">
+            <summary>
+            实例别名
+            </summary>
+        </member>
+        <member name="F:Griffins.Map.Map_UIDataObjPropValConst.FIELD_ObjInstPropPath">
+            <summary>
+            界面数据对象属性路径ID
+            </summary>
+        </member>
+        <member name="F:Griffins.Map.Map_UIDataObjPropValConst.FIELD_Val">
+            <summary>
+            当前值
+            </summary>
+        </member>
+        <member name="F:Griffins.Map.Map_UIDataObjPropValConst.FIELD_TimeStamp">
+            <summary>
+            时间戳
+            </summary>
+        </member>
+        <member name="T:Griffins.Map.MapExceptionErrorID">
+            <summary>
+            图形异常类错误ID
+            </summary>
+        </member>
+        <member name="F:Griffins.Map.MapExceptionErrorID.NoMapCellPlugin">
+            <summary>
+            不存在指定图元类型的图元插件
+            </summary>
+        </member>
+        <member name="F:Griffins.Map.MapExceptionErrorID.NoGraphCell">
+            <summary>
+            不存在指定图形单元
+            </summary>
+        </member>
+        <member name="F:Griffins.Map.MapExceptionErrorID.NoMapBackgroundPlugin">
+            <summary>
+            不存在指定图控背景对象种类的图控背景对象插件
+            </summary>
+        </member>
+        <member name="F:Griffins.Map.MapExceptionErrorID.NoWinFormPageKindPlugin">
+            <summary>
+            不存在指定WinForm页面种类的WinForm页面种类插件
+            </summary>
+        </member>
+        <member name="F:Griffins.Map.MapExceptionErrorID.UnknownPageKind">
+            <summary>
+            未知的页面种类
+            </summary>
+        </member>
+        <member name="F:Griffins.Map.MapExceptionErrorID.UnknownSubPageKind">
+            <summary>
+            未知的子页面种类
+            </summary>
+        </member>
+        <member name="T:Griffins.Map.MapException">
+            <summary>
+            平台异常类
+            </summary>
+        </member>
+        <member name="M:Griffins.Map.MapException.#ctor(System.String)">
+            <summary>
+            使用指定的错误编号值初始化 PFException 类的新实例
+            </summary>
+            <param name="recErrorID">错误编号值</param>
+        </member>
+        <member name="M:Griffins.Map.MapException.#ctor(System.String,System.String)">
+            <summary>
+            使用指定的错误编号值和错误信息字符串初始化 PFException 类的新实例
+            </summary>
+            <param name="recErrorID">错误编号值</param>
+            <param name="message">错误信息字符串</param>
+        </member>
+        <member name="M:Griffins.Map.MapException.#ctor(System.String,System.Exception)">
+            <summary>
+            使用指定错误编号值和对导致此异常的内部异常的引用来初始化 PFException 类的新实例。
+            </summary>
+            <param name="recErrorID">错误编号值</param>
+            <param name="innerException">导致当前异常的异常</param>
+        </member>
+        <member name="M:Griffins.Map.MapException.#ctor(System.String,System.String,System.Exception)">
+            <summary>
+            使用指定错误编号值、错误信息字符串和对导致此异常的内部异常的引用来初始化 PFException 类的新实例。
+            </summary>
+            <param name="recErrorID">错误编号值</param>
+            <param name="message">错误信息字符串</param>
+            <param name="innerException">导致当前异常的异常</param>
+        </member>
+        <member name="M:Griffins.Map.MapException.#ctor(System.Runtime.Serialization.SerializationInfo,System.Runtime.Serialization.StreamingContext)">
+            <summary>
+            使用序列化数据初始化 PFException 类的新实例。
+            </summary>
+            <param name="info">保存序列化对象数据的对象。</param>
+            <param name="context">有关源或目标的上下文信息。</param>
+        </member>
+        <member name="M:Griffins.Map.MapException.getExceptionName">
+            <summary>
+            取异常类名称
+            </summary>
+            <returns>异常类名称</returns>
+        </member>
+        <member name="M:Griffins.Map.MapException.getErrorName">
+            <summary>
+            取错误名称
+            </summary>
+            <returns>错误名称</returns>
+        </member>
+        <member name="M:Griffins.Map.MapException.GetExceptioErrorStr(System.String)">
+            <summary>
+            取平台异常错误ID号对应的错误信息
+            </summary>
+            <param name="recErrorID">异常错误ID号</param>
+            <returns>异常错误ID号对应的错误信息</returns>
+        </member>
+        <member name="T:Griffins.Map.MapExceptionErrorString">
+            <summary>
+              一个强类型的资源类，用于查找本地化的字符串等。
+            </summary>
+        </member>
+        <member name="P:Griffins.Map.MapExceptionErrorString.ResourceManager">
+            <summary>
+              返回此类使用的缓存的 ResourceManager 实例。
+            </summary>
+        </member>
+        <member name="P:Griffins.Map.MapExceptionErrorString.Culture">
+            <summary>
+              重写当前线程的 CurrentUICulture 属性，对
+              使用此强类型资源类的所有资源查找执行重写。
+            </summary>
+        </member>
+        <member name="P:Griffins.Map.MapExceptionErrorString.GraphError_Other">
+            <summary>
+              查找类似 其它类型错误 的本地化字符串。
+            </summary>
+        </member>
+        <member name="P:Griffins.Map.MapExceptionErrorString.GraphExceptionName">
+            <summary>
+              查找类似 图控平台 的本地化字符串。
+            </summary>
+        </member>
+        <member name="P:Griffins.Map.MapExceptionErrorString.NoGraphCell">
+            <summary>
+              查找类似 不存在指定图形单元 的本地化字符串。
+            </summary>
+        </member>
+        <member name="P:Griffins.Map.MapExceptionErrorString.NoMapBackgroundPlugin">
+            <summary>
+              查找类似 不存在指定图控背景对象种类的图控背景对象插件 的本地化字符串。
+            </summary>
+        </member>
+        <member name="P:Griffins.Map.MapExceptionErrorString.NoMapCellPlugin">
+            <summary>
+              查找类似 不存在指定图元类型的图元插件 的本地化字符串。
+            </summary>
+        </member>
+        <member name="T:Griffins.Map.ResourceGraph">
+            <summary>
+              一个强类型的资源类，用于查找本地化的字符串等。
+            </summary>
+        </member>
+        <member name="P:Griffins.Map.ResourceGraph.ResourceManager">
+            <summary>
+              返回此类使用的缓存的 ResourceManager 实例。
+            </summary>
+        </member>
+        <member name="P:Griffins.Map.ResourceGraph.Culture">
+            <summary>
+              重写当前线程的 CurrentUICulture 属性，对
+              使用此强类型资源类的所有资源查找执行重写。
+            </summary>
+        </member>
+        <member name="P:Griffins.Map.ResourceGraph.AddSegment">
+            <summary>
+              查找类似 添加线段 的本地化字符串。
+            </summary>
+        </member>
+        <member name="P:Griffins.Map.ResourceGraph.AlignmentStyle">
+            <summary>
+              查找类似 对齐模式 的本地化字符串。
+            </summary>
+        </member>
+        <member name="P:Griffins.Map.ResourceGraph.AlignmentStyle_BottomCenter">
+            <summary>
+              查找类似 中下对齐 的本地化字符串。
+            </summary>
+        </member>
+        <member name="P:Griffins.Map.ResourceGraph.AlignmentStyle_BottomLeft">
+            <summary>
+              查找类似 左下对齐 的本地化字符串。
+            </summary>
+        </member>
+        <member name="P:Griffins.Map.ResourceGraph.AlignmentStyle_BottomRight">
+            <summary>
+              查找类似 右下对齐 的本地化字符串。
+            </summary>
+        </member>
+        <member name="P:Griffins.Map.ResourceGraph.AlignmentStyle_MiddleCenter">
+            <summary>
+              查找类似 中心对齐 的本地化字符串。
+            </summary>
+        </member>
+        <member name="P:Griffins.Map.ResourceGraph.AlignmentStyle_MiddleLeft">
+            <summary>
+              查找类似 左中对齐 的本地化字符串。
+            </summary>
+        </member>
+        <member name="P:Griffins.Map.ResourceGraph.AlignmentStyle_MiddleRight">
+            <summary>
+              查找类似 右中对齐 的本地化字符串。
+            </summary>
+        </member>
+        <member name="P:Griffins.Map.ResourceGraph.AlignmentStyle_TopCenter">
+            <summary>
+              查找类似 中上对齐 的本地化字符串。
+            </summary>
+        </member>
+        <member name="P:Griffins.Map.ResourceGraph.AlignmentStyle_TopLeft">
+            <summary>
+              查找类似 左上对齐 的本地化字符串。
+            </summary>
+        </member>
+        <member name="P:Griffins.Map.ResourceGraph.AlignmentStyle_TopRight">
+            <summary>
+              查找类似 右上对齐 的本地化字符串。
+            </summary>
+        </member>
+        <member name="P:Griffins.Map.ResourceGraph.Animation">
+            <summary>
+              查找类似 动画 的本地化字符串。
+            </summary>
+        </member>
+        <member name="P:Griffins.Map.ResourceGraph.Bezier">
+            <summary>
+              查找类似 贝塞尔曲线 的本地化字符串。
+            </summary>
+        </member>
+        <member name="P:Griffins.Map.ResourceGraph.Beziers">
+            <summary>
+              查找类似 贝塞尔曲线组 的本地化字符串。
+            </summary>
+        </member>
+        <member name="P:Griffins.Map.ResourceGraph.Circle">
+            <summary>
+              查找类似 圆 的本地化字符串。
+            </summary>
+        </member>
+        <member name="P:Griffins.Map.ResourceGraph.Circle_NotSolid">
+            <summary>
+              查找类似 空心圆 的本地化字符串。
+            </summary>
+        </member>
+        <member name="P:Griffins.Map.ResourceGraph.Circle_Solid">
+            <summary>
+              查找类似 实心圆 的本地化字符串。
+            </summary>
+        </member>
+        <member name="P:Griffins.Map.ResourceGraph.ClosedCurve">
+            <summary>
+              查找类似 封闭曲线 的本地化字符串。
+            </summary>
+        </member>
+        <member name="P:Griffins.Map.ResourceGraph.ClosedCurve_NotSolid">
+            <summary>
+              查找类似 空心封闭曲线 的本地化字符串。
+            </summary>
+        </member>
+        <member name="P:Griffins.Map.ResourceGraph.ClosedCurve_Solid">
+            <summary>
+              查找类似 实心封闭曲线 的本地化字符串。
+            </summary>
+        </member>
+        <member name="P:Griffins.Map.ResourceGraph.ConvertToCurve">
+            <summary>
+              查找类似 转换为曲线 的本地化字符串。
+            </summary>
+        </member>
+        <member name="P:Griffins.Map.ResourceGraph.ConvertToLine">
+            <summary>
+              查找类似 转换为直线 的本地化字符串。
+            </summary>
+        </member>
+        <member name="P:Griffins.Map.ResourceGraph.CurImgKey">
+            <summary>
+              查找类似 当前图像 的本地化字符串。
+            </summary>
+        </member>
+        <member name="P:Griffins.Map.ResourceGraph.DelSegment">
+            <summary>
+              查找类似 删除线段 的本地化字符串。
+            </summary>
+        </member>
+        <member name="P:Griffins.Map.ResourceGraph.DrawText">
+            <summary>
+              查找类似 文本 的本地化字符串。
+            </summary>
+        </member>
+        <member name="P:Griffins.Map.ResourceGraph.Ellipse">
+            <summary>
+              查找类似 椭圆 的本地化字符串。
+            </summary>
+        </member>
+        <member name="P:Griffins.Map.ResourceGraph.Ellipse_NotSolid">
+            <summary>
+              查找类似 空心椭圆 的本地化字符串。
+            </summary>
+        </member>
+        <member name="P:Griffins.Map.ResourceGraph.Ellipse_Solid">
+            <summary>
+              查找类似 实心椭圆 的本地化字符串。
+            </summary>
+        </member>
+        <member name="P:Griffins.Map.ResourceGraph.Image">
+            <summary>
+              查找类似 图像 的本地化字符串。
+            </summary>
+        </member>
+        <member name="P:Griffins.Map.ResourceGraph.ImageList">
+            <summary>
+              查找类似 图像组 的本地化字符串。
+            </summary>
+        </member>
+        <member name="P:Griffins.Map.ResourceGraph.Line">
+            <summary>
+              查找类似 直线 的本地化字符串。
+            </summary>
+        </member>
+        <member name="P:Griffins.Map.ResourceGraph.Pie">
+            <summary>
+              查找类似 扇形 的本地化字符串。
+            </summary>
+        </member>
+        <member name="P:Griffins.Map.ResourceGraph.Pie_NotSolid">
+            <summary>
+              查找类似 空心扇形 的本地化字符串。
+            </summary>
+        </member>
+        <member name="P:Griffins.Map.ResourceGraph.Pie_Solid">
+            <summary>
+              查找类似 实心扇形 的本地化字符串。
+            </summary>
+        </member>
+        <member name="P:Griffins.Map.ResourceGraph.Polygon">
+            <summary>
+              查找类似 多边形 的本地化字符串。
+            </summary>
+        </member>
+        <member name="P:Griffins.Map.ResourceGraph.Polygon_NotSolid">
+            <summary>
+              查找类似 空心多边形 的本地化字符串。
+            </summary>
+        </member>
+        <member name="P:Griffins.Map.ResourceGraph.Polygon_Solid">
+            <summary>
+              查找类似 实心多边形 的本地化字符串。
+            </summary>
+        </member>
+        <member name="P:Griffins.Map.ResourceGraph.Polyline">
+            <summary>
+              查找类似 折线 的本地化字符串。
+            </summary>
+        </member>
+        <member name="P:Griffins.Map.ResourceGraph.Prop_AnimationEnabled">
+            <summary>
+              查找类似 启用动画 的本地化字符串。
+            </summary>
+        </member>
+        <member name="P:Griffins.Map.ResourceGraph.Prop_Interval">
+            <summary>
+              查找类似 时间间隔 的本地化字符串。
+            </summary>
+        </member>
+        <member name="P:Griffins.Map.ResourceGraph.Rectangle">
+            <summary>
+              查找类似 矩形 的本地化字符串。
+            </summary>
+        </member>
+        <member name="P:Griffins.Map.ResourceGraph.Rectangle_NotSolid">
+            <summary>
+              查找类似 空心矩形 的本地化字符串。
+            </summary>
+        </member>
+        <member name="P:Griffins.Map.ResourceGraph.Rectangle_Solid">
+            <summary>
+              查找类似 实心矩形 的本地化字符串。
+            </summary>
+        </member>
+        <member name="P:Griffins.Map.ResourceGraph.Text">
+            <summary>
+              查找类似 文本 的本地化字符串。
+            </summary>
+        </member>
+        <member name="P:Griffins.Map.ResourceGraph.TextColor">
+            <summary>
+              查找类似 文本颜色 的本地化字符串。
+            </summary>
+        </member>
+        <member name="T:Griffins.Map.ResourceStrings">
+            <summary>
+              一个强类型的资源类，用于查找本地化的字符串等。
+            </summary>
+        </member>
+        <member name="P:Griffins.Map.ResourceStrings.ResourceManager">
+            <summary>
+              返回此类使用的缓存的 ResourceManager 实例。
+            </summary>
+        </member>
+        <member name="P:Griffins.Map.ResourceStrings.Culture">
+            <summary>
+              重写当前线程的 CurrentUICulture 属性，对
+              使用此强类型资源类的所有资源查找执行重写。
+            </summary>
+        </member>
+        <member name="P:Griffins.Map.ResourceStrings.BackColor">
+            <summary>
+              查找类似 背景色 的本地化字符串。
+            </summary>
+        </member>
+        <member name="P:Griffins.Map.ResourceStrings.BackColor_MapOprtCellName">
+            <summary>
+              查找类似 背景色操作原子 的本地化字符串。
+            </summary>
+        </member>
+        <member name="P:Griffins.Map.ResourceStrings.BackColor_MapOprtName">
+            <summary>
+              查找类似 背景色操作 的本地化字符串。
+            </summary>
+        </member>
+        <member name="P:Griffins.Map.ResourceStrings.BackColor2">
+            <summary>
+              查找类似 背景色2 的本地化字符串。
+            </summary>
+        </member>
+        <member name="P:Griffins.Map.ResourceStrings.BackColor2_MapOprtCellName">
+            <summary>
+              查找类似 背景色2操作原子 的本地化字符串。
+            </summary>
+        </member>
+        <member name="P:Griffins.Map.ResourceStrings.BackColor2_MapOprtName">
+            <summary>
+              查找类似 背景色2操作 的本地化字符串。
+            </summary>
+        </member>
+        <member name="P:Griffins.Map.ResourceStrings.Binding">
+            <summary>
+              查找类似 绑定 的本地化字符串。
+            </summary>
+        </member>
+        <member name="P:Griffins.Map.ResourceStrings.Blink">
+            <summary>
+              查找类似 闪烁 的本地化字符串。
+            </summary>
+        </member>
+        <member name="P:Griffins.Map.ResourceStrings.Blink_MapOprtCellName">
+            <summary>
+              查找类似 是否闪烁操作原子 的本地化字符串。
+            </summary>
+        </member>
+        <member name="P:Griffins.Map.ResourceStrings.Blink_MapOprtName">
+            <summary>
+              查找类似 是否闪烁操作 的本地化字符串。
+            </summary>
+        </member>
+        <member name="P:Griffins.Map.ResourceStrings.BorderStyle">
+            <summary>
+              查找类似 边框样式 的本地化字符串。
+            </summary>
+        </member>
+        <member name="P:Griffins.Map.ResourceStrings.BorderStyle_MapOprtCellName">
+            <summary>
+              查找类似 边框样式操作原子 的本地化字符串。
+            </summary>
+        </member>
+        <member name="P:Griffins.Map.ResourceStrings.BorderStyle_MapOprtName">
+            <summary>
+              查找类似 边框样式操作 的本地化字符串。
+            </summary>
+        </member>
+        <member name="P:Griffins.Map.ResourceStrings.CanNotCvtToMapCellPropValueType">
+            <summary>
+              查找类似 该对象值不能转换为图元属性值对象类型 的本地化字符串。
+            </summary>
+        </member>
+        <member name="P:Griffins.Map.ResourceStrings.CanNotCvtToThisValueType">
+            <summary>
+              查找类似 该对象不能转换为指定类型 的本地化字符串。
+            </summary>
+        </member>
+        <member name="P:Griffins.Map.ResourceStrings.Color">
+            <summary>
+              查找类似 颜色 的本地化字符串。
+            </summary>
+        </member>
+        <member name="P:Griffins.Map.ResourceStrings.Cursor">
+            <summary>
+              查找类似 光标 的本地化字符串。
+            </summary>
+        </member>
+        <member name="P:Griffins.Map.ResourceStrings.DashStyle">
+            <summary>
+              查找类似 线条样式 的本地化字符串。
+            </summary>
+        </member>
+        <member name="P:Griffins.Map.ResourceStrings.DashStyle_MapOprtCellName">
+            <summary>
+              查找类似 线段样式操作原子 的本地化字符串。
+            </summary>
+        </member>
+        <member name="P:Griffins.Map.ResourceStrings.DashStyle_MapOprtName">
+            <summary>
+              查找类似 线段样式操作 的本地化字符串。
+            </summary>
+        </member>
+        <member name="P:Griffins.Map.ResourceStrings.Default">
+            <summary>
+              查找类似 缺省 的本地化字符串。
+            </summary>
+        </member>
+        <member name="P:Griffins.Map.ResourceStrings.DrawText">
+            <summary>
+              查找类似 文本 的本地化字符串。
+            </summary>
+        </member>
+        <member name="P:Griffins.Map.ResourceStrings.Error">
+            <summary>
+              查找类似 错误 的本地化字符串。
+            </summary>
+        </member>
+        <member name="P:Griffins.Map.ResourceStrings.FillColor">
+            <summary>
+              查找类似 填充颜色 的本地化字符串。
+            </summary>
+        </member>
+        <member name="P:Griffins.Map.ResourceStrings.FillStyle">
+            <summary>
+              查找类似 填充样式 的本地化字符串。
+            </summary>
+        </member>
+        <member name="P:Griffins.Map.ResourceStrings.FillStyle_MapOprtCellName">
+            <summary>
+              查找类似 填充样式操作原子 的本地化字符串。
+            </summary>
+        </member>
+        <member name="P:Griffins.Map.ResourceStrings.FillStyle_MapOprtName">
+            <summary>
+              查找类似 填充样式操作 的本地化字符串。
+            </summary>
+        </member>
+        <member name="P:Griffins.Map.ResourceStrings.FontStyle">
+            <summary>
+              查找类似 字体 的本地化字符串。
+            </summary>
+        </member>
+        <member name="P:Griffins.Map.ResourceStrings.GradientStyle">
+            <summary>
+              查找类似 渐变样式 的本地化字符串。
+            </summary>
+        </member>
+        <member name="P:Griffins.Map.ResourceStrings.GradientStyle_MapOprtCellName">
+            <summary>
+              查找类似 渐变样式操作原子 的本地化字符串。
+            </summary>
+        </member>
+        <member name="P:Griffins.Map.ResourceStrings.GradientStyle_MapOprtName">
+            <summary>
+              查找类似 渐变样式操作 的本地化字符串。
+            </summary>
+        </member>
+        <member name="P:Griffins.Map.ResourceStrings.HatchStyle">
+            <summary>
+              查找类似 阴影样式 的本地化字符串。
+            </summary>
+        </member>
+        <member name="P:Griffins.Map.ResourceStrings.HatchStyle_MapOprtCellName">
+            <summary>
+              查找类似 阴影样式操作原子 的本地化字符串。
+            </summary>
+        </member>
+        <member name="P:Griffins.Map.ResourceStrings.HatchStyle_MapOprtName">
+            <summary>
+              查找类似 阴影样式操作 的本地化字符串。
+            </summary>
+        </member>
+        <member name="P:Griffins.Map.ResourceStrings.Height">
+            <summary>
+              查找类似 高度 的本地化字符串。
+            </summary>
+        </member>
+        <member name="P:Griffins.Map.ResourceStrings.ImageBackground">
+            <summary>
+              查找类似 背景图像 的本地化字符串。
+            </summary>
+        </member>
+        <member name="P:Griffins.Map.ResourceStrings.ImageBackground_MapOprtCellName">
+            <summary>
+              查找类似 背景图片操作原子 的本地化字符串。
+            </summary>
+        </member>
+        <member name="P:Griffins.Map.ResourceStrings.ImageBackground_MapOprtName">
+            <summary>
+              查找类似 背景图元操作 的本地化字符串。
+            </summary>
+        </member>
+        <member name="P:Griffins.Map.ResourceStrings.ImageSizeMode">
+            <summary>
+              查找类似 图像定位 的本地化字符串。
+            </summary>
+        </member>
+        <member name="P:Griffins.Map.ResourceStrings.ImageSizeMode_MapOprtCellName">
+            <summary>
+              查找类似 图片定位模式操作原子 的本地化字符串。
+            </summary>
+        </member>
+        <member name="P:Griffins.Map.ResourceStrings.ImageSizeMode_MapOprtName">
+            <summary>
+              查找类似 图片定位模式操作 的本地化字符串。
+            </summary>
+        </member>
+        <member name="P:Griffins.Map.ResourceStrings.InvalidMapCellPropValueType">
+            <summary>
+              查找类似 非法的图元属性值对象类型 的本地化字符串。
+            </summary>
+        </member>
+        <member name="P:Griffins.Map.ResourceStrings.IsSolid">
+            <summary>
+              查找类似 填充 的本地化字符串。
+            </summary>
+        </member>
+        <member name="P:Griffins.Map.ResourceStrings.IsSolid_MapOprtCellName">
+            <summary>
+              查找类似 是否填充操作原子 的本地化字符串。
+            </summary>
+        </member>
+        <member name="P:Griffins.Map.ResourceStrings.IsSolid_MapOprtName">
+            <summary>
+              查找类似 是否填充操作原子 的本地化字符串。
+            </summary>
+        </member>
+        <member name="P:Griffins.Map.ResourceStrings.LineColor">
+            <summary>
+              查找类似 线条颜色 的本地化字符串。
+            </summary>
+        </member>
+        <member name="P:Griffins.Map.ResourceStrings.LineColor_MapOprtCellName">
+            <summary>
+              查找类似 线颜色操作原子 的本地化字符串。
+            </summary>
+        </member>
+        <member name="P:Griffins.Map.ResourceStrings.LineColor_MapOprtName">
+            <summary>
+              查找类似 线段颜色操作 的本地化字符串。
+            </summary>
+        </member>
+        <member name="P:Griffins.Map.ResourceStrings.LocationX">
+            <summary>
+              查找类似 左上角X坐标 的本地化字符串。
+            </summary>
+        </member>
+        <member name="P:Griffins.Map.ResourceStrings.LocationY">
+            <summary>
+              查找类似 左上角Y坐标 的本地化字符串。
+            </summary>
+        </member>
+        <member name="P:Griffins.Map.ResourceStrings.ManagingPointID">
+            <summary>
+              查找类似 绑定管理点 的本地化字符串。
+            </summary>
+        </member>
+        <member name="P:Griffins.Map.ResourceStrings.MapCellName">
+            <summary>
+              查找类似 图元名称 的本地化字符串。
+            </summary>
+        </member>
+        <member name="P:Griffins.Map.ResourceStrings.MapCellType_Line">
+            <summary>
+              查找类似 线段 的本地化字符串。
+            </summary>
+        </member>
+        <member name="P:Griffins.Map.ResourceStrings.MapCellType_Rect">
+            <summary>
+              查找类似 矩形 的本地化字符串。
+            </summary>
+        </member>
+        <member name="P:Griffins.Map.ResourceStrings.MapObjName">
+            <summary>
+              查找类似 名称 的本地化字符串。
+            </summary>
+        </member>
+        <member name="P:Griffins.Map.ResourceStrings.MouseClick">
+            <summary>
+              查找类似 鼠标点击 的本地化字符串。
+            </summary>
+        </member>
+        <member name="P:Griffins.Map.ResourceStrings.MouseDoubleClick">
+            <summary>
+              查找类似 鼠标双击 的本地化字符串。
+            </summary>
+        </member>
+        <member name="P:Griffins.Map.ResourceStrings.MouseDown">
+            <summary>
+              查找类似 鼠标按下 的本地化字符串。
+            </summary>
+        </member>
+        <member name="P:Griffins.Map.ResourceStrings.MouseDown_MapOprtName">
+            <summary>
+              查找类似 鼠标按下操作 的本地化字符串。
+            </summary>
+        </member>
+        <member name="P:Griffins.Map.ResourceStrings.MouseEnter">
+            <summary>
+              查找类似 鼠标进入 的本地化字符串。
+            </summary>
+        </member>
+        <member name="P:Griffins.Map.ResourceStrings.MouseEnter_MapOprtName">
+            <summary>
+              查找类似 鼠标进入操作 的本地化字符串。
+            </summary>
+        </member>
+        <member name="P:Griffins.Map.ResourceStrings.MouseLeave">
+            <summary>
+              查找类似 鼠标离开 的本地化字符串。
+            </summary>
+        </member>
+        <member name="P:Griffins.Map.ResourceStrings.MouseLeave_MapOprtName">
+            <summary>
+              查找类似 鼠标离开操作 的本地化字符串。
+            </summary>
+        </member>
+        <member name="P:Griffins.Map.ResourceStrings.MouseUp">
+            <summary>
+              查找类似 鼠标松开 的本地化字符串。
+            </summary>
+        </member>
+        <member name="P:Griffins.Map.ResourceStrings.MouseUp_MapOprtName">
+            <summary>
+              查找类似 鼠标松开操作 的本地化字符串。
+            </summary>
+        </member>
+        <member name="P:Griffins.Map.ResourceStrings.MpMapObjBinding">
+            <summary>
+              查找类似 点位绑定 的本地化字符串。
+            </summary>
+        </member>
+        <member name="P:Griffins.Map.ResourceStrings.NavigationNodeID">
+            <summary>
+              查找类似 绑定导航节点 的本地化字符串。
+            </summary>
+        </member>
+        <member name="P:Griffins.Map.ResourceStrings.NavMapObjBinding">
+            <summary>
+              查找类似 导航绑定 的本地化字符串。
+            </summary>
+        </member>
+        <member name="P:Griffins.Map.ResourceStrings.PenWidth">
+            <summary>
+              查找类似 画笔宽度 的本地化字符串。
+            </summary>
+        </member>
+        <member name="P:Griffins.Map.ResourceStrings.PenWidth_MapOprtCellName">
+            <summary>
+              查找类似 画笔宽度操作原子 的本地化字符串。
+            </summary>
+        </member>
+        <member name="P:Griffins.Map.ResourceStrings.PenWidth_MapOprtName">
+            <summary>
+              查找类似 画笔宽度操作 的本地化字符串。
+            </summary>
+        </member>
+        <member name="P:Griffins.Map.ResourceStrings.Rotate">
+            <summary>
+              查找类似 旋转 的本地化字符串。
+            </summary>
+        </member>
+        <member name="P:Griffins.Map.ResourceStrings.Rotate_MapOprtCellName">
+            <summary>
+              查找类似 旋转操作原子 的本地化字符串。
+            </summary>
+        </member>
+        <member name="P:Griffins.Map.ResourceStrings.Rotate_MapOprtName">
+            <summary>
+              查找类似 旋转操作 的本地化字符串。
+            </summary>
+        </member>
+        <member name="P:Griffins.Map.ResourceStrings.TextColor">
+            <summary>
+              查找类似 文本颜色 的本地化字符串。
+            </summary>
+        </member>
+        <member name="P:Griffins.Map.ResourceStrings.TranslateX">
+            <summary>
+              查找类似 X方向平移 的本地化字符串。
+            </summary>
+        </member>
+        <member name="P:Griffins.Map.ResourceStrings.TranslateX_MapOprtCellName">
+            <summary>
+              查找类似 平移X操作原子 的本地化字符串。
+            </summary>
+        </member>
+        <member name="P:Griffins.Map.ResourceStrings.TranslateX_MapOprtName">
+            <summary>
+              查找类似 平移X操作 的本地化字符串。
+            </summary>
+        </member>
+        <member name="P:Griffins.Map.ResourceStrings.TranslateY">
+            <summary>
+              查找类似 Y方向平移 的本地化字符串。
+            </summary>
+        </member>
+        <member name="P:Griffins.Map.ResourceStrings.TranslateY_MapOprtCellName">
+            <summary>
+              查找类似 平移Y操作原子 的本地化字符串。
+            </summary>
+        </member>
+        <member name="P:Griffins.Map.ResourceStrings.TranslateY_MapOprtName">
+            <summary>
+              查找类似 平移Y操作 的本地化字符串。
+            </summary>
+        </member>
+        <member name="P:Griffins.Map.ResourceStrings.TreeLevelToMuch">
+            <summary>
+              查找类似 树形层次超过规定数目 的本地化字符串。
+            </summary>
+        </member>
+        <member name="P:Griffins.Map.ResourceStrings.ValNotIsBytesObj">
+            <summary>
+              查找类似 该值不是字节数组对象类型 的本地化字符串。
+            </summary>
+        </member>
+        <member name="P:Griffins.Map.ResourceStrings.ValNotIsJsonObj">
+            <summary>
+              查找类似 该值不是Json对象类型 的本地化字符串。
+            </summary>
+        </member>
+        <member name="P:Griffins.Map.ResourceStrings.Visible">
+            <summary>
+              查找类似 是否显示 的本地化字符串。
+            </summary>
+        </member>
+        <member name="P:Griffins.Map.ResourceStrings.Visible_MapOprtCellName">
+            <summary>
+              查找类似 是否可见操作原子 的本地化字符串。
+            </summary>
+        </member>
+        <member name="P:Griffins.Map.ResourceStrings.Visible_MapOprtName">
+            <summary>
+              查找类似 是否可见操作 的本地化字符串。
+            </summary>
+        </member>
+        <member name="P:Griffins.Map.ResourceStrings.Width">
+            <summary>
+              查找类似 宽度 的本地化字符串。
+            </summary>
+        </member>
+        <member name="T:Griffins.Map.SvrMapCallSvrProvider">
+            <summary>
+            服务端访问图控服务代理
+            </summary>
+        </member>
+        <member name="M:Griffins.Map.SvrMapCallSvrProvider.#ctor">
+            <summary>
+            创建 SvrMapCallSvrProvider 新实例
+            </summary>
+        </member>
+        <member name="M:Griffins.Map.SvrMapCallSvrProvider.#ctor(System.String)">
+            <summary>
+            创建 SvrMapCallSvrProvider 新实例
+            </summary>
+            <param name="callProjectID">访问的项目ID</param>
+        </member>
+        <member name="M:Griffins.Map.SvrMapCallSvrProvider.#ctor(System.String,Griffins.UserID)">
+            <summary>
+            创建 SvrMapCallSvrProvider 新实例
+            </summary>
+            <param name="callProjectID">访问的项目ID</param>
+            <param name="opUserID">操作人员用户ID</param>
+        </member>
+        <member name="M:Griffins.Map.SvrMapCallSvrProvider.GetUIDataObjBuffReader">
+            <summary>
+             取界面数据对象缓存读接口
+            </summary>
+            <returns>界面数据对象缓存读接口</returns>
+        </member>
+        <member name="M:Griffins.Map.SvrMapCallSvrProvider.GetUIDataObjPropValRW">
+            <summary>
+            获取界面数据对象属性读写接口
+            </summary>
+            <returns>界面数据对象属性读写接口</returns>
+        </member>
+        <member name="M:Griffins.Map.SvrMapCallSvrProvider.GetMessageBoxMng">
+            <summary>
+            获取消息框管理接口
+            </summary>
+            <returns>消息框管理接口</returns>
+        </member>
+        <member name="M:Griffins.Map.SvrMapCallSvrProvider.GetNavigationMng">
+            <summary>
+            获取导航管理接口
+            </summary>
+            <returns>导航管理接口</returns>
+        </member>
+        <member name="T:Griffins.Map.CanPublishMapDescDataCommand">
+            <summary>
+            是否可以发布图控描述数据的命令
+            </summary>
+        </member>
+        <member name="F:Griffins.Map.CanPublishMapDescDataCommand.CommandKindID">
+            <summary>
+            获取可以跳转页面类型列表命令种类
+            </summary>
+        </member>
+        <member name="T:Griffins.Map.CanPublishMapDescDataCommandParam">
+            <summary>
+            是否可以发布图控描述数据的命令参数
+            </summary>
+        </member>
+        <member name="P:Griffins.Map.CanPublishMapDescDataCommandParam.DataSourceName">
+            <summary>
+            数据来源
+            </summary>
+        </member>
+        <member name="T:Griffins.Map.CanPublishMapDescDataCommandResponse">
+            <summary>
+            是否可以发布图控描述数据的命令响应
+            </summary>
+        </member>
+        <member name="P:Griffins.Map.CanPublishMapDescDataCommandResponse.CanPublish">
+            <summary>
+            是否可以发布图控描述数据
+            </summary>
+        </member>
+        <member name="P:Griffins.Map.CanPublishMapDescDataCommandResponse.Reason">
+            <summary>
+            不可以发布的原因
+            </summary>
+        </member>
+        <member name="T:Griffins.Map.GetCanJumpPageTypesCommand">
+            <summary>
+            获取可以跳转页面类型列表的命令
+            </summary>
+        </member>
+        <member name="F:Griffins.Map.GetCanJumpPageTypesCommand.CommandKindID">
+            <summary>
+            获取可以跳转页面类型列表命令种类
+            </summary>
+        </member>
+        <member name="T:Griffins.Map.GetCanJumpPageTypesCommandParam">
+            <summary>
+            获取可以跳转页面类型列表的命令参数
+            </summary>
+        </member>
+        <member name="T:Griffins.Map.GetCanJumpPageTypesCommandResponse">
+            <summary>
+            获取可以跳转页面类型列表的命令响应
+            </summary>
+        </member>
+        <member name="P:Griffins.Map.GetCanJumpPageTypesCommandResponse.CanJumpPageTypes">
+            <summary>
+            可以跳转页面类型列表
+            </summary>
+        </member>
+        <member name="T:Griffins.Map.InformInfo_CanJumpPageTypesInfo">
+            <summary>
+            可以跳转的页面类型信息
+            </summary>
+        </member>
+        <member name="F:Griffins.Map.InformInfo_CanJumpPageTypesInfo.InfoKindID">
+            <summary>
+            信息种类
+            </summary>
+        </member>
+        <member name="M:Griffins.Map.InformInfo_CanJumpPageTypesInfo.#ctor">
+            <summary>
+            创建 InformInfo_CanJumpPageTypesInfo 新实例
+            </summary>
+        </member>
+        <member name="M:Griffins.Map.InformInfo_CanJumpPageTypesInfo.#ctor(Griffins.Map.PageTypeID[])">
+            <summary>
+            创建 InformInfo_CanJumpPageTypesInfo 新实例
+            </summary>
+        </member>
+        <member name="P:Griffins.Map.InformInfo_CanJumpPageTypesInfo.CanJumpPageTypeIDs">
+            <summary>
+            可以跳转的页面类型ID列表
+            </summary>
+        </member>
+        <member name="M:Griffins.Map.InformInfo_CanJumpPageTypesInfo._GetInfoKindID">
+            <summary>
+            获取信息种类
+            </summary>
+            <returns>信息种类</returns>
+        </member>
+        <member name="T:Griffins.Map.InformInfo_ShowMessageBoxInfo">
+            <summary>
+            显示消息框信息
+            </summary>
+        </member>
+        <member name="F:Griffins.Map.InformInfo_ShowMessageBoxInfo.InfoKindID">
+            <summary>
+            信息种类
+            </summary>
+        </member>
+        <member name="M:Griffins.Map.InformInfo_ShowMessageBoxInfo.#ctor">
+            <summary>
+            创建 InformInfo_ShowMessageBoxInfo 新实例
+            </summary>
+        </member>
+        <member name="M:Griffins.Map.InformInfo_ShowMessageBoxInfo.#ctor(System.Guid,System.String,System.String,Griffins.Map.ImeMessageBoxButtons,Griffins.Map.ImeMessageBoxIcon)">
+            <summary>
+            创建 InformInfo_ShowMessageBoxInfo 新实例
+            </summary>
+            <param name="uniqueID">唯一ID</param>
+            <param name="text">要在消息框中显示的文本</param>
+            <param name="caption">要在消息框的标题栏中显示的文本</param>
+            <param name="buttons">在消息框中显示哪些按钮</param>
+            <param name="icon">在消息框中显示哪个图标</param>
+        </member>
+        <member name="M:Griffins.Map.InformInfo_ShowMessageBoxInfo._GetInfoKindID">
+            <summary>
+            获取信息种类
+            </summary>
+            <returns>信息种类</returns>
+        </member>
+        <member name="P:Griffins.Map.InformInfo_ShowMessageBoxInfo.UniqueID">
+            <summary>
+            唯一ID
+            模组发送弹出消息框信息会阻塞，直到收到关闭消息框命令才会继续执行
+            </summary>
+        </member>
+        <member name="P:Griffins.Map.InformInfo_ShowMessageBoxInfo.Text">
+            <summary>
+            要在消息框中显示的文本
+            </summary>
+        </member>
+        <member name="P:Griffins.Map.InformInfo_ShowMessageBoxInfo.Caption">
+            <summary>
+            要在消息框的标题栏中显示的文本
+            </summary>
+        </member>
+        <member name="P:Griffins.Map.InformInfo_ShowMessageBoxInfo.Buttons">
+            <summary>
+            在消息框中显示哪些按钮
+            </summary>
+        </member>
+        <member name="P:Griffins.Map.InformInfo_ShowMessageBoxInfo.Icon">
+            <summary>
+            在消息框中显示哪个图标
+            </summary>
+        </member>
+        <member name="T:Griffins.Map.ImeDialogResult">
+            <summary>
+            消息框的返回值
+            </summary>
+        </member>
+        <member name="F:Griffins.Map.ImeDialogResult.None">
+            <summary>
+            从对话框返回了 Nothing。 这表明有模式对话框继续运行。
+            </summary>
+        </member>
+        <member name="F:Griffins.Map.ImeDialogResult.OK">
+            <summary>
+            对话框的返回值是 OK（通常从标签为“确定”的按钮发送）。
+            </summary>
+        </member>
+        <member name="F:Griffins.Map.ImeDialogResult.Cancel">
+            <summary>
+            对话框的返回值是 Cancel（通常从标签为“取消”的按钮发送）。
+            </summary>
+        </member>
+        <member name="F:Griffins.Map.ImeDialogResult.Abort">
+            <summary>
+            对话框的返回值是 Abort（通常从标签为“中止”的按钮发送）。
+            </summary>
+        </member>
+        <member name="F:Griffins.Map.ImeDialogResult.Retry">
+            <summary>
+            对话框的返回值是 Retry（通常从标签为“重试”的按钮发送）。
+            </summary>
+        </member>
+        <member name="F:Griffins.Map.ImeDialogResult.Ignore">
+            <summary>
+            对话框的返回值是 Ignore（通常从标签为“忽略”的按钮发送）。
+            </summary>
+        </member>
+        <member name="F:Griffins.Map.ImeDialogResult.Yes">
+            <summary>
+            对话框的返回值是 Yes（通常从标签为“是”的按钮发送）。
+            </summary>
+        </member>
+        <member name="F:Griffins.Map.ImeDialogResult.No">
+            <summary>
+            对话框的返回值是 No（通常从标签为“否”的按钮发送）。
+            </summary>
+        </member>
+        <member name="T:Griffins.Map.ImeMessageBoxButtons">
+            <summary>
+            消息框显示按钮枚举
+            </summary>
+        </member>
+        <member name="F:Griffins.Map.ImeMessageBoxButtons.OK">
+            <summary>
+            消息框包含“确定”按钮。
+            </summary>
+        </member>
+        <member name="F:Griffins.Map.ImeMessageBoxButtons.OKCancel">
+            <summary>
+             消息框包含“确定”和“取消”按钮。
+            </summary>
+        </member>
+        <member name="F:Griffins.Map.ImeMessageBoxButtons.AbortRetryIgnore">
+            <summary>
+            消息框包含“中止”、“重试”和“忽略”按钮。
+            </summary>
+        </member>
+        <member name="F:Griffins.Map.ImeMessageBoxButtons.YesNoCancel">
+            <summary>
+            消息框包含“是”、“否”和“取消”按钮。
+            </summary>
+        </member>
+        <member name="F:Griffins.Map.ImeMessageBoxButtons.YesNo">
+            <summary>
+            消息框包含“是”和“否”按钮。
+            </summary>
+        </member>
+        <member name="F:Griffins.Map.ImeMessageBoxButtons.RetryCancel">
+            <summary>
+            消息框包含“重试”和“取消”按钮。
+            </summary>
+        </member>
+        <member name="T:Griffins.Map.ImeMessageBoxIcon">
+            <summary>
+            消息框显示图标枚举
+            </summary>
+        </member>
+        <member name="F:Griffins.Map.ImeMessageBoxIcon.None">
+            <summary>
+            消息框未包含图标
+            </summary>
+        </member>
+        <member name="F:Griffins.Map.ImeMessageBoxIcon.Error">
+            <summary>
+            包含一个红色背景圆圈，圆圈中为白色 X 图标
+            </summary>
+        </member>
+        <member name="F:Griffins.Map.ImeMessageBoxIcon.Information">
+            <summary>
+            在圆圈中包含小写字母 i
+            </summary>
+        </member>
+        <member name="F:Griffins.Map.ImeMessageBoxIcon.Question">
+            <summary>
+            包含一个圆圈，圆圈中为问号。
+            </summary>
+        </member>
+        <member name="F:Griffins.Map.ImeMessageBoxIcon.Stop">
+            <summary>
+            包含一个红色背景圆圈，圆圈中为白色 - 符号
+            </summary>
+        </member>
+        <member name="F:Griffins.Map.ImeMessageBoxIcon.Warning">
+            <summary>
+            包含一个黄色背景三角形，三角形中为感叹号
+            </summary>
+        </member>
+        <member name="T:Griffins.Map.InformInfo_ShowPageWindowInfo">
+            <summary>
+            显示页面窗口信息
+            </summary>
+        </member>
+        <member name="F:Griffins.Map.InformInfo_ShowPageWindowInfo.InfoKindID">
+            <summary>
+            信息种类
+            </summary>
+        </member>
+        <member name="M:Griffins.Map.InformInfo_ShowPageWindowInfo.#ctor">
+            <summary>
+            创建 InformInfo_ShowPageWindowInfo 新实例
+            </summary>
+        </member>
+        <member name="M:Griffins.Map.InformInfo_ShowPageWindowInfo.#ctor(System.String)">
+            <summary>
+            创建 InformInfo_ShowPageWindowInfo 新实例
+            </summary>
+            <param name="pageAlias">页面编号</param>
+        </member>
+        <member name="M:Griffins.Map.InformInfo_ShowPageWindowInfo._GetInfoKindID">
+            <summary>
+            获取信息种类
+            </summary>
+            <returns>信息种类</returns>
+        </member>
+        <member name="P:Griffins.Map.InformInfo_ShowPageWindowInfo.PageAlias">
+            <summary>
+            页面编号
+            </summary>
+        </member>
+        <member name="T:Griffins.Map.MutualInfo_GetSubUIProObjItemNamesInfoes">
+            <summary>
+            获取子界面数据对象项名称字典的交互信息对象
+            </summary>
+        </member>
+        <member name="F:Griffins.Map.MutualInfo_GetSubUIProObjItemNamesInfoes.InfoKindID">
+            <summary>
+            信息种类
+            </summary>
+        </member>
+        <member name="M:Griffins.Map.MutualInfo_GetSubUIProObjItemNamesInfoes.#ctor(System.String,Griffins.ManagingPointKind,Griffins.ObjInstPropPath)">
+            <summary>
+            创建 MutualInfo_GetSubUIProObjItemNamesInfoes 新实例
+            </summary>
+        </member>
+        <member name="P:Griffins.Map.MutualInfo_GetSubUIProObjItemNamesInfoes.Alias">
+            <summary>
+            界面数据对象实例别名
+            </summary>
+        </member>
+        <member name="P:Griffins.Map.MutualInfo_GetSubUIProObjItemNamesInfoes.ObjKind">
+            <summary>
+            界面数据对象种类
+            </summary>
+        </member>
+        <member name="P:Griffins.Map.MutualInfo_GetSubUIProObjItemNamesInfoes.ObjInstPropPath">
+            <summary>
+            属性路径
+            </summary>
+        </member>
+        <member name="T:Griffins.Map.MutualInfo_GetSubUIProObjItemNamesInfoes_Response">
+            <summary>
+            获取子界面数据对象项名称字典的交互信息应答对象
+            </summary>
+        </member>
+        <member name="M:Griffins.Map.MutualInfo_GetSubUIProObjItemNamesInfoes_Response.#ctor(System.Collections.Generic.Dictionary{System.String,System.String})">
+            <summary>
+            创建 MutualInfo_GetSubUIProObjItemNamesInfoes_Response 新实例
+            </summary>
+            <param name="subItemNames">子界面数据对象项名称字典</param>
+        </member>
+        <member name="P:Griffins.Map.MutualInfo_GetSubUIProObjItemNamesInfoes_Response.SubItemNames">
+            <summary>
+            子界面数据对象项名称字典
+            </summary>
+        </member>
+        <member name="T:Griffins.Map.MutualInfo_GetUIDataObjInstInfoes">
+            <summary>
+            获取界面数据对象实例信息的交互信息对象
+            </summary>
+        </member>
+        <member name="F:Griffins.Map.MutualInfo_GetUIDataObjInstInfoes.InfoKindID">
+            <summary>
+            信息种类
+            </summary>
+        </member>
+        <member name="M:Griffins.Map.MutualInfo_GetUIDataObjInstInfoes.#ctor(System.String)">
+            <summary>
+            创建 MutualInfo_GetUIDataObjInstInfoes 新实例
+            </summary>
+            <param name="projectID">项目ID，如果是网关为空</param>
+        </member>
+        <member name="P:Griffins.Map.MutualInfo_GetUIDataObjInstInfoes.ProjectID">
+            <summary>
+            项目ID
+            </summary>
+        </member>
+        <member name="T:Griffins.Map.MutualInfo_GetUIDataObjInstInfoes_Response">
+            <summary>
+            获取界面数据对象实例信息的交互信息应答对象
+            </summary>
+        </member>
+        <member name="M:Griffins.Map.MutualInfo_GetUIDataObjInstInfoes_Response.#ctor(Griffins.SubSysID,Griffins.UIDataObjInstInfoList)">
+            <summary>
+            创建 MutualInfo_GetUIDataObjInstInfoes_Response 新实例
+            </summary>
+            <param name="subSysID">所属子系统ID</param>
+            <param name="instInfoes">界面数据对象实例信息列表</param>
+        </member>
+        <member name="P:Griffins.Map.MutualInfo_GetUIDataObjInstInfoes_Response.SubSysID">
+            <summary>
+            所属子系统ID
+            </summary>
+        </member>
+        <member name="P:Griffins.Map.MutualInfo_GetUIDataObjInstInfoes_Response.InstInfoes">
+            <summary>
+            界面数据对象实例信息列表
+            </summary>
+        </member>
+        <member name="T:Griffins.Map.MutualInfo_GetUIDataObjKindInfoes">
+            <summary>
+            获取标准界面数据对象定义信息的交互信息对象
+            </summary>
+        </member>
+        <member name="F:Griffins.Map.MutualInfo_GetUIDataObjKindInfoes.InfoKindID">
+            <summary>
+            信息种类
+            </summary>
+        </member>
+        <member name="M:Griffins.Map.MutualInfo_GetUIDataObjKindInfoes.#ctor">
+            <summary>
+            创建 MutualInfo_GetUIDataObjKindInfoes 新实例
+            </summary>
+        </member>
+        <member name="T:Griffins.Map.MutualInfo_GetUIDataObjKindInfoes_Response">
+            <summary>
+            获取标准界面数据对象定义信息的交互信息应答对象
+            </summary>
+        </member>
+        <member name="M:Griffins.Map.MutualInfo_GetUIDataObjKindInfoes_Response.#ctor(Griffins.SubSysID,Griffins.UIDataObjKindInfoList)">
+            <summary>
+            创建 MutualInfo_GetUIDataObjKindInfoes_Response 新实例
+            </summary>
+            <param name="kindInfoes">界面数据对象种类信息列表</param>
+            <param name="subSysID">所属子系统ID</param>
+        </member>
+        <member name="P:Griffins.Map.MutualInfo_GetUIDataObjKindInfoes_Response.SubSysID">
+            <summary>
+            所属子系统ID
+            </summary>
+        </member>
+        <member name="P:Griffins.Map.MutualInfo_GetUIDataObjKindInfoes_Response.KindInfoes">
+            <summary>
+            界面数据对象种类信息列表
+            </summary>
+        </member>
+        <member name="T:Griffins.Map.IUIDataObjKindPlugin">
+            <summary>
+            界面数据对象种类插件接口
+            </summary>
+        </member>
+        <member name="P:Griffins.Map.IUIDataObjKindPlugin.ObjKindName">
+            <summary>
+            界面数据对象种类名称
+            </summary>
+        </member>
+        <member name="P:Griffins.Map.IUIDataObjKindPlugin.Props">
+            <summary>
+             界面数据对象属性定义信息列表
+            </summary>
+        </member>
+        <member name="P:Griffins.Map.IUIDataObjKindPlugin.Commands">
+            <summary>
+            界面数据对象命令定义信息列表
+            </summary>
+        </member>
+        <member name="M:Griffins.Map.IUIDataObjKindPlugin.CreateIUIDataObjKindDefSvr(System.Byte[])">
+            <summary>
+            创建界面数据对象种类服务接口实例
+            </summary>
+            <param name="cfgData">界面数据对象配置信息</param>
+            <returns>界面数据对象种类服务接口实例</returns>
+        </member>
+        <member name="T:Griffins.Map.IUIDataObjKindDefSvr">
+            <summary>
+            界面数据对象种类服务接口
+            </summary>
+        </member>
+        <member name="M:Griffins.Map.IUIDataObjKindDefSvr.GetSubUIProObjItemNames(Griffins.ObjInstPropPath)">
+            <summary>
+            获取子界面数据对象项名称字典
+            </summary>
+            <param name="objInstPropPath">界面数据对象属性路径</param>
+            <returns>子界面数据对象项名称字典</returns>
+        </member>
+        <member name="T:Griffins.Map.IUIDataObjProcess">
+            <summary>
+            界面数据对象处理接口
+            </summary>
+        </member>
+        <member name="M:Griffins.Map.IUIDataObjProcess.Init(System.String,System.Byte[],Griffins.Map.IUIDataObjProcessCallBack)">
+            <summary>
+            初始化
+            </summary>
+            <param name="pluginFileName">插件文件名（包括所在的路径）</param>
+            <param name="cfgData">自定义界面数据对象实例配置参数</param>
+            <param name="iUIInterfaceCallBack">界面接口插件接口回调接口</param>
+        </member>
+        <member name="M:Griffins.Map.IUIDataObjProcess.ExecUIDataObjCommand(System.String,System.String,System.String,Griffins.GFBaseTypeParamValueList,Griffins.ManagingPointKind,Griffins.MPCategoryID)">
+            <summary>
+             执行界面数据对象命令
+            </summary>
+            <param name="projectID">项目ID，如果用于网关，该项无效</param>
+            <param name="alias">组件界面数据对象实例别名</param>
+            <param name="cmdID">命令ID</param>
+            <param name="cmdParam">命令参数</param>
+            <param name="objKind">界面数据对象种类</param>
+            <param name="category">界面数据对象类别</param>
+            <returns>命令返回值</returns>
+        </member>
+        <member name="M:Griffins.Map.IUIDataObjProcess.GetUIDataObjPropPathValues(System.String,System.String,Griffins.ManagingPointKind,Griffins.MPCategoryID)">
+            <summary>
+            获取指定实例别名的组件界面数据对象属性路径值
+            </summary>
+            <param name="projectID">项目ID，如果用于网关，该项无效</param>
+            <param name="alias">组件界面数据对象实例别名</param>
+            <param name="objKind">界面数据对象种类</param>
+            <param name="category">界面数据对象类别</param>
+            <returns>指定实例别名的组件界面数据对象属性路径值列表</returns>
+        </member>
+        <member name="M:Griffins.Map.IUIDataObjProcess.GetUIDataObjPropPathValues(System.String,System.String[],Griffins.ManagingPointKind,Griffins.MPCategoryID)">
+            <summary>
+            获取指定实例别名列表的组件界面数据对象属性路径值
+            </summary>
+            <param name="projectID">项目ID，如果用于网关，该项无效</param>
+            <param name="aliases">组件界面数据对象实例别名列表</param>
+            <param name="objKind">界面数据对象种类</param>
+            <param name="category">界面数据对象类别</param>
+            <returns>指定实例别名列表的组件界面数据对象属性路径值列表</returns>
+        </member>
+        <member name="M:Griffins.Map.IUIDataObjProcess.GetUIDataObjPropPathValue(System.String,System.String,Griffins.ObjInstPropPath,Griffins.ManagingPointKind,Griffins.MPCategoryID)">
+            <summary>
+            获取指定实例别名的组件界面数据对象属性路径当前值
+            </summary>
+            <param name="projectID">项目ID，如果用于网关，该项无效</param>
+            <param name="alias">组件界面数据对象实例别名</param>
+            <param name="objInstPropPath">组件界面数据对象属性路径ID</param>
+            <param name="objKind">界面数据对象种类</param>
+            <param name="category">界面数据对象类别</param>
+            <returns>指定实例别名的组件界面数据对象属性路径当前值</returns>
+        </member>
+        <member name="M:Griffins.Map.IUIDataObjProcess.GetUIDataObjPropPathValues(System.String,System.String,Griffins.ObjInstPropPath[],Griffins.ManagingPointKind,Griffins.MPCategoryID)">
+            <summary>
+            获取指定实例别名一组属性当前值
+            </summary>
+            <param name="projectID">项目ID，如果用于网关，该项无效</param>
+            <param name="alias">组件界面数据对象实例别名</param>
+            <param name="objInstPropPaths">组件界面数据对象属性路径ID列表</param>
+            <param name="objKind">界面数据对象种类</param>
+            <param name="category">界面数据对象类别</param>
+            <returns>指定实例别名一组属性路径当前值列表</returns>
+        </member>
+        <member name="M:Griffins.Map.IUIDataObjProcess.SetUIDataObjPropPathValue(System.String,Griffins.UIDataObjPropPathValue,Griffins.ManagingPointKind,Griffins.MPCategoryID)">
+            <summary>
+            设置组件界面数据对象属性路径值
+            </summary>
+            <param name="projectID">项目ID，如果用于网关，该项无效</param>
+            <param name="uIDataObjPropPathValue">组件界面数据对象属性路径值</param>
+            <param name="objKind">界面数据对象种类</param>
+            <param name="category">界面数据对象类别</param>
+        </member>
+        <member name="M:Griffins.Map.IUIDataObjProcess.SetUIDataObjPropPathValues(System.String,Griffins.UIDataObjPropPathValueList,Griffins.ManagingPointKind,Griffins.MPCategoryID)">
+            <summary>
+            设置一组组件界面数据对象属性路径值
+            </summary>
+            <param name="projectID">项目ID，如果用于网关，该项无效</param>
+            <param name="uIDataObjPropPathValues">组件界面数据对象属性路径值列表</param>
+            <param name="objKind">界面数据对象种类</param>
+            <param name="category">界面数据对象类别</param>
+        </member>
+        <member name="T:Griffins.Map.IUIDataObjProcessCallBack">
+            <summary>
+            界面数据对象处理接口回调接口
+            </summary>
+        </member>
+        <member name="P:Griffins.Map.IUIDataObjProcessCallBack.Alias">
+            <summary>
+            界面数据对象实例别名
+            如果对应的是ManagingPointKind界面数据对象种类则不为空
+            如果对应的是MPCategoryID模组分类则为空
+            </summary>
+        </member>
+        <member name="M:Griffins.Map.IUIDataObjProcessCallBack.RegisterInformInfoProcessDelegate(Griffins.GriffinsInfoKindID,Griffins.PF.Delegate_InfoProcess)">
+            <summary>
+            注册通知信息处理委托，一种信息种类可以对应多个处理委托。
+            </summary>
+            <param name="infoKind">信息种类</param>
+            <param name="infoProcessDele">信息种类对应的通知信息处理委托</param>
+        </member>
+        <member name="M:Griffins.Map.IUIDataObjProcessCallBack.UnRegisterInformInfoProcessDelegate(Griffins.GriffinsInfoKindID,Griffins.PF.Delegate_InfoProcess)">
+            <summary>
+            注销通知信息处理委托，一种信息种类可以对应多个处理委托。
+            </summary>
+            <param name="infoKind">信息种类</param>
+            <param name="infoProcessDele">信息种类对应的通知信息处理委托</param>
+        </member>
+        <member name="M:Griffins.Map.IUIDataObjProcessCallBack.SubscribeMessage(Griffins.GriffinsMessageKindID,Griffins.PF.Delegate_SubscribeMessageProcess)">
+            <summary>
+            订阅消息
+            </summary>
+            <param name="messageKindID">消息种类ID</param>
+            <param name="subscribeMessageDele">消息处理委托</param>
+        </member>
+        <member name="M:Griffins.Map.IUIDataObjProcessCallBack.UnSubscribeMessage(Griffins.GriffinsMessageKindID,Griffins.PF.Delegate_SubscribeMessageProcess)">
+            <summary>
+            取消消息订阅
+            </summary>
+            <param name="messageKindID">消息种类ID</param>
+            <param name="subscribeMessageDele">消息处理委托</param>
+        </member>
+        <member name="M:Griffins.Map.IUIDataObjProcessCallBack.CreateSendInfoToMapTml">
+            <summary>
+            创建发送信息到图控终端接口实例
+            </summary>
+            <returns>发送信息到图控终端接口实例</returns>
+        </member>
+        <member name="M:Griffins.Map.IUIDataObjProcessCallBack.AsynSendUIDataObjValToMapTml(System.String,System.String,Griffins.GFPropObjBase)">
+            <summary>
+            异步发界面数据对象值信息到图控终端
+            </summary>
+            <param name="projectID">项目ID，如果用于网关，该项无效</param>
+             <param name="alias">界面数据对象实例别名</param>
+             <param name="propObj">属性对象</param>
+        </member>
+        <member name="M:Griffins.Map.IUIDataObjProcessCallBack.AsynSendUIDataObjPropValueToMapTml(System.String,Griffins.UIDataObjPropValue)">
+            <summary>
+            异步发送变化的界面数据对象属性值到图控终端
+            </summary>
+            <param name="projectID">项目ID，如果用于网关，该项无效</param>
+            <param name="uiDataObjPropValue">界面数据对象属性值</param>
+        </member>
+        <member name="M:Griffins.Map.IUIDataObjProcessCallBack.AsynSendUIDataObjPropValuesToMapTml(System.String,Griffins.UIDataObjPropValueList)">
+            <summary>
+            异步发送变化的界面数据对象属性值列表到图控终端
+            </summary>
+            <param name="projectID">项目ID，如果用于网关，该项无效</param>
+            <param name="uiDataObjPropValues">界面数据对象属性值列表</param>
+        </member>
+        <member name="M:Griffins.Map.IUIDataObjProcessCallBack.AsynSendUIDataObjPropValueToMapTml(System.String,Griffins.UIDataObjPropPathValue)">
+            <summary>
+            异步发送变化的界面数据对象属性值到图控终端
+            </summary>
+            <param name="projectID">项目ID，如果用于网关，该项无效</param>
+            <param name="uiDataObjPropPathValue">界面数据对象属性路径值</param>
+        </member>
+        <member name="M:Griffins.Map.IUIDataObjProcessCallBack.AsynSendUIDataObjPropValuesToMapTml(System.String,Griffins.UIDataObjPropPathValueList)">
+            <summary>
+            异步发送变化的界面数据对象属性值列表到图控终端
+            </summary>
+            <param name="projectID">项目ID，如果用于网关，该项无效</param>
+            <param name="uiDataObjPropPathValues">界面数据对象属性路径值列表</param>
+        </member>
+        <member name="T:Griffins.Map.IUIDataObjProcessDesignTime">
+            <summary>
+            界面数据对象处理设计时接口
+            </summary>
+        </member>
+        <member name="M:Griffins.Map.IUIDataObjProcessDesignTime.Init(System.String,System.Byte[])">
+            <summary>
+            初始化
+            </summary>
+            <param name="pluginFileName">插件文件名（包括所在的路径）</param>
+            <param name="cfgInfo">界面数据对象实例配置参数</param>
+        </member>
+        <member name="P:Griffins.Map.IUIDataObjProcessDesignTime.CfgInfo">
+            <summary>
+            界面数据对象实例配置参数
+            </summary>
+        </member>
+        <member name="M:Griffins.Map.IUIDataObjProcessDesignTime.Edit(System.Object)">
+            <summary>
+             编辑参数窗体
+            </summary>
+        </member>
+        <member name="E:Griffins.Map.IUIDataObjProcessDesignTime.AfterModified">
+            <summary>
+            配置信息修改事件
+            </summary>
+        </member>
+        <member name="T:Griffins.Map.UIDataObjKindPluginInfoDict">
+            <summary>
+            界面数据对象种类插件信息字典
+            </summary>
+        </member>
+        <member name="P:Griffins.Map.UIDataObjKindPluginInfoDict.ObjKinds">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="P:Griffins.Map.UIDataObjKindPluginInfoDict.UIDataObjKindInfos">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="T:Griffins.Map.UIDataObjKindPluginInfo">
+            <summary>
+            界面数据对象种类插件信息
+            </summary>
+        </member>
+        <member name="M:Griffins.Map.UIDataObjKindPluginInfo.#ctor(System.Guid,System.String,Griffins.SubSysID,Griffins.MPCategoryID,System.Type)">
+            <summary>
+            
+            </summary>
+            <param name="mmPluginID"></param>
+            <param name="pluginFilename"></param>
+            <param name="subSysID"></param>
+            <param name="category"></param>
+            <param name="objType"></param>
+        </member>
+        <member name="P:Griffins.Map.UIDataObjKindPluginInfo.MMPluginID">
+            <summary>
+            界面数据对象种类插件ID
+            </summary>
+        </member>
+        <member name="P:Griffins.Map.UIDataObjKindPluginInfo.SubSysID">
+            <summary>
+            所属子系统ID
+            </summary>
+        </member>
+        <member name="P:Griffins.Map.UIDataObjKindPluginInfo.Category">
+            <summary>
+            界面数据对象类别
+            </summary>
+        </member>
+        <member name="P:Griffins.Map.UIDataObjKindPluginInfo.ObjType">
+            <summary>
+            界面数据对象种类对象类型
+            </summary>
+        </member>
+        <member name="P:Griffins.Map.UIDataObjKindPluginInfo.PluginFilename">
+            <summary>
+            插件文件名和路径
+            </summary>
+        </member>
+        <member name="M:Griffins.Map.UIDataObjKindPluginInfo.CreateInstance">
+            <summary>
+            创建界面数据对象种类插件接口实例
+            </summary>
+            <returns>界面数据对象种类插件接口实例</returns>
+        </member>
+        <member name="T:Griffins.Map.UIDataObjProcessDesignPluginInfo">
+            <summary>
+            界面数据对象处理设计时插件信息
+            </summary>
+        </member>
+        <member name="M:Griffins.Map.UIDataObjProcessDesignPluginInfo.#ctor(System.Guid,System.String,System.Type)">
+            <summary>
+            创建 UIDataObjProcessDesignPluginInfo 实例
+            </summary>
+            <param name="pluginID"></param>
+            <param name="pluginFilename"></param>
+            <param name="objType"></param>
+        </member>
+        <member name="P:Griffins.Map.UIDataObjProcessDesignPluginInfo.PluginID">
+            <summary>
+            界面对象处理设计时接口插件ID
+            </summary>
+        </member>
+        <member name="P:Griffins.Map.UIDataObjProcessDesignPluginInfo.ObjType">
+            <summary>
+            界面对象处理设计时接口对象类型
+            </summary>
+        </member>
+        <member name="P:Griffins.Map.UIDataObjProcessDesignPluginInfo.PluginFilename">
+            <summary>
+            插件文件名和路径
+            </summary>
+        </member>
+        <member name="M:Griffins.Map.UIDataObjProcessDesignPluginInfo.CreateInstance">
+            <summary>
+            创建界面数据对象处理设计时接口实例
+            </summary>
+            <returns>界面数据对象处理设计时接口实例</returns>
+        </member>
+        <member name="T:Griffins.Map.KindUIDataObjProcessDesignPluginInfoDict">
+            <summary>
+            以界面数据对象种类为键的界面数据对象处理设计时插件信息字典
+            </summary>
+        </member>
+        <member name="P:Griffins.Map.KindUIDataObjProcessDesignPluginInfoDict.ObjKinds">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="P:Griffins.Map.KindUIDataObjProcessDesignPluginInfoDict.UIInterfaceInfos">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="T:Griffins.Map.UIDataObjProcessPluginInfo">
+            <summary>
+            界面数据对象处理插件信息
+            </summary>
+        </member>
+        <member name="M:Griffins.Map.UIDataObjProcessPluginInfo.#ctor(System.Guid,System.String,System.Type)">
+            <summary>
+            
+            </summary>
+            <param name="pluginID"></param>
+            <param name="pluginFilename"></param>
+            <param name="objType"></param>
+        </member>
+        <member name="P:Griffins.Map.UIDataObjProcessPluginInfo.PluginID">
+            <summary>
+            界面接口插件ID
+            </summary>
+        </member>
+        <member name="P:Griffins.Map.UIDataObjProcessPluginInfo.ObjType">
+            <summary>
+            界面接口对象类型
+            </summary>
+        </member>
+        <member name="P:Griffins.Map.UIDataObjProcessPluginInfo.PluginFilename">
+            <summary>
+            插件文件名和路径
+            </summary>
+        </member>
+        <member name="M:Griffins.Map.UIDataObjProcessPluginInfo.CreateInstance">
+            <summary>
+            创建界面数据对象处理接口实例
+            </summary>
+            <returns>界面数据对象处理接口实例</returns>
+        </member>
+        <member name="T:Griffins.Map.KindUIDataObjProcessPluginInfoDict">
+            <summary>
+            以界面数据对象种类为键的界面数据对象处理插件信息字典
+            </summary>
+        </member>
+        <member name="P:Griffins.Map.KindUIDataObjProcessPluginInfoDict.ObjKinds">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="P:Griffins.Map.KindUIDataObjProcessPluginInfoDict.UIInterfaceInfos">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="T:Griffins.Map.CategoryUIDataObjProcessPluginInfoDict">
+            <summary>
+            以界面数据对象分类为键的界面数据对象处理插件信息字典
+            </summary>
+        </member>
+        <member name="P:Griffins.Map.CategoryUIDataObjProcessPluginInfoDict.Categories">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="P:Griffins.Map.CategoryUIDataObjProcessPluginInfoDict.UIInterfaceInfos">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="T:Griffins.Map._UIDataObjPluginLoad">
+            <summary>
+            界面数据对象接口插件加载对象
+            </summary>
+        </member>
+        <member name="P:Griffins.Map._UIDataObjPluginLoad.AllUIDataObjKindInfos">
+            <summary>
+            界面数据对象种类插件信息字典
+            </summary>
+        </member>
+        <member name="F:Griffins.Map._UIDataObjPluginLoad.objKindProcessInfoDict">
+            <summary>
+            以界面数据对象种类为键的界面数据对象处理插件信息字典
+            </summary>
+        </member>
+        <member name="P:Griffins.Map._UIDataObjPluginLoad.ObjKindProcessInfoDict">
+            <summary>
+            以界面数据对象种类为键的界面数据对象处理插件信息字典
+            </summary>
+        </member>
+        <member name="F:Griffins.Map._UIDataObjPluginLoad.categoryProcessInfoDict">
+            <summary>
+            以界面数据对象分类为键的界面数据对象处理插件信息字典
+            </summary>
+        </member>
+        <member name="P:Griffins.Map._UIDataObjPluginLoad.CategoryProcessInfoDict">
+            <summary>
+            以界面数据对象种类为键的界面数据对象处理插件信息字典
+            </summary>
+        </member>
+        <member name="M:Griffins.Map._UIDataObjPluginLoad.OnBeforeLoad(System.String)">
+            <summary>
+            加载插件前
+            </summary>
+            <param name="plugInPath">插件所在目录</param>
+        </member>
+        <member name="M:Griffins.Map._UIDataObjPluginLoad.GetPluginKind">
+            <summary>
+            取要加载的插件种类
+            </summary>
+            <returns>要加载的插件种类</returns>
+        </member>
+        <member name="M:Griffins.Map._UIDataObjPluginLoad.CheckAddPlugInMngClass(System.String,System.Guid,System.String,System.Type)">
+            <summary>
+            检查是否插件管理类
+            </summary>
+            <param name="pluginFilename">插件文件路径</param>
+            <param name="pluginID">插件ID</param>
+            <param name="pluginDescription">插件描述</param>
+            <param name="t">检查类的类型信息</param>
+        </member>
+        <member name="M:Griffins.Map._UIDataObjPluginLoad.checkAddUIDataObjKind(System.String,System.Guid,System.Type)">
+            <summary>
+            检查是不界面数据对象种类对象
+            </summary>
+            <param name="pluginFilename"></param>
+            <param name="pluginID"></param>
+            <param name="t"></param>
+            <returns>True:是，False:不是</returns>
+        </member>
+        <member name="M:Griffins.Map._UIDataObjPluginLoad.checkAddObjKindUIDataObjProcess(System.String,System.Guid,System.Type)">
+            <summary>
+            检查是不界面数据对象处理对象
+            </summary>
+            <param name="pluginFilename"></param>
+            <param name="pluginID"></param>
+            <param name="t"></param>
+            <returns>True:是，False:不是</returns>
+        </member>
+        <member name="M:Griffins.Map._UIDataObjPluginLoad.checkAddCategoryUIDataObjProcess(System.String,System.Guid,System.Type)">
+            <summary>
+            检查是不界面数据对象处理对象
+            </summary>
+            <param name="pluginFilename"></param>
+            <param name="pluginID"></param>
+            <param name="t"></param>
+            <returns>True:是，False:不是</returns>
+        </member>
+        <member name="T:Griffins.Map._UIDataObjPluginMng">
+            <summary>
+            界面数据对象接口插件管理对象
+            </summary>
+        </member>
+        <member name="M:Griffins.Map._UIDataObjPluginMng.GetPluginPath">
+            <summary>
+            获取界面数据对象接口插件的缺省路径
+            </summary>
+        </member>
+        <member name="F:Griffins.Map._UIDataObjPluginMng.uiDataObjKindInfoDict">
+            <summary>
+            界面数据对象种类插件信息字典
+            </summary>
+        </member>
+        <member name="F:Griffins.Map._UIDataObjPluginMng.objKindProcessInfoDict">
+            <summary>
+            以界面数据对象种类为键的界面数据对象处理插件信息字典
+            </summary>
+        </member>
+        <member name="F:Griffins.Map._UIDataObjPluginMng.categoryProcessInfoDict">
+            <summary>
+            以界面数据对象分类为键的界面数据对象处理插件信息字典
+            </summary>
+        </member>
+        <member name="M:Griffins.Map._UIDataObjPluginMng.#ctor(Griffins.Map.UIDataObjKindPluginInfoDict,Griffins.Map.KindUIDataObjProcessPluginInfoDict,Griffins.Map.CategoryUIDataObjProcessPluginInfoDict)">
+            <summary>
+            创建_UIDataObjDriverMng新实例
+            </summary>
+            <param name="uiDataObjKindInfoDict">界面数据对象种类插件信息字典</param>
+            <param name="objKindProcessInfoDict">以界面数据对象种类为键的界面数据对象处理插件信息字典</param>
+            <param name="categoryProcessInfoDict">以界面数据对象分类为键的界面数据对象处理插件信息字典</param>
+        </member>
+        <member name="M:Griffins.Map._UIDataObjPluginMng.GetAllUIDataObjKindDefObjKinds">
+            <summary>
+            获取所有界面数据对象种类定义的界面数据对象种类列表
+            </summary>
+            <returns>所有界面数据对象种类定义的界面数据对象种类列表</returns>
+        </member>
+        <member name="M:Griffins.Map._UIDataObjPluginMng.ContainsUIDataObjKind(Griffins.ManagingPointKind)">
+            <summary>
+            是否存在界面数据对象种类对应的界面数据对象插件
+            </summary>
+            <param name="objKind">界面数据对象种类</param>
+            <returns>true:存在，false:不存在</returns>
+        </member>
+        <member name="M:Griffins.Map._UIDataObjPluginMng.GetUIDataObjKindInfo(Griffins.ManagingPointKind)">
+            <summary>
+            获取界面数据对象种类对应的界面数据对象种类信息
+            </summary>
+            <param name="objKind">界面数据对象种类</param>
+            <returns>界面数据对象种类对应的界面数据对象种类信息</returns>
+        </member>
+        <member name="M:Griffins.Map._UIDataObjPluginMng.GetAllUIDataObjProcessObjKinds">
+            <summary>
+            获取所有界面数据对象处理接口的界面数据对象种类列表
+            </summary>
+            <returns>所有界面数据对象处理接口的界面数据对象种类列表</returns>
+        </member>
+        <member name="M:Griffins.Map._UIDataObjPluginMng.GetSubUIProObjItemNames(Griffins.ManagingPointKind,System.Byte[],Griffins.ObjInstPropPath)">
+            <summary>
+            获取子界面数据对象项名称字典
+            </summary>
+            <param name="objKind">界面数据对象种类</param>
+            <param name="cfgData">自定义界面数据对象实例配置参数</param>
+            <param name="objInstPropPath">属性路径</param>
+            <returns>子界面数据对象项名称字典</returns>
+        </member>
+        <member name="M:Griffins.Map._UIDataObjPluginMng.CreateUIDataObjProcess(Griffins.ManagingPointKind,System.Byte[],Griffins.Map.IUIDataObjProcessCallBack)">
+            <summary>
+            创建界面数据对象种类对应的界面数据对象处理接口实例
+            </summary>
+            <param name="objKind">界面数据对象种类</param>
+            <param name="cfgData">自定义界面数据对象实例配置参数</param>
+            <param name="callBack">界面数据对象处理回调接口</param>
+            <returns>界面数据对象种类对应的界面数据对象处理接口实例</returns>
+        </member>
+        <member name="M:Griffins.Map._UIDataObjPluginMng.GetAllUIDataObjProcessCategories">
+            <summary>
+            获取所有界面数据对象处理接口的界面数据对象类别列表
+            </summary>
+            <returns>所有界面数据对象处理接口的界面数据对象类别列表</returns>
+        </member>
+        <member name="M:Griffins.Map._UIDataObjPluginMng.CreateUIDataObjProcess(Griffins.MPCategoryID,Griffins.Map.IUIDataObjProcessCallBack)">
+            <summary>
+            创建界面数据对象类别对应的界面数据对象处理接口实例
+            </summary>
+            <param name="category">界面数据对象类别</param>
+            <param name="callBack">界面数据对象处理回调接口</param>
+            <returns>界面数据对象类别对应的界面数据对象处理接口实例</returns>
+        </member>
+        <member name="T:Griffins.Map._UIDataObjProcessDesignPluginLoad">
+            <summary>
+            界面数据对象处理设计时插件加载对象
+            </summary>
+        </member>
+        <member name="P:Griffins.Map._UIDataObjProcessDesignPluginLoad.AllUIDataObjProcessDesignKindInfos">
+            <summary>
+            界面数据对象处理设计时插件信息字典
+            </summary>
+        </member>
+        <member name="M:Griffins.Map._UIDataObjProcessDesignPluginLoad.OnBeforeLoad(System.String)">
+            <summary>
+            加载插件前
+            </summary>
+            <param name="plugInPath">插件所在目录</param>
+        </member>
+        <member name="M:Griffins.Map._UIDataObjProcessDesignPluginLoad.GetPluginKind">
+            <summary>
+            取要加载的插件种类
+            </summary>
+            <returns>要加载的插件种类</returns>
+        </member>
+        <member name="M:Griffins.Map._UIDataObjProcessDesignPluginLoad.CheckAddPlugInMngClass(System.String,System.Guid,System.String,System.Type)">
+            <summary>
+            检查是否插件管理类
+            </summary>
+            <param name="pluginFilename">插件文件路径</param>
+            <param name="pluginID">插件ID</param>
+            <param name="pluginDescription">插件描述</param>
+            <param name="t">检查类的类型信息</param>
+        </member>
+        <member name="M:Griffins.Map._UIDataObjProcessDesignPluginLoad.checkAddUIDataObjKind(System.String,System.Guid,System.Type)">
+            <summary>
+            检查是不界面数据对象种类对象
+            </summary>
+            <param name="pluginFilename"></param>
+            <param name="pluginID"></param>
+            <param name="t"></param>
+            <returns>True:是，False:不是</returns>
+        </member>
+        <member name="T:Griffins.Map.UIDataObjKindAttribute">
+            <summary>
+            界面数据对象种类特性
+            </summary>
+        </member>
+        <member name="F:Griffins.Map.UIDataObjKindAttribute.PLUGINKIND_Str">
+            <summary>
+            界面接口插件种类字符串表示
+            </summary>
+        </member>
+        <member name="F:Griffins.Map.UIDataObjKindAttribute.PLUGINKIND">
+            <summary>
+            界面接口插件种类
+            </summary>
+        </member>
+        <member name="M:Griffins.Map.UIDataObjKindAttribute.#ctor(System.String,System.String,System.String)">
+            <summary>
+            创建 ImeUIDataObjKindAttribute 新实例
+            </summary>
+            <param name="subSysIDStr"> 所属子系统ID字符串</param>
+            <param name="objKindStr"> 界面数据对象种类字符串</param>
+            <param name="category"> 界面数据对象类别字符串</param>
+        </member>
+        <member name="P:Griffins.Map.UIDataObjKindAttribute.SubSysID">
+            <summary>
+            所属子系统ID
+            </summary>
+        </member>
+        <member name="P:Griffins.Map.UIDataObjKindAttribute.ObjKind">
+            <summary>
+            界面数据对象种类
+            </summary>
+        </member>
+        <member name="P:Griffins.Map.UIDataObjKindAttribute.Category">
+            <summary>
+            界面数据对象类别
+            </summary>
+        </member>
+        <member name="T:Griffins.Map.UIDataObjProcessDesignTimeAttribute">
+            <summary>
+            自定义界面数据对象处理对象配置插件特性
+            </summary>
+        </member>
+        <member name="F:Griffins.Map.UIDataObjProcessDesignTimeAttribute.PLUGINKIND_Str">
+            <summary>
+            自定义界面数据对象处理对象配置插件种类字符串表示
+            </summary>
+        </member>
+        <member name="F:Griffins.Map.UIDataObjProcessDesignTimeAttribute.PLUGINKIND">
+            <summary>
+            自定义界面数据对象处理对象配置插件插件种类
+            </summary>
+        </member>
+        <member name="M:Griffins.Map.UIDataObjProcessDesignTimeAttribute.#ctor(System.String)">
+            <summary>
+            创建 UIDataObjProcessDesignTimeAttribute 新实例
+            </summary>
+            <param name="objKindStr"> 界面数据对象种类字符串</param>
+        </member>
+        <member name="P:Griffins.Map.UIDataObjProcessDesignTimeAttribute.ObjKind">
+            <summary>
+            界面数据对象种类
+            </summary>
+        </member>
+        <member name="T:Griffins.Map.UIDataObjProcess_CategoryAttribute">
+            <summary>
+            界面数据对象类别对应的界面数据对象处理对象特性
+            </summary>
+        </member>
+        <member name="M:Griffins.Map.UIDataObjProcess_CategoryAttribute.#ctor(System.String)">
+            <summary>
+            创建 UIDataObjProcess_CategoryAttribute 新实例
+            </summary>
+             <param name="category"> 界面数据对象类别字符串</param>
+        </member>
+        <member name="P:Griffins.Map.UIDataObjProcess_CategoryAttribute.Category">
+            <summary>
+            界面数据对象类别
+            </summary>
+        </member>
+        <member name="T:Griffins.Map.UIDataObjProcess_ObjKindAttribute">
+            <summary>
+            界面数据对象处理对象特性
+            </summary>
+        </member>
+        <member name="M:Griffins.Map.UIDataObjProcess_ObjKindAttribute.#ctor(System.String)">
+            <summary>
+            创建 UIDataObjProcess_ObjKindAttribute 新实例
+            </summary>
+            <param name="objKindStr"> 界面数据对象种类字符串</param>
+        </member>
+        <member name="P:Griffins.Map.UIDataObjProcess_ObjKindAttribute.ObjKind">
+            <summary>
+            界面数据对象种类
+            </summary>
+        </member>
+    </members>
+</doc>

@@ -1,0 +1,77 @@
+{
+  "runtimeTarget": {
+    "name": ".NETCoreApp,Version=v9.0",
+    "signature": ""
+  },
+  "compilationOptions": {},
+  "targets": {
+    ".NETCoreApp,Version=v9.0": {
+      "Griffins.ImeIOT.Server.Kernel/1.0.0": {
+        "dependencies": {
+          "Griffins.PFMng": "7.1.0"
+        },
+        "runtime": {
+          "Griffins.ImeIOT.Server.Kernel.dll": {}
+        }
+      },
+      "Griffins.PFMng/7.1.0": {
+        "dependencies": {
+          "Griffins.Commu": "7.1.0"
+        }
+      },
+      "Griffins.Commu/7.1.0": {
+        "runtime": {
+          "Griffins.Commu.dll": {
+            "assemblyVersion": "7.1.0.0",
+            "fileVersion": "7.1.0.0"
+          }
+        }
+      },
+      "Griffins.Map2/7.1.0": {
+        "runtime": {
+          "Griffins.Map2.dll": {
+            "assemblyVersion": "0.0.0.0",
+            "fileVersion": "0.0.0.0"
+          }
+        }
+      },
+      "Griffins.WorkFlow/7.1.0": {
+        "runtime": {
+          "Griffins.WorkFlow.dll": {
+            "assemblyVersion": "0.0.0.0",
+            "fileVersion": "0.0.0.0"
+          }
+        }
+      }
+    }
+  },
+  "libraries": {
+    "Griffins.ImeIOT.Server.Kernel/1.0.0": {
+      "type": "project",
+      "serviceable": false,
+      "sha512": ""
+    },
+    "Griffins.PFMng/7.1.0": {
+      "type": "package",
+      "serviceable": true,
+      "sha512": "sha512-og2H2Qb5pq+MtEgjg0d0RDyuSDPRh+j0BxEnNaTsQWcR7Ux9x4eH34aVJkOObhuAW0+llBxzMCtgoyqK0dkMDw==",
+      "path": "griffins.pfmng/7.1.0",
+      "hashPath": "griffins.pfmng.7.1.0.nupkg.sha512"
+    },
+    "Griffins.Commu/7.1.0": {
+      "type": "project",
+      "serviceable": false,
+      "sha512": ""
+    },
+    "Griffins.Map2/7.1.0": {
+      "type": "project",
+      "serviceable": false,
+      "sha512": ""
+    },
+    "Griffins.WorkFlow/7.1.0": {
+      "type": "project",
+      "serviceable": false,
+      "sha512": ""
+    }
+  }
+}

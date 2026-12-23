@@ -1,0 +1,58 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net9.0</TargetFramework>
+    <OutputType>Library</OutputType>
+    <GenerateAssemblyInfo>true</GenerateAssemblyInfo>
+    <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+    <AssemblyTitle>Griffins.ImeIOT.Server.Kernel</AssemblyTitle>
+    <Company>Griffins</Company>
+    <Product>Griffins.ImeIOT.Server.Kernel</Product>
+    <Copyright>Copyright © Griffins 2024</Copyright>
+    <AssemblyVersion>7.1.0</AssemblyVersion>
+    <FileVersion>7.1.0</FileVersion>
+    <GenerateDocumentationFile>True</GenerateDocumentationFile>
+    <DocumentationFile>Griffins.ImeIOT.Server.Kernel.xml</DocumentationFile>
+    <EnableDynamicLoading>false</EnableDynamicLoading>
+    <!-- 全局配置：所有依赖均为私有，不复制到输出目录 -->
+    <DisableCopyLocalLockFileAssemblies>true</DisableCopyLocalLockFileAssemblies>
+  </PropertyGroup>
+  <ItemGroup>
+    <InternalsVisibleTo Include="Griffins.ImeIOT.Server" />
+    <InternalsVisibleTo Include="Griffins.ImeIOT.ComponentPlatform.Server" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Remove="机械模组运行管理\代理通讯服务\ImeMMProcessDataBuffer_DesignTime.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="GF_Gereric" Version="7.1.0">
+      <ExcludeAssets>runtime</ExcludeAssets>
+    </PackageReference>
+    <PackageReference Include="Griffins.PF.Server" Version="7.1.0">
+      <ExcludeAssets>runtime</ExcludeAssets>
+    </PackageReference>
+    <PackageReference Include="Griffins.PFMng" Version="7.1.0">
+      <ExcludeAssets>runtime</ExcludeAssets>
+    </PackageReference>
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\..\..\..\1核心平台\2公共\I工作流\Griffins.WorkFlow.Executor\Griffins.WorkFlow.Executor.csproj">
+      <Private>False</Private>
+      <ExcludeAssets>runtime</ExcludeAssets>
+    </ProjectReference>
+    <ProjectReference Include="..\..\..\..\1核心平台\2公共\I工作流\Griffins.Workflow.Forge\Griffins.WorkFlow.Forge.csproj">
+      <Private>False</Private>
+      <ExcludeAssets>runtime</ExcludeAssets>
+    </ProjectReference>
+    <ProjectReference Include="..\Griffins.ImeIOT.Inspection.Calibration\Griffins.ImeIOT.Inspection.Calibration.csproj">
+      <Private>False</Private>
+      <ExcludeAssets>runtime</ExcludeAssets>
+    </ProjectReference>
+    <ProjectReference Include="..\Griffins.ImeIOT\Griffins.ImeIOT.csproj">
+      <Private>False</Private>
+      <ExcludeAssets>runtime</ExcludeAssets>
+    </ProjectReference>
+  </ItemGroup>
+  <ItemGroup>
+    <Folder Include="设备控制模块\虚拟RTOS\设备控制指令\" />
+  </ItemGroup>
+</Project>
